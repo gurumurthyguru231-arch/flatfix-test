@@ -88,7 +88,16 @@ const supabaseClient = window.supabase.createClient(
 
 <h2>Welcome to Flat Fix 👋</h2>
 <p>Report local problems and help improve your city.</p>
+<div class="card" id="authBox">
+<h2>Flat Fix Login</h2>
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Create Password">
+<button onclick="signUp()">Sign Up</button>
+<button onclick="signIn()">Login</button>
+<p id="authMessage"></p>
+<button onclick="signOut()">Logout</button>
 
+</div>
 <div id="home">
 <h2>Report an Issue</h2>
 
@@ -242,7 +251,58 @@ function submitReport() {
   goHome();
   showReports();
 }
+async function signUp() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
+  if (!email || password.length < 6) {
+    alert("Enter valid email and password (minimum 6 characters)");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+  } else if (data.session) {
+    document.getElementById("authMessage").innerText =
+      "Signup successful!";
+  } else {
+    document.getElementById("authMessage").innerText =
+      "Check your email to confirm your account.";
+  }
+}
+
+async function signIn() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    document.getElementById("authMessage").innerText =
+      "Welcome to Flat Fix! Login successful.";
+  }
+}
+
+async function signOut() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+  } else {
+    document.getElementById("authMessage").innerText =
+      "Logged out successfully.";
+  }
+}
 function showReports() {
   const reports = JSON.parse(localStorage.getItem("flatfix_reports") || "[]");
 
