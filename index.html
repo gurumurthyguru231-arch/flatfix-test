@@ -290,7 +290,8 @@ async function signIn() {
   } else {
     document.getElementById("authMessage").innerText =
       "Welcome to Flat Fix! Login successful.";
-  }
+document.getElementById("home").style.display = "block";
+document.getElementById("authBox").style.display = "none";  }
 }
 
 async function signOut() {
