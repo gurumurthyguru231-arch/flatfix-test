@@ -215,30 +215,38 @@ document.getElementById("photo").onchange = function(event) {
   }
 };
 
-function submitReport() {
+async function submitReport() {
   const issue = document.getElementById("issue").value;
   const description = document.getElementById("description").value;
-  const photo = document.getElementById("photo").files[0];
 
   if (!description.trim()) {
     alert("Please describe the problem");
     return;
   }
 
-  const report = {
-    issue: issue,
-    description: description,
-    location: latitude && longitude
-      ? latitude + ", " + longitude
-      : "Not provided",
-    date: new Date().toLocaleString()
-  };
+  const { data: { user } } = await supabaseClient.auth.getUser();
 
-  let reports = JSON.parse(localStorage.getItem("flatfix_reports") || "[]");
+  if (!user) {
+    alert("Please login first");
+    return;
+  }
 
-  reports.push(report);
+  const { error } = await supabaseClient
+    .from("complaints")
+    .insert([{
+      owner_id: user.id,
+      category: issue,
+      description: description,
+      photo_url: null,
+      latitude: latitude || null,
+      longitude: longitude || null,
+      status: "Pending"
+    }]);
 
-  localStorage.setItem("flatfix_reports", JSON.stringify(reports));
+  if (error) {
+    alert("Save failed: " + error.message);
+    return;
+  }
 
   alert("Complaint saved successfully!");
 
@@ -302,15 +310,31 @@ async function signOut() {
       "Logged out successfully.";
   }
 }
-function showReports() {
-  const reports = JSON.parse(localStorage.getItem("flatfix_reports") || "[]");
+async function showReports() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    document.getElementById("reports").innerHTML = "Please login first.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("complaints")
+    .select("*")
+    .eq("owner_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    document.getElementById("reports").innerHTML = error.message;
+    return;
+  }
 
   document.getElementById("reports").innerHTML =
-    reports.length
-    ? reports.map(r =>
-      `<p><b>${r.issue}</b><br>${r.description}<br>${r.date}</p><hr>`
-    ).join("")
-    : "No reports submitted yet.";
+    data.length
+      ? data.map(r =>
+          `<p><b>${r.category}</b><br>${r.description}<br>${new Date(r.created_at).toLocaleString()}<br>Status: ${r.status}</p><hr>`
+        ).join("")
+      : "No reports submitted yet.";
 }
 
 showReports();
