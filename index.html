@@ -168,16 +168,13 @@ No reports submitted yet.
 let latitude = "";
 let longitude = "";
 
-function openForm(issue) {
-  document.getElementById("home").style.display = "none";
+  function openForm(issue) {
+  document.getElementById("home").style.display = "block";
   document.getElementById("form").style.display = "block";
   document.getElementById("issue").value = issue;
-}
+  }
+ 
 
-function goHome() {
-  document.getElementById("form").style.display = "none";
-  document.getElementById("home").style.display = "block";
-}
 
 function getLocation() {
   if (!navigator.geolocation) {
