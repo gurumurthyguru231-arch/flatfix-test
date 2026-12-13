@@ -213,8 +213,23 @@ document.getElementById("photo").onchange = function(event) {
   }
 };
 
-async function submitReport() {
-  const issue = document.getElementById("issue").value;
+async function submitReport() {const issueRaw = document.getElementById("issue").value;
+
+const categoryMap = {
+  "Road Damage": "road_damage",
+  "Potholes": "pothole",
+  "Garbage": "garbage",
+  "Street Lights": "street_light",
+  "Water Leakage": "water_leakage",
+  "road_damage": "road_damage",
+  "pothole": "pothole",
+  "garbage": "garbage",
+  "street_light": "street_light",
+  "water_leakage": "water_leakage"
+};
+
+const issue = categoryMap[issueRaw] || issueRaw;
+  
   const description = document.getElementById("description").value;
 
   if (!description.trim()) {
