@@ -222,7 +222,8 @@ async function submitReport() {
     return;
   }
 
-  const { data: { user } } = await supabaseClient.auth.getUser();
+  const { data: { session } } = await supabaseClient.auth.getSession();
+const user = session?.user;
 
   if (!user) {
     alert("Please login first");
