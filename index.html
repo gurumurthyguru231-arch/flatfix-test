@@ -4,395 +4,475 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flat Fix</title>
-
 <style>
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fa;
-  color: #222;
-}
-
-header {
-  background: #087b55;
-  color: white;
-  padding: 22px;
-  text-align: center;
-}
-
-.container {
-  padding: 18px;
-  max-width: 600px;
-  margin: auto;
-}
-
-.card {
-  background: white;
-  padding: 18px;
-  margin: 14px 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #ddd;
-}
-
-button {
-  background: #087b55;
-  color: white;
-  border: none;
-  padding: 13px;
-  width: 100%;
-  border-radius: 8px;
-  font-size: 16px;
-  margin-top: 10px;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-#form { display: none; }
-
-img {
-  max-width: 100%;
-  border-radius: 8px;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-}
+body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fa; color: #222; }
+header { background: #087b55; color: white; padding: 22px; text-align: center; }
+.container { padding: 18px; max-width: 600px; margin: auto; }
+.card { background: white; padding: 18px; margin: 14px 0; border-radius: 12px; box-shadow: 0 2px 8px #ddd; }
+button { background: #087b55; color: white; border: 0; padding: 13px; width: 100%; border-radius: 8px; font-size: 16px; margin-top: 10px; cursor: pointer; }
+button.secondary { background: #536273; }
+input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+textarea { resize: vertical; }
+#home, #form { display: none; }
+img, video { max-width: 100%; border-radius: 8px; }
+.small { color: #5c6670; font-size: 13px; overflow-wrap: anywhere; }
+.report-item { border-bottom: 1px solid #ddd; padding: 12px 0; overflow-wrap: anywhere; }
+footer { text-align: center; padding: 20px; }
+.status { padding: 9px 12px; background: #eef6f2; border-radius: 8px; margin: 8px 0; overflow-wrap: anywhere; }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<script>
-const SUPABASE_URL = "https://ajvxqfldmhmwnidewmpq.supabase.co";
-const SUPABASE_KEY = "sb_publishable_oCrmahUUhVjjcwlFZnKSwg_MiAvV5Z1";
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body>
-
 <header>
-<h1>FLAT FIX</h1>
-<p>Your City, Your Responsibility</p>
+  <h1>FLAT FIX</h1>
+  <p>Your City, Your Responsibility</p>
 </header>
 
 <div class="container">
+  <h2>Welcome to Flat Fix 👋</h2>
+  <p>Report local problems and help improve your city.</p>
 
-<h2>Welcome to Flat Fix 👋</h2>
-<p>Report local problems and help improve your city.</p>
-<div class="card" id="authBox">
-<h2>Flat Fix Login</h2>
-<input type="email" id="email" placeholder="Enter Email">
-<input type="password" id="password" placeholder="Create Password">
-<button onclick="signUp()">Sign Up</button>
-<button onclick="signIn()">Login</button>
-<p id="authMessage"></p>
-<button onclick="signOut()">Logout</button>
+  <div class="card" id="authBox">
+    <h2>Flat Fix Login</h2>
+    <input type="email" id="email" placeholder="Enter Email" autocomplete="email">
+    <input type="password" id="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
+    <button type="button" onclick="signUp()">Sign Up</button>
+    <button type="button" onclick="signIn()">Login</button>
+    <p id="authMessage" class="status">Login to open Flat Fix.</p>
+  </div>
+
+  <main id="home">
+    <div class="card">
+      <p id="welcomeMessage">You are logged in.</p>
+      <button type="button" class="secondary" onclick="signOut()">Logout</button>
+    </div>
+
+    <h2>Report an Issue</h2>
+    <div class="card">
+      🛣️ Road Damage
+      <button type="button" onclick="openForm('Road Damage')">Report Now</button>
+    </div>
+    <div class="card">
+      🕳️ Potholes
+      <button type="button" onclick="openForm('Potholes')">Report Now</button>
+    </div>
+    <div class="card">
+      🗑️ Garbage
+      <button type="button" onclick="openForm('Garbage')">Report Now</button>
+    </div>
+    <div class="card">
+      💡 Street Lights
+      <button type="button" onclick="openForm('Street Lights')">Report Now</button>
+    </div>
+    <div class="card">
+      💧 Water Leakage
+      <button type="button" onclick="openForm('Water Leakage')">Report Now</button>
+    </div>
+
+    <div id="form" class="card">
+      <h2>Submit Complaint</h2>
+      <label for="issue">Issue Type</label>
+      <input id="issue" readonly>
+
+      <label for="photo">Upload Photo (optional)</label>
+      <input type="file" id="photo" accept="image/*" capture="environment">
+      <img id="preview" alt="Selected photo preview" style="display:none;width:100%;max-width:300px;">
+
+      <label for="description">Problem Description</label>
+      <textarea id="description" rows="4" placeholder="Describe the problem..."></textarea>
+
+      <label>Location (required)</label>
+      <button type="button" onclick="getLocation()">Get GPS Location</button>
+      <p id="location" class="status">Location not selected. Tap Get GPS Location.</p>
+
+      <button type="button" id="submitButton" onclick="submitReport()">Submit Complaint</button>
+      <button type="button" class="secondary" onclick="goHome()">Back</button>
+    </div>
+
+    <h2>My Reports</h2>
+    <div id="reports" class="card">Loading reports...</div>
+
+    <section class="card">
+      <h2>🌍 Flat Fix Community</h2>
+      <p>Share what's happening in your area.</p>
+      <textarea id="postText" placeholder="What's happening near you?" rows="3"></textarea>
+      <input type="file" id="postPhoto" accept="image/*,video/*">
+      <button type="button" onclick="createPost()">➕ Create Post</button>
+      <p class="small">Community posts currently appear on this device/browser only. They are not saved to the database yet.</p>
+      <div id="communityFeed"></div>
+    </section>
+  </main>
 </div>
-<div id="home" style="display:none;">
-<h2>Report an Issue</h2>
-<div class="card">
-🛣️ Road Damage
-<button onclick="openForm('Road Damage')">Report Now</button>
-</div>
 
-<div class="card">
-🕳️ Potholes
-<button onclick="openForm('Potholes')">Report Now</button>
-</div>
-
-<div class="card">
-🗑️ Garbage
-<button onclick="openForm('Garbage')">Report Now</button>
-</div>
-
-<div class="card">
-💡 Street Lights
-<button onclick="openForm('Street Lights')">Report Now</button>
-</div>
-
-<div class="card">
-💧 Water Leakage
-<button onclick="openForm('Water Leakage')">Report Now</button>
-</div>
-
-
-<div id="form" class="card">
-<h2>Submit Complaint</h2>
-
-<label>Issue Type</label>
-<input id="issue" readonly>
-
-<label>Upload Photo</label>
-<input type="file" id="photo" accept="image/*" capture="environment">
-<br><br>
-<img id="preview"
-src=""
-style="display:none;width:100%;max-width:300px;border-radius:12px;">
-<br>
-<img id="preview" style="display:none">
-
-<label>Problem Description</label>
-<textarea id="description" rows="4"
-placeholder="Describe the problem..."></textarea>
-
-<label>Location</label>
-<button onclick="getLocation()">Get GPS Location</button>
-<p id="location">Location not selected</p>
-
-<button onclick="submitReport()">Submit Complaint</button>
-<button onclick="goHome()">Back</button>
-</div>
-
-<h2>My Reports</h2>
-<div id="reports" class="card">
-No reports submitted yet.
-</div>
-
-
-
-<footer>
-© 2026 Flat Fix | Making Cities Better
-</footer>
+<footer>© 2026 Flat Fix | Making Cities Better</footer>
 
 <script>
+const SUPABASE_URL = "https://ajvxqfldmhmwnidewmpq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_oCrmahUUhVjjcwlFZnKSwg_MiAvV5Z1";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let latitude = "";
-let longitude = "";
-
-  function openForm(issue) {
-  document.getElementById("home").style.display = "block";
-  document.getElementById("form").style.display = "block";
-  document.getElementById("issue").value = issue;
-  document.getElementById("form").scrollIntoView({ behavior: "smooth" });
-  }
- 
-
-
-function getLocation() {
-  if (!navigator.geolocation) {
-    alert("GPS not supported");
-    return;
-  }
-
-  navigator.geolocation.getCurrentPosition(
-    function(position) {
-      latitude = position.coords.latitude;
-      longitude = position.coords.longitude;
-
-      document.getElementById("location").innerText =
-        latitude + ", " + longitude;
-    },
-    function() {
-      alert("Please allow location permission");
-    }
-  );
-}
-
-document.getElementById("photo").onchange = function(event) {
-  const file = event.target.files[0];
-
-  if (file) {
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-      const preview = document.getElementById("preview");
-      preview.src = e.target.result;
-      preview.style.display = "block";
-    };
-
-    reader.readAsDataURL(file);
-  }
-};
-
-async function submitReport() {const issueRaw = document.getElementById("issue").value;
+let latitude = null;
+let longitude = null;
 
 const categoryMap = {
   "Road Damage": "road_damage",
   "Potholes": "pothole",
   "Garbage": "garbage",
   "Street Lights": "street_light",
-  "Water Leakage": "water_leakage",
-  "road_damage": "road_damage",
-  "pothole": "pothole",
-  "garbage": "garbage",
-  "street_light": "street_light",
-  "water_leakage": "water_leakage"
+  "Water Leakage": "water_leakage"
 };
 
-const issue = categoryMap[issueRaw] || issueRaw;
-  
-  const description = document.getElementById("description").value;
+function setMessage(message) {
+  document.getElementById("authMessage").textContent = message;
+}
 
-  if (!description.trim()) {
-    alert("Please describe the problem");
-    return;
-  }
-
-  const { data: { session } } = await supabaseClient.auth.getSession();
-const user = session?.user;
-
-  if (!user) {
-    alert("Please login first");
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("complaints")
-    .insert([{
-      owner_id: user.id,
-      category: issue,
-      description: description,
-      photo_url: null,
-      latitude: latitude || null,
-      longitude: longitude || null,
-      status: "Pending"
-    }]);
-
-  if (error) {
-    alert("Save failed: " + error.message);
-    return;
-  }
-
-  alert("Complaint saved successfully!");
-
-  document.getElementById("description").value = "";
-  document.getElementById("photo").value = "";
-  document.getElementById("preview").style.display = "none";
-
-  goHome();
+function showHome(user) {
+  document.getElementById("authBox").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  document.getElementById("welcomeMessage").textContent =
+    "Logged in as " + (user.email || "Flat Fix user");
   showReports();
 }
+
+function showLogin() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("authBox").style.display = "block";
+}
+
 async function signUp() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-
   if (!email || password.length < 6) {
-    alert("Enter valid email and password (minimum 6 characters)");
+    alert("Enter a valid email and a password with at least 6 characters.");
     return;
   }
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
-
+  const { data, error } = await supabaseClient.auth.signUp({ email, password });
   if (error) {
-    alert(error.message);
-  } else if (data.session) {
-    document.getElementById("authMessage").innerText =
-      "Signup successful!";
+    alert("Signup failed: " + error.message);
+    return;
+  }
+
+  if (data.session) {
+    setMessage("Signup successful. You are logged in.");
+    showHome(data.session.user);
   } else {
-    document.getElementById("authMessage").innerText =
-      "Check your email to confirm your account.";
+    setMessage("Signup created. Check your email to confirm, then login.");
+    alert("Please check your email for the confirmation link, if email confirmation is enabled.");
   }
 }
 
 async function signIn() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  if (!email || !password) {
+    alert("Enter your email and password.");
+    return;
+  }
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
   if (error) {
-    alert(error.message);
-  } else {
-    document.getElementById("authMessage").innerText =
-      "Welcome to Flat Fix! Login successful.";
-document.getElementById("home").style.display = "block";
-document.getElementById("authBox").style.display = "none";  }
+    alert("Login failed: " + error.message);
+    return;
+  }
+
+  setMessage("Login successful.");
+  showHome(data.user);
 }
 
 async function signOut() {
   const { error } = await supabaseClient.auth.signOut();
-
   if (error) {
-    alert(error.message);
-  } else {
-    document.getElementById("authMessage").innerText =
-      "Logged out successfully.";
+    alert("Logout failed: " + error.message);
+    return;
+  }
+  latitude = null;
+  longitude = null;
+  showLogin();
+  setMessage("Logged out successfully.");
+}
+
+function openForm(issueName) {
+  document.getElementById("form").style.display = "block";
+  document.getElementById("issue").value = issueName;
+  document.getElementById("description").value = "";
+  document.getElementById("photo").value = "";
+  document.getElementById("preview").style.display = "none";
+  latitude = null;
+  longitude = null;
+  document.getElementById("location").textContent =
+    "Location not selected. Tap Get GPS Location.";
+  document.getElementById("form").scrollIntoView({ behavior: "smooth" });
+}
+
+function goHome() {
+  document.getElementById("form").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getLocation() {
+  if (!navigator.geolocation) {
+    alert("This browser does not support GPS location.");
+    return;
+  }
+
+  const locationText = document.getElementById("location");
+  locationText.textContent = "Getting GPS location... Please wait.";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude;
+      locationText.textContent =
+        "GPS location captured: " + latitude.toFixed(6) + ", " + longitude.toFixed(6);
+    },
+    function(error) {
+      latitude = null;
+      longitude = null;
+      let message = "Could not get GPS location. ";
+      if (error.code === 1) message += "Allow location permission for this website in browser settings.";
+      else if (error.code === 2) message += "Location is unavailable. Turn on device Location/GPS and try again.";
+      else if (error.code === 3) message += "GPS request timed out. Move outdoors and try again.";
+      else message += "Please try again.";
+      locationText.textContent = message;
+      alert(message);
+    },
+    { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
+  );
+}
+
+document.getElementById("photo").addEventListener("change", function(event) {
+  const file = event.target.files && event.target.files[0];
+  const preview = document.getElementById("preview");
+  if (!file) {
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    event.target.value = "";
+    return;
+  }
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+async function uploadComplaintPhoto(file, userId) {
+  if (!file) return null;
+
+  const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const filePath = userId + "/" + Date.now() + "." + extension;
+  const { error } = await supabaseClient.storage
+    .from("complaint-photos")
+    .upload(filePath, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+
+  if (error) throw new Error("Photo upload failed: " + error.message);
+  return filePath;
+}
+
+async function submitReport() {
+  const button = document.getElementById("submitButton");
+  const issueName = document.getElementById("issue").value;
+  const category = categoryMap[issueName];
+  const description = document.getElementById("description").value.trim();
+  const photoFile = document.getElementById("photo").files[0];
+
+  if (!category) {
+    alert("Please choose a valid issue type.");
+    return;
+  }
+  if (!description) {
+    alert("Please describe the problem.");
+    return;
+  }
+  if (latitude === null || longitude === null) {
+    alert("GPS location is required. Tap Get GPS Location and wait until coordinates appear.");
+    return;
+  }
+
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError || !user) {
+    alert("Your login session has expired. Please login again.");
+    showLogin();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const photoPath = await uploadComplaintPhoto(photoFile, user.id);
+
+    const { error } = await supabaseClient
+      .from("complaints")
+      .insert([{
+        owner_id: user.id,
+        category: category,
+        description: description,
+        photo_url: photoPath,
+        latitude: latitude,
+        longitude: longitude,
+        status: "Pending"
+      }]);
+
+    if (error) throw new Error("Complaint save failed: " + error.message);
+
+    alert("Complaint saved successfully!");
+    document.getElementById("description").value = "";
+    document.getElementById("photo").value = "";
+    document.getElementById("preview").removeAttribute("src");
+    document.getElementById("preview").style.display = "none";
+    latitude = null;
+    longitude = null;
+    document.getElementById("location").textContent = "Location not selected.";
+    goHome();
+    await showReports();
+  } catch (error) {
+    alert(error.message || "Something went wrong while saving.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Complaint";
   }
 }
-async function showReports() {
-  const { data: { user } } = await supabaseClient.auth.getUser();
 
-  if (!user) {
-    document.getElementById("reports").innerHTML = "Please login first.";
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+  });
+}
+
+async function showReports() {
+  const reportsBox = document.getElementById("reports");
+  reportsBox.textContent = "Loading reports...";
+
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError || !user) {
+    reportsBox.textContent = "Please login to see your reports.";
     return;
   }
 
   const { data, error } = await supabaseClient
     .from("complaints")
-    .select("*")
+    .select("id, category, description, photo_url, latitude, longitude, status, created_at")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 
   if (error) {
-    document.getElementById("reports").innerHTML = error.message;
+    reportsBox.textContent = "Could not load reports: " + error.message;
+    return;
+  }
+  if (!data || data.length === 0) {
+    reportsBox.textContent = "No reports submitted yet.";
     return;
   }
 
-  document.getElementById("reports").innerHTML =
-    data.length
-      ? data.map(r =>
-          `<p><b>${r.category}</b><br>${r.description}<br>${new Date(r.created_at).toLocaleString()}<br>Status: ${r.status}</p><hr>`
-        ).join("")
-      : "No reports submitted yet.";
+  reportsBox.innerHTML = "";
+  for (const report of data) {
+    const item = document.createElement("div");
+    item.className = "report-item";
+    const categoryLabel = report.category.replaceAll("_", " ");
+    item.innerHTML =
+      "<b>" + escapeHTML(categoryLabel) + "</b><br>" +
+      escapeHTML(report.description) + "<br>" +
+      "<span class='small'>" + escapeHTML(new Date(report.created_at).toLocaleString()) +
+      "<br>Status: " + escapeHTML(report.status || "Pending") +
+      "<br>GPS: " + escapeHTML(report.latitude) + ", " + escapeHTML(report.longitude) +
+      "</span>";
+
+    if (report.photo_url) {
+      const { data: signedData, error: signedError } = await supabaseClient.storage
+        .from("complaint-photos")
+        .createSignedUrl(report.photo_url, 3600);
+      if (!signedError && signedData && signedData.signedUrl) {
+        const photo = document.createElement("img");
+        photo.src = signedData.signedUrl;
+        photo.alt = "Complaint photo";
+        photo.style.marginTop = "10px";
+        item.appendChild(photo);
+      }
+    }
+    reportsBox.appendChild(item);
+  }
 }
 
-showReports();
-
-</script>
-<section style="padding:20px;background:#fff;margin:15px;border-radius:12px;">
-  <h2>🌍 Flat Fix Community</h2>
-  <p>Share what's happening in your area.</p>
-
-  <textarea id="postText" placeholder="What's happening near you?"
-  style="width:100%;padding:12px;height:80px;"></textarea>
-
-  <input type="file" id="postPhoto" accept="image/*,video/*">
-
-  <button onclick="createPost()"
-  style="padding:12px;background:#1769ff;color:white;border:0;border-radius:8px;">
-  ➕ Create Post
-  </button>
-
-  <div id="communityFeed"></div>
-</section>
-
-<script>
 function createPost() {
-  let text = document.getElementById("postText").value.trim();
-
-  if (!text) {
-    alert("Please write something!");
+  const text = document.getElementById("postText").value.trim();
+  const file = document.getElementById("postPhoto").files[0];
+  if (!text && !file) {
+    alert("Write something or choose a photo/video.");
     return;
   }
 
-  let post = document.createElement("div");
-  post.style.cssText = "padding:15px;margin-top:15px;background:#f1f4f9;border-radius:10px;";
+  const post = document.createElement("div");
+  post.className = "report-item";
 
-  post.innerHTML = `
-    <p>${text.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</p>
-    <button onclick="this.innerText='❤️ Liked'">🤍 Like</button>
-    <button onclick="let c=prompt('Write a comment');if(c) this.parentElement.querySelector('.comments').innerHTML += '<p>'+c.replace(/</g,'&lt;')+'</p>'">💬 Comment</button>
-    <div class="comments"></div>
-  `;
+  if (text) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    post.appendChild(paragraph);
+  }
 
+  if (file) {
+    const mediaUrl = URL.createObjectURL(file);
+    let media;
+    if (file.type.startsWith("video/")) {
+      media = document.createElement("video");
+      media.controls = true;
+    } else if (file.type.startsWith("image/")) {
+      media = document.createElement("img");
+    } else {
+      alert("Choose an image or video file.");
+      return;
+    }
+    media.src = mediaUrl;
+    post.appendChild(media);
+  }
+
+  const likeButton = document.createElement("button");
+  likeButton.textContent = "🤍 Like";
+  likeButton.onclick = function() {
+    likeButton.textContent = likeButton.textContent === "🤍 Like" ? "❤️ Liked" : "🤍 Like";
+  };
+
+  const commentButton = document.createElement("button");
+  commentButton.className = "secondary";
+  commentButton.textContent = "💬 Comment";
+  const comments = document.createElement("div");
+  commentButton.onclick = function() {
+    const comment = prompt("Write a comment");
+    if (comment && comment.trim()) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = comment.trim();
+      comments.appendChild(paragraph);
+    }
+  };
+
+  post.appendChild(likeButton);
+  post.appendChild(commentButton);
+  post.appendChild(comments);
   document.getElementById("communityFeed").prepend(post);
+
   document.getElementById("postText").value = "";
+  document.getElementById("postPhoto").value = "";
 }
+
+async function initializeApp() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    setMessage("Could not check login: " + error.message);
+    showLogin();
+    return;
+  }
+  if (data.session && data.session.user) {
+    showHome(data.session.user);
+  } else {
+    showLogin();
+  }
+}
+
+initializeApp();
 </script>
 </body>
 </html>
