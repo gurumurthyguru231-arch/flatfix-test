@@ -314,7 +314,7 @@ async function submitReport() {
         photo_url: photoPath,
         latitude: latitude,
         longitude: longitude,
-        status: "Pending"
+        status: "submitted"
       }]);
 
     if (error) throw new Error("Complaint save failed: " + error.message);
