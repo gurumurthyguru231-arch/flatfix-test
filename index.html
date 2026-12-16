@@ -278,7 +278,7 @@ async function submitReport() {
   const category = categoryMap[issueName];
   const description = document.getElementById("description").value.trim();
   const photoFile = document.getElementById("photo").files[0];
-
+alert(photoFile ? "Photo selected" : "No photo selected");
   if (!category) {
     alert("Please choose a valid issue type.");
     return;
