@@ -133,7 +133,9 @@ function showHome(user) {
   document.getElementById("welcomeMessage").textContent =
     "Logged in as " + (user.email || "Flat Fix user");
   showReports();
+loadCommunityPosts();
 }
+
 
 function showLogin() {
   document.getElementById("home").style.display = "none";
