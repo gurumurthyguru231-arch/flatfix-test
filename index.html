@@ -399,6 +399,175 @@ async function showReports() {
   }
 }
 
+async function loadCommunityPosts() {
+  const feed = document.getElementById("communityFeed");
+
+  if (!feed) {
+    console.log("communityFeed not found");
+    return;
+  }
+
+  feed.textContent = "Loading posts...";
+
+  try {
+    const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+      feed.textContent = "Please login to view posts.";
+      return;
+    }
+
+    const { data: posts, error } = await supabaseClient
+      .from("community_posts")
+      .select("id, user_id, content, photo_url, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    feed.innerHTML = "";
+
+    if (!posts || posts.length === 0) {
+      feed.textContent = "No community posts yet.";
+      return;
+    }
+
+    for (const post of posts) {
+      const card = document.createElement("div");
+      card.className = "post-card";
+      card.style.padding = "12px";
+      card.style.marginBottom = "15px";
+      card.style.border = "1px solid #ddd";
+      card.style.borderRadius = "10px";
+
+      const content = document.createElement("p");
+      content.textContent = post.content || "";
+      card.appendChild(content);
+
+      const date = document.createElement("small");
+      date.textContent = new Date(post.created_at).toLocaleString();
+      card.appendChild(date);
+
+      if (post.photo_url) {
+        const { data: photoData, error: photoError } =
+          await supabaseClient.storage
+            .from("complaint-photos")
+            .createSignedUrl(post.photo_url, 3600);
+
+        if (!photoError && photoData?.signedUrl) {
+          const photo = document.createElement("img");
+          photo.src = photoData.signedUrl;
+          photo.alt = "Community photo";
+          photo.style.width = "100%";
+          photo.style.marginTop = "10px";
+          photo.style.borderRadius = "8px";
+          card.appendChild(photo);
+        }
+      }
+
+      const { data: likes, error: likesError } =
+        await supabaseClient
+          .from("community_likes")
+          .select("user_id")
+          .eq("post_id", post.id);
+
+      if (likesError) throw likesError;
+
+      const liked = likes.some(item => item.user_id === user.id);
+
+      const likeButton = document.createElement("button");
+      likeButton.textContent =
+        (liked ? "❤️ Liked" : "🤍 Like") +
+        " (" + likes.length + ")";
+
+      likeButton.onclick = async function () {
+        try {
+          if (liked) {
+            const { error } = await supabaseClient
+              .from("community_likes")
+              .delete()
+              .eq("post_id", post.id)
+              .eq("user_id", user.id);
+
+            if (error) throw error;
+          } else {
+            const { error } = await supabaseClient
+              .from("community_likes")
+              .insert({
+                post_id: post.id,
+                user_id: user.id
+              });
+
+            if (error) throw error;
+          }
+
+          await loadCommunityPosts();
+        } catch (err) {
+          alert("Like failed: " + err.message);
+        }
+      };
+
+      card.appendChild(likeButton);
+
+      const commentButton = document.createElement("button");
+      commentButton.textContent = "💬 Comment";
+
+      commentButton.onclick = async function () {
+        const commentText = prompt("Write your comment:");
+
+        if (!commentText || !commentText.trim()) return;
+
+        try {
+          const { error } = await supabaseClient
+            .from("community_comments")
+            .insert({
+              post_id: post.id,
+              user_id: user.id,
+              comment: commentText.trim()
+            });
+
+          if (error) throw error;
+
+          await loadCommunityPosts();
+        } catch (err) {
+          alert("Comment failed: " + err.message);
+        }
+      };
+
+      card.appendChild(commentButton);
+
+      const { data: comments, error: commentsError } =
+        await supabaseClient
+          .from("community_comments")
+          .select("id, comment, user_id, created_at")
+          .eq("post_id", post.id)
+          .order("created_at", { ascending: true });
+
+      if (commentsError) throw commentsError;
+
+      const commentArea = document.createElement("div");
+      commentArea.style.marginTop = "10px";
+
+      const commentHeading = document.createElement("strong");
+      commentHeading.textContent = "Comments (" + comments.length + ")";
+      commentArea.appendChild(commentHeading);
+
+      comments.forEach(item => {
+        const p = document.createElement("p");
+        p.textContent = item.comment;
+        p.style.padding = "5px";
+        commentArea.appendChild(p);
+      });
+
+      card.appendChild(commentArea);
+      feed.appendChild(card);
+    }
+
+  } catch (error) {
+    feed.textContent = "Could not load posts: " + error.message;
+  }
+}
+  
 async function createPost() {
   const button = document.querySelector('button[onclick="createPost()"]');
   const text = document.getElementById("postText").value.trim();
