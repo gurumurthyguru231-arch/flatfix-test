@@ -589,8 +589,11 @@ async function createPost() {
     let photoPath = null;
 
     if (file) {
-      if (!file.type.startsWith("image/")) {
-        throw new Error("Please choose an image file.");
+      if (
+  !file.type.startsWith("image/") &&
+  !file.type.startsWith("video/")
+) {
+  throw new Error("Please choose an image or video file.");
       }
 
       const extension = (file.name.split(".").pop() || "jpg")
