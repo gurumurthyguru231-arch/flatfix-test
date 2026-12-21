@@ -631,52 +631,7 @@ async function createPost() {
     button.disabled = false;
   }
 }
-async function loadCommunityPosts() {
-  const feed = document.getElementById("communityFeed");
-  feed.textContent = "Loading posts...";
 
-  const { data, error } = await supabaseClient
-    .from("community_posts")
-    .select("id, content, photo_url, created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    feed.textContent = "Could not load posts: " + error.message;
-    return;
-  }
-
-  feed.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    feed.textContent = "No community posts yet.";
-    return;
-  }
-
-  for (const post of data) {
-    const item = document.createElement("div");
-    item.className = "report-item";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = post.content || "";
-    item.appendChild(paragraph);
-
-    if (post.photo_url) {
-      const { data: photoData, error: photoError } =
-        await supabaseClient.storage
-          .from("complaint-photos")
-          .createSignedUrl(post.photo_url, 3600);
-
-      if (!photoError && photoData?.signedUrl) {
-        const photo = document.createElement("img");
-        photo.src = photoData.signedUrl;
-        photo.alt = "Community photo";
-        item.appendChild(photo);
-      }
-    }
-
-    feed.appendChild(item);
-  }
-}
 async function initializeApp() {
   const { data, error } = await supabaseClient.auth.getSession();
   if (error) {
