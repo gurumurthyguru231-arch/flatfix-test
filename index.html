@@ -690,16 +690,77 @@ async function createPost() {
     button.disabled = false;
   }
 }
+async function saveMyProfile() {
+  const username = document.getElementById("profileUsername")
+    .value.trim().replace(/^@/, "").toLowerCase();
 
+  const bio = document.getElementById("profileBio").value.trim();
+  const message = document.getElementById("profileMessage");
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    message.textContent = "Username must be 3-20 characters.";
+    return;
+  }
+
+  try {
+    const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !user) throw new Error("Please login first.");
+
+    const { error } = await supabaseClient
+      .from("profiles")
+      .upsert({
+        user_id: user.id,
+        username: username,
+        bio: bio
+      }, { onConflict: "user_id" });
+
+    if (error) throw error;
+
+    message.textContent = "Profile saved successfully!";
+    document.getElementById("profileDisplay").textContent =
+      "@" + username + " — " + bio;
+
+  } catch (error) {
+    message.textContent = "Profile error: " + error.message;
+  }
+}
+
+async function loadMyProfile() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("username, bio")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    document.getElementById("profileMessage").textContent = error.message;
+    return;
+  }
+
+  if (data) {
+    document.getElementById("profileUsername").value = data.username || "";
+    document.getElementById("profileBio").value = data.bio || "";
+    document.getElementById("profileDisplay").textContent =
+      "@" + data.username + " — " + (data.bio || "");
+  }
+}
 async function initializeApp() {
   const { data, error } = await supabaseClient.auth.getSession();
+
   if (error) {
     setMessage("Could not check login: " + error.message);
     showLogin();
     return;
   }
+
   if (data.session && data.session.user) {
     showHome(data.session.user);
+    await loadMyProfile();
   } else {
     showLogin();
   }
