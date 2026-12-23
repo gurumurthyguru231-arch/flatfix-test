@@ -498,6 +498,58 @@ async function loadCommunityPosts() {
   }
       }
 
+    if (post.user_id !== user.id) {
+      const { data: followRow, error: followError } =
+        await supabaseClient
+          .from("community_follows")
+          .select("follower_id")
+          .eq("follower_id", user.id)
+          .eq("following_id", post.user_id)
+          .maybeSingle();
+
+      if (followError) throw followError;
+
+      let isFollowing = !!followRow;
+
+      const followButton = document.createElement("button");
+      followButton.textContent = isFollowing ? "Following" : "Follow";
+
+      followButton.onclick = async function () {
+        followButton.disabled = true;
+
+        try {
+          if (isFollowing) {
+            const { error } = await supabaseClient
+              .from("community_follows")
+              .delete()
+              .eq("follower_id", user.id)
+              .eq("following_id", post.user_id);
+
+            if (error) throw error;
+            isFollowing = false;
+          } else {
+            const { error } = await supabaseClient
+              .from("community_follows")
+              .insert({
+                follower_id: user.id,
+                following_id: post.user_id
+              });
+
+            if (error) throw error;
+            isFollowing = true;
+          }
+
+          followButton.textContent = isFollowing ? "Following" : "Follow";
+        } catch (error) {
+          alert("Follow error: " + error.message);
+        } finally {
+          followButton.disabled = false;
+        }
+      };
+
+      card.appendChild(followButton);
+    }
+
       const { data: likes, error: likesError } =
         await supabaseClient
           .from("community_likes")
