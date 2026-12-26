@@ -1,14 +1,210 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flat Fix</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f4;color:#17251f;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#087b55;color:white;padding:22px 18px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+.screen{display:none;padding:16px}
+.screen.active{display:block}
+.card,.post{background:white;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #102b1710}
+h2{margin-top:5px}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #dce7e1;border-radius:12px;font-size:16px;background:#fff}
+textarea{min-height:90px}
+button{border:0;border-radius:12px;padding:13px 16px;background:#087b55;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#e8f3ee;color:#087b55}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.category{background:#f6faf8;border:1px solid #dce9e2;padding:22px 12px;text-align:left;border-radius:17px;font-size:17px;font-weight:bold;color:#17251f;min-height:110px}
+.category span{display:block;font-size:30px;margin-bottom:12px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e4ebe7;display:none;justify-content:space-around;padding:9px 2px;z-index:10}
+.bottomnav button{background:transparent;color:#68766f;font-size:12px;padding:9px 5px;margin:0}
+.bottomnav button.active{background:#e8f3ee;color:#087b55}
+.posthead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.username{font-weight:bold;color:#087b55}
+.small{font-size:12px;color:#718078}
+.postmedia{width:100%;max-height:520px;object-fit:contain;background:#111;border-radius:14px;margin-top:10px}
+.postactions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.pill{display:inline-block;background:#e8f3ee;color:#087b55;padding:7px 12px;border-radius:20px}
+.empty{text-align:center;color:#718078;padding:30px}
+#complaintPreview{width:100%;max-height:250px;object-fit:contain;display:none}
+#uploadProgress{height:5px;background:#087b55;width:0%;border-radius:10px;transition:width .3s}
+.reel{height:75vh;min-height:450px;max-height:750px;background:#111;border-radius:18px;position:relative;overflow:hidden;margin:14px 0;scroll-snap-align:start}
+.reel video{width:100%;height:100%;object-fit:contain}
+.reelinfo{position:absolute;bottom:20px;left:15px;color:white;text-shadow:0 1px 4px black;max-width:75%}
+.reelactions{position:absolute;right:10px;bottom:20px;display:flex;flex-direction:column}
+.reelactions button{border-radius:50%;width:45px;height:45px;font-size:20px}
+#reelsFeed{scroll-snap-type:y mandatory}
+.profiletop{text-align:center}
+.avatar{width:75px;height:75px;border-radius:50%;background:#087b55;color:white;font-size:32px;display:grid;place-items:center;margin:auto}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:18px 0}
+.stats b{display:block;font-size:20px}
+.postgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.postgrid img,.postgrid video{width:100%;height:115px;object-fit:cover;background:#ddd}
+#publicProfileScreen .postgrid img,#publicProfileScreen .postgrid video{height:115px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌿 FLAT FIX</h1>
+<p>Your City, Your Responsibility</p>
+</header>
+
+<div id="authBox" class="screen active">
+<div class="card">
+<h2>Welcome to Flat Fix</h2>
+<p>Login or create your account</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signIn()">Login</button>
+<button class="secondary" onclick="signUp()">Create Account</button>
+<button class="secondary" onclick="googleLogin()">Continue with Google</button>
+<p id="authMessage" class="small"></p>
+</div>
+</div>
+
+<main id="app" style="display:none">
+
+<section id="homeScreen" class="screen active">
+<div class="card">
+<h2 id="helloText">Hello 👋</h2>
+<p>Report local problems and help make your area better.</p>
+<div class="grid">
+<button class="category" onclick="openComplaint('Road Damage')"><span>🛣️</span>Road Damage</button>
+<button class="category" onclick="openComplaint('Potholes')"><span>🕳️</span>Potholes</button>
+<button class="category" onclick="openComplaint('Garbage')"><span>🗑️</span>Garbage</button>
+<button class="category" onclick="openComplaint('Street Lights')"><span>💡</span>Street Lights</button>
+<button class="category" onclick="openComplaint('Water Leakage')"><span>💧</span>Water Leakage</button>
+</div>
+</div>
+<div class="card">
+<h3>Quick Actions</h3>
+<button onclick="showScreen('reports')">My Reports</button>
+<button class="secondary" onclick="showScreen('feed')">Community Feed</button>
+</div>
+<div class="card">
+<h3>How Flat Fix works</h3>
+<p>Choose an issue, add a description and GPS location, then submit. Track your complaints in Reports.</p>
+</div>
+</section>
+
+<section id="complaintScreen" class="screen">
+<div class="card">
+<h2>Report an Issue</h2>
+<label>Issue Category</label>
+<select id="issue">
+<option value="">Choose category</option>
+<option>Road Damage</option><option>Potholes</option>
+<option>Garbage</option><option>Street Lights</option>
+<option>Water Leakage</option>
+</select>
+<textarea id="description" placeholder="Describe the problem"></textarea>
+<label>Upload Photo</label>
+<input id="complaintPhoto" type="file" accept="image/*" capture="environment">
+<img id="complaintPreview">
+<button class="secondary" onclick="getLocation()">📍 Get GPS Location</button>
+<p id="locationStatus" class="small">Location not selected.</p>
+<button id="submitComplaintButton" onclick="submitComplaint()">Submit Complaint</button>
+<button class="secondary" onclick="showScreen('home')">Cancel</button>
+</div>
+</section>
+
+<section id="reportsScreen" class="screen">
+<div class="card"><h2>My Reports</h2><div id="reportsList"></div></div>
+</section>
+
+<section id="createScreen" class="screen">
+<div class="card">
+<h2>Create Post</h2>
+<textarea id="postText" placeholder="Write a caption..."></textarea>
+<label>Choose Photo or Video</label>
+<input id="postMedia" type="file" accept="image/*,video/*">
+<p class="small">Video size limit: 50 MB</p>
+<div style="height:5px;background:#e8eee9;border-radius:10px"><div id="uploadProgress"></div></div>
+<p id="uploadMessage" class="small"></p>
+<button id="createPostButton" onclick="createPost()">Publish Post</button>
+</div>
+</section>
+
+<section id="feedScreen" class="screen">
+<div class="card">
+<h2>Community</h2>
+<button id="postsTab" onclick="showFeedMode('posts')">Posts</button>
+<button id="reelsTab" class="secondary" onclick="showFeedMode('reels')">▶ Reels</button>
+</div>
+<div id="communityFeed"></div>
+<div id="reelsFeed" style="display:none"></div>
+</section>
+
+<section id="profileScreen" class="screen">
+<div class="card profiletop">
+<div class="avatar" id="avatarLetter">F</div>
+<h2 id="profileDisplayName">@user</h2>
+<p id="profileBioDisplay"></p>
+<div class="stats">
+<div><b id="myPostCount">0</b>Posts</div>
+<div><b id="myFollowers">0</b>Followers</div>
+<div><b id="myFollowing">0</b>Following</div>
+</div>
+<p id="uploadCounts" class="small">0 photos · 0 videos</p>
+</div>
+<div class="card">
+<h3>Edit Profile</h3>
+<input id="profileUsername" placeholder="Username">
+<textarea id="profileBio" placeholder="Bio"></textarea>
+<button onclick="saveMyProfile()">Save Profile</button>
+<p id="profileMessage" class="small"></p>
+</div>
+<div class="card"><h3>My Posts</h3><div id="myPostGrid" class="postgrid"></div></div>
+<button class="secondary" onclick="signOut()">Logout</button>
+</section>
+
+<section id="publicProfileScreen" class="screen">
+<div class="card profiletop">
+<div class="avatar" id="publicAvatar">U</div>
+<h2 id="publicName">@user</h2>
+<p id="publicBio"></p>
+<div class="stats">
+<div><b id="publicPosts">0</b>Posts</div>
+<div><b id="publicFollowers">0</b>Followers</div>
+<div><b id="publicFollowing">0</b>Following</div>
+</div>
+<button id="publicFollowBtn">Follow</button>
+</div>
+<div class="card"><h3>Posts</h3><div id="publicPostGrid" class="postgrid"></div></div>
+<button class="secondary" onclick="showScreen('feed')">Back to Feed</button>
+</section>
+
+</main>
+
+<nav id="bottomNav" class="bottomnav">
+<button data-screen="home" onclick="showScreen('home')">⌂<br>Home</button>
+<button data-screen="reports" onclick="showScreen('reports')">▤<br>Reports</button>
+<button data-screen="create" onclick="showScreen('create')">＋<br>Create</button>
+<button data-screen="feed" onclick="showScreen('feed')">◎<br>Feed</button>
+<button data-screen="profile" onclick="showScreen('profile')">◉<br>Profile</button>
+</nav>
+
+<script>
 const SUPABASE_URL="https://ajvxqfldmhmwnidewmpq.supabase.co";
 const SUPABASE_KEY="sb_publishable_oCrmahUUhVjjcwlFZnKSwg_MiAvV5Z1";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const BUCKET="complaint-photos";
 const categories={"Road Damage":"road_damage","Potholes":"pothole","Garbage":"garbage","Street Lights":"street_light","Water Leakage":"water_leakage"};
-let currentUser=null,latitude=null,longitude=null,feedMode="posts",publicUserId=null;
+let currentUser=null,latitude=null,longitude=null,feedMode="posts";
 
 function el(id){return document.getElementById(id)}
 function say(id,msg){el(id).textContent=msg}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
 function showAuth(m){el("authBox").style.display="block";el("app").style.display="none";el("bottomNav").style.display="none";if(m)say("authMessage",m)}
 function showApp(user){
  currentUser=user;el("authBox").style.display="none";el("app").style.display="block";el("bottomNav").style.display="flex";
@@ -17,42 +213,38 @@ function showApp(user){
 function showScreen(n){
  if(!currentUser)return;
  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- const s=el(n+"Screen");if(s)s.classList.add("active");
+ el(n+"Screen").classList.add("active");
  document.querySelectorAll(".bottomnav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===n));
  if(n==="reports")loadReports();
  if(n==="feed")loadCommunityPosts();
  if(n==="profile")loadMyProfile();
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo(0,0);
 }
 async function signUp(){
  const email=el("email").value.trim(),password=el("password").value;
- if(!email||password.length<6){say("authMessage","Enter email and password of at least 6 characters.");return}
+ if(!email||password.length<6){say("authMessage","Enter email and password (minimum 6 characters).");return}
  const {data,error}=await db.auth.signUp({email,password});
  if(error)say("authMessage",error.message);
  else if(data.session)showApp(data.user);
  else say("authMessage","Account created. Confirm your email, then login.");
 }
 async function signIn(){
- const email=el("email").value.trim(),password=el("password").value;
- const {data,error}=await db.auth.signInWithPassword({email,password});
+ const {data,error}=await db.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});
  if(error)say("authMessage",error.message);else showApp(data.user);
 }
 async function googleLogin(){
  const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
  if(error)say("authMessage",error.message);
 }
-async function signOut(){
- const {error}=await db.auth.signOut();if(error)alert(error.message);
-}
+async function signOut(){const {error}=await db.auth.signOut();if(error)alert(error.message)}
+
 function openComplaint(c){
  el("issue").value=c;el("description").value="";el("complaintPhoto").value="";
  el("complaintPreview").style.display="none";latitude=longitude=null;
- say("locationStatus","Location not selected.");
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- el("complaintScreen").classList.add("active");window.scrollTo(0,0);
+ say("locationStatus","Location not selected.");showScreen("complaint");
 }
 el("complaintPhoto").addEventListener("change",e=>{
- const f=e.target.files?.[0],img=el("complaintPreview");
+ const f=e.target.files[0],img=el("complaintPreview");
  if(!f){img.style.display="none";return}
  if(!f.type.startsWith("image/")){alert("Choose an image.");e.target.value="";return}
  img.src=URL.createObjectURL(f);img.style.display="block";
@@ -62,15 +254,18 @@ function getLocation(){
  say("locationStatus","Getting GPS...");
  navigator.geolocation.getCurrentPosition(p=>{
  latitude=p.coords.latitude;longitude=p.coords.longitude;
- say("locationStatus","GPS captured: "+latitude.toFixed(6)+", "+longitude.toFixed(6));
+ say("locationStatus","GPS captured successfully.");
  },()=>say("locationStatus","GPS failed. Allow location permission and retry."),{enableHighAccuracy:true,timeout:30000});
 }
 async function uploadFile(file,path){
  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
  const full=path+"/"+Date.now()+"_"+Math.random().toString(36).slice(2)+"."+ext;
  const {error}=await db.storage.from(BUCKET).upload(full,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
- if(error)throw error;
- return full;
+ if(error)throw error;return full;
+}
+async function signedUrl(path){
+ const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
+ if(error)throw error;return data.signedUrl;
 }
 async function submitComplaint(){
  const btn=el("submitComplaintButton"),category=categories[el("issue").value],description=el("description").value.trim(),file=el("complaintPhoto").files[0];
@@ -95,19 +290,16 @@ async function loadReports(){
  for(const r of data){
   const item=document.createElement("div");item.className="post";
   item.innerHTML="<b>"+safe(r.category.replaceAll("_"," "))+"</b><p>"+safe(r.description)+"</p><span class='pill'>"+safe(r.status||"submitted")+"</span><p class='small'>"+safe(new Date(r.created_at).toLocaleString())+"</p>";
-  if(r.photo_url){
-   const {data:s}=await db.storage.from(BUCKET).createSignedUrl(r.photo_url,3600);
-   if(s?.signedUrl){const img=document.createElement("img");img.src=s.signedUrl;img.className="postmedia";item.appendChild(img)}
-  }
-  box.appendChild(item);
+  if(r.photo_url){try{const url=await signedUrl(r.photo_url);const img=document.createElement("img");img.src=url;img.className="postmedia";item.append(img)}catch(e){}}
+  box.append(item);
  }
 }
 async function createPost(){
  const btn=el("createPostButton"),content=el("postText").value.trim(),file=el("postMedia").files[0];
- if(!content&&!file){alert("Write caption or select media.");return}
+ if(!content&&!file){alert("Write a caption or select media.");return}
  if(file&&file.type.startsWith("video/")&&file.size>50*1024*1024){alert("Video must be 50 MB or smaller.");return}
  btn.disabled=true;btn.textContent="Uploading...";
- say("uploadMessage","Preparing your post...");el("uploadProgress").style.width="10%";
+ say("uploadMessage","Uploading...");el("uploadProgress").style.width="10%";
  try{
   const {data:{user},error:userErr}=await db.auth.getUser();if(userErr||!user)throw Error("Please login.");
   let path=null;
@@ -125,35 +317,28 @@ async function createPost(){
  finally{btn.disabled=false;btn.textContent="Publish Post"}
 }
 function showFeedMode(mode){
- feedMode=mode;
- el("communityFeed").style.display=mode==="posts"?"block":"none";
- el("reelsFeed").style.display=mode==="reels"?"block":"none";
- el("postsTab").className=mode==="posts"?"":"secondary";
- el("reelsTab").className=mode==="reels"?"":"secondary";
- if(mode==="reels")loadReels();
+ feedMode=mode;el("communityFeed").style.display=mode==="posts"?"block":"none";el("reelsFeed").style.display=mode==="reels"?"block":"none";
+ el("postsTab").className=mode==="posts"?"":"secondary";el("reelsTab").className=mode==="reels"?"":"secondary";
+ if(mode==="reels")loadReels();else loadCommunityPosts();
 }
-async function signedUrl(path){
- const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
- if(error)throw error;return data.signedUrl;
-}
+function isVideo(path){return /\.(mp4|webm|mov|m4v)$/i.test(path||"")}
 async function loadCommunityPosts(){
  const feed=el("communityFeed");feed.innerHTML='<div class="empty">Loading community...</div>';
  try{
   const {data:posts,error}=await db.from("community_posts").select("id,user_id,content,photo_url,created_at").order("created_at",{ascending:false});
   if(error)throw error;
   if(!posts?.length){feed.innerHTML='<div class="empty">Be the first to share a post!</div>';return}
-  const ids=[...new Set(posts.map(p=>p.user_id))];
+  const ids=[...new Set(posts.map(p=>p.user_id))],postIds=posts.map(p=>p.id);
   const [pr,lk,fl,sv,cm]=await Promise.all([
    db.from("profiles").select("user_id,username,bio").in("user_id",ids),
-   db.from("community_likes").select("post_id,user_id").in("post_id",posts.map(p=>p.id)),
+   db.from("community_likes").select("post_id,user_id").in("post_id",postIds),
    db.from("community_follows").select("follower_id,following_id").eq("follower_id",currentUser.id),
    db.from("community_saved_posts").select("post_id").eq("user_id",currentUser.id),
-   db.from("community_comments").select("id,post_id,comment,created_at").in("post_id",posts.map(p=>p.id)).order("created_at",{ascending:true})
+   db.from("community_comments").select("id,post_id,comment,created_at").in("post_id",postIds).order("created_at")
   ]);
   for(const x of [pr,lk,fl,sv,cm])if(x.error)throw x.error;
   const names={};(pr.data||[]).forEach(p=>names[p.user_id]=p);
-  const followed=new Set((fl.data||[]).map(x=>x.following_id));
-  const saved=new Set((sv.data||[]).map(x=>x.post_id));
+  const followed=new Set((fl.data||[]).map(x=>x.following_id)),saved=new Set((sv.data||[]).map(x=>x.post_id));
   feed.innerHTML="";
   for(const post of posts){
    const profile=names[post.user_id]||{},name=profile.username||"Flat Fix user";
@@ -165,23 +350,15 @@ async function loadCommunityPosts(){
    const date=document.createElement("span");date.className="small";date.textContent=new Date(post.created_at).toLocaleString();
    head.append(userBtn,date);card.append(head);
    if(post.content){const p=document.createElement("p");p.textContent=post.content;card.append(p)}
-   if(post.photo_url){
-    try{
-     const url=await signedUrl(post.photo_url);
-     const isVideo=/\.(mp4|webm|mov|m4v)$/i.test(post.photo_url);
-     const media=document.createElement(isVideo?"video":"img");
-     media.src=url;media.className="postmedia";
-     if(isVideo){media.controls=true;media.playsInline=true;media.preload="metadata"}
-     else media.alt="Community post";
-     card.append(media);
-    }catch(e){const p=document.createElement("p");p.textContent="Media unavailable";card.append(p)}
-   }
+   if(post.photo_url){try{
+    const url=await signedUrl(post.photo_url),media=document.createElement(isVideo(post.photo_url)?"video":"img");
+    media.src=url;media.className="postmedia";
+    if(media.tagName==="VIDEO"){media.controls=true;media.playsInline=true;media.preload="metadata"}else media.alt="Community post";
+    card.append(media);
+   }catch(e){const p=document.createElement("p");p.textContent="Media unavailable";card.append(p)}}
    const actions=document.createElement("div");actions.className="postactions";
    const like=document.createElement("button");like.className="secondary";like.textContent=(liked?"♥":"♡")+" Like "+likes.length;
-   like.onclick=async()=>{like.disabled=true;try{
-    const q=liked?db.from("community_likes").delete().eq("post_id",post.id).eq("user_id",currentUser.id):db.from("community_likes").insert({post_id:post.id,user_id:currentUser.id});
-    const {error}=await q;if(error)throw error;await loadCommunityPosts();
-   }catch(e){alert("Like failed: "+e.message)}};
+   like.onclick=async()=>{like.disabled=true;const q=liked?db.from("community_likes").delete().eq("post_id",post.id).eq("user_id",currentUser.id):db.from("community_likes").insert({post_id:post.id,user_id:currentUser.id});const {error}=await q;if(error)alert(error.message);else loadCommunityPosts()};
    const comment=document.createElement("button");comment.className="secondary";comment.textContent="Comment";
    comment.onclick=async()=>{const v=prompt("Write comment");if(!v?.trim())return;const {error}=await db.from("community_comments").insert({post_id:post.id,user_id:currentUser.id,comment:v.trim()});if(error)alert(error.message);else loadCommunityPosts()};
    const save=document.createElement("button");save.className="secondary";save.textContent=saved.has(post.id)?"Saved":"Save";
@@ -191,7 +368,7 @@ async function loadCommunityPosts(){
    actions.append(like,comment,save,share);
    if(post.user_id!==currentUser.id){
     const f=document.createElement("button");f.className="secondary";f.textContent=followed.has(post.user_id)?"Following":"Follow";
-    f.onclick=async()=>{f.disabled=true;try{const q=followed.has(post.user_id)?db.from("community_follows").delete().eq("follower_id",currentUser.id).eq("following_id",post.user_id):db.from("community_follows").insert({follower_id:currentUser.id,following_id:post.user_id});const {error}=await q;if(error)throw error;loadCommunityPosts()}catch(e){alert("Follow failed: "+e.message)}};
+    f.onclick=async()=>{f.disabled=true;const q=followed.has(post.user_id)?db.from("community_follows").delete().eq("follower_id",currentUser.id).eq("following_id",post.user_id):db.from("community_follows").insert({follower_id:currentUser.id,following_id:post.user_id});const {error}=await q;if(error)alert(error.message);else loadCommunityPosts()};
     actions.append(f);
    }
    card.append(actions);
@@ -205,18 +382,18 @@ async function loadReels(){
  try{
   const {data:posts,error}=await db.from("community_posts").select("id,user_id,content,photo_url,created_at").not("photo_url","is",null).order("created_at",{ascending:false});
   if(error)throw error;
-  const videos=posts.filter(p=>/\.(mp4|webm|mov|m4v)$/i.test(p.photo_url||""));
+  const videos=posts.filter(p=>isVideo(p.photo_url));
   if(!videos.length){box.innerHTML='<div class="empty">No videos yet. Upload your first video!</div>';return}
   box.innerHTML="";
   for(const p of videos){
-   const url=await signedUrl(p.photo_url);
-   const r=document.createElement("div");r.className="reel";
+   const url=await signedUrl(p.photo_url),r=document.createElement("div");r.className="reel";
    const v=document.createElement("video");v.src=url;v.playsInline=true;v.loop=true;v.muted=true;v.preload="metadata";
    const info=document.createElement("div");info.className="reelinfo";info.textContent=p.content||"Flat Fix Community";
    const actions=document.createElement("div");actions.className="reelactions";
    const like=document.createElement("button");like.textContent="♡";
-   like.onclick=async()=>{const {error}=await db.from("community_likes").insert({post_id:p.id,user_id:currentUser.id});if(error&& !String(error.message).includes("duplicate"))alert(error.message);else like.textContent="♥"};
-   const share=document.createElement("button");share.textContent="↗";share.onclick=()=>navigator.share?navigator.share({title:"Flat Fix Reel",text:p.content||"Watch this Reel",url:location.href}):alert("Share is not available.");
+   like.onclick=async()=>{const {error}=await db.from("community_likes").insert({post_id:p.id,user_id:currentUser.id});if(error)alert(error.message);else like.textContent="♥"};
+   const share=document.createElement("button");share.textContent="↗";
+   share.onclick=()=>navigator.share?navigator.share({title:"Flat Fix Reel",text:p.content||"Watch this Reel",url:location.href}):alert("Share unavailable.");
    actions.append(like,share);r.append(v,info,actions);box.append(r);
   }
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.65)v.play().catch(()=>{});else v.pause()}),{threshold:[0,.65,1]});
@@ -243,15 +420,12 @@ async function loadMyProfile(){
  el("profileUsername").value=name;el("profileBio").value=bio;
  say("profileDisplayName","@"+name);say("profileBioDisplay",bio);say("avatarLetter",name[0].toUpperCase());
  say("myPostCount",posts.data?.length||0);say("myFollowers",followers.data?.length||0);say("myFollowing",following.data?.length||0);
- const pics=(posts.data||[]).filter(p=>p.photo_url&&/\.(jpg|jpeg|png|gif|webp)$/i.test(p.photo_url)).length;
- const vids=(posts.data||[]).filter(p=>p.photo_url&&/\.(mp4|webm|mov|m4v)$/i.test(p.photo_url)).length;
+ const pics=(posts.data||[]).filter(p=>p.photo_url&&!isVideo(p.photo_url)).length,vids=(posts.data||[]).filter(p=>isVideo(p.photo_url)).length;
  say("uploadCounts",pics+" photos · "+vids+" videos");
  const grid=el("myPostGrid");grid.innerHTML="";
- for(const p of posts.data||[]){if(!p.photo_url)continue;try{const url=await signedUrl(p.photo_url);const isV=/\.(mp4|webm|mov|m4v)$/i.test(p.photo_url);const m=document.createElement(isV?"video":"img");m.src=url;if(isV)m.muted=true;grid.append(m)}catch(e){}}
+ for(const p of posts.data||[]){if(!p.photo_url)continue;try{const url=await signedUrl(p.photo_url),m=document.createElement(isVideo(p.photo_url)?"video":"img");m.src=url;if(m.tagName==="VIDEO"){m.muted=true;m.controls=true}grid.append(m)}catch(e){}}
 }
 async function openPublicProfile(uid){
- if(uid===currentUser.id){showScreen("profile");return}
- publicUserId=uid;showScreen("feed");
  const [p,posts,followers,following,follow]=await Promise.all([
   db.from("profiles").select("username,bio").eq("user_id",uid).maybeSingle(),
   db.from("community_posts").select("id,photo_url").eq("user_id",uid),
@@ -260,14 +434,13 @@ async function openPublicProfile(uid){
   db.from("community_follows").select("follower_id").eq("follower_id",currentUser.id).eq("following_id",uid).maybeSingle()
  ]);
  const name=p.data?.username||"Flat Fix user";
- say("publicName","@"+name);say("publicBio",p.data?.bio||"");
- say("publicAvatar",name[0].toUpperCase());say("publicPosts",posts.data?.length||0);
- say("publicFollowers",followers.data?.length||0);say("publicFollowing",following.data?.length||0);
+ say("publicName","@"+name);say("publicBio",p.data?.bio||"");say("publicAvatar",name[0].toUpperCase());
+ say("publicPosts",posts.data?.length||0);say("publicFollowers",followers.data?.length||0);say("publicFollowing",following.data?.length||0);
  const btn=el("publicFollowBtn");btn.textContent=follow.data?"Following":"Follow";
  btn.onclick=async()=>{btn.disabled=true;const q=follow.data?db.from("community_follows").delete().eq("follower_id",currentUser.id).eq("following_id",uid):db.from("community_follows").insert({follower_id:currentUser.id,following_id:uid});const {error}=await q;btn.disabled=false;if(error)alert(error.message);else openPublicProfile(uid)};
  const grid=el("publicPostGrid");grid.innerHTML="";
- for(const post of posts.data||[]){if(!post.photo_url)continue;try{const url=await signedUrl(post.photo_url);const isV=/\.(mp4|webm|mov|m4v)$/i.test(post.photo_url);const m=document.createElement(isV?"video":"img");m.src=url;if(isV)m.muted=true;grid.append(m)}catch(e){}}
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));el("publicProfileScreen").classList.add("active");window.scrollTo(0,0);
+ for(const post of posts.data||[]){if(!post.photo_url)continue;try{const url=await signedUrl(post.photo_url),m=document.createElement(isVideo(post.photo_url)?"video":"img");m.src=url;if(m.tagName==="VIDEO"){m.muted=true;m.controls=true}grid.append(m)}catch(e){}}
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));el("publicProfileScreen").classList.add("active");
 }
 async function initializeApp(){
  const {data,error}=await db.auth.getSession();
@@ -282,3 +455,5 @@ initializeApp();
 </script>
 </body>
 </html>
+
+  
