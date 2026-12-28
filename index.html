@@ -886,51 +886,69 @@ function showFeedMode(mode){
  if(mode==="reels")loadReels();
  else loadCommunityPosts();
 }
-
 async function loadHomeFeed(){
  const box=el("homeFeed");
  if(!box)return;
 
- const {data,error}=await db.from("community_posts")
-  .select("id,user_id,content,photo_url,created_at")
-  .order("created_at",{ascending:false})
-  .limit(3);
+ box.innerHTML='<div class="empty">Loading...</div>';
 
- if(error){
-  box.textContent="Could not load posts.";
-  return;
- }
+ try{
+  const {data,error}=await db.from("community_posts")
+   .select("id,user_id,content,photo_url,created_at")
+   .order("created_at",{ascending:false})
+   .limit(3);
 
- box.innerHTML="";
+  if(error)throw error;
 
- if(!data?.length){
-  box.innerHTML='<div class="empty">Be the first to share!</div>';
-  return;
- }
+  if(!data?.length){
+   box.innerHTML='<div class="empty">Be the first to share!</div>';
+   return;
+  }
 
- for(const post of data){
-  const card=document.createElement("div");
-  card.className="post";
-  card.textContent=post.content||"Community post";
+  const urls=await Promise.all(
+   data.map(p=>p.photo_url
+    ?signedUrl(p.photo_url).catch(()=>null)
+    :Promise.resolve(null))
+  );
 
-  if(post.photo_url){
-   try{
-    const media=document.createElement(isVideo(post.photo_url)?"video":"img");
-    media.src=await signedUrl(post.photo_url);
+  box.innerHTML="";
+
+  data.forEach((post,index)=>{
+   const card=document.createElement("div");
+   card.className="post";
+   card.textContent=post.content||"Community post";
+
+   if(urls[index]){
+    const media=document.createElement(
+     isVideo(post.photo_url)?"video":"img"
+    );
+
+    media.src=urls[index];
     media.className="postmedia";
+
     if(media.tagName==="VIDEO"){
      media.controls=true;
      media.playsInline=true;
+     media.preload="none";
+    }else{
+     media.loading="lazy";
+     media.decoding="async";
     }
-    card.append(media);
-   }catch(e){}
-  }
 
-  const open=document.createElement("button");
-  open.textContent="View Community Feed";
-  open.onclick=()=>showScreen("feed");
-  card.append(open);
-  box.append(card);
+    card.append(media);
+   }
+
+   const open=document.createElement("button");
+   open.textContent="View Community Feed";
+   open.onclick=()=>showScreen("feed");
+
+   card.append(open);
+   box.append(card);
+  });
+
+ }catch(e){
+  box.innerHTML='<div class="empty">Could not load posts.</div>';
+  console.error("Home feed:",e);
  }
 }
 
