@@ -940,7 +940,8 @@ async function loadCommunityPosts(){
  try{
   const {data:posts,error}=await db.from("community_posts")
    .select("id,user_id,content,photo_url,created_at")
-   .order("created_at",{ascending:false});
+   .order("created_at",{ascending:false})
+.limit(10);
 
   if(error)throw error;
 
