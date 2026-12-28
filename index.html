@@ -257,7 +257,12 @@ textarea{min-height:85px}
  <div class="card">
   <h2>✏️ Edit Profile</h2>
   <label>Profile Photo</label>
-  <input id="editProfilePhoto" type="file" accept="image/*">
+<button type="button" class="secondary"
+ onclick="el('editProfilePhoto').click()">
+ 📷 Change DP
+</button>
+<input id="editProfilePhoto" type="file"
+ accept="image/*" style="display:none">
 
   <label>Username</label>
   <input id="editProfileUsername" placeholder="Username">
