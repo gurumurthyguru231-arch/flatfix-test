@@ -1246,23 +1246,22 @@ async function saveMyProfile(){
  }
 }
 
+
 async function loadMyProfile(){
  if(!currentUser)return;
 
- const [profile,posts,followers,following,likes]=await Promise.all([
-  db.from("profiles").select("username,bio,avatar_url").eq("user_id",currentUser.id).maybeSingle(),
-  db.from("community_posts").select("id,photo_url").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("community_follows").select("follower_id").eq("following_id",currentUser.id),
-  db.from("community_follows").select("following_id").eq("follower_id",currentUser.id),
-  db.from("community_likes").select("post_id,community_posts!inner(user_id)").eq("community_posts.user_id",currentUser.id)
- ]);
+ // 1. Load profile first
+ const {data:profile,error}=await db.from("profiles")
+  .select("username,bio,avatar_url")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
 
- if(profile.error){
-  say("profileMessage",profile.error.message);
+ if(error){
+  say("profileMessage",error.message);
   return;
  }
 
- currentProfile=profile.data||{};
+ currentProfile=profile||{};
 
  const name=currentProfile.username||"user";
  const bio=currentProfile.bio||"";
@@ -1278,56 +1277,31 @@ async function loadMyProfile(){
  say("avatarLetter",name[0].toUpperCase());
  say("headerAvatar",name[0].toUpperCase());
 
+ // 2. Show DP without waiting for other profile data
  if(currentProfile.avatar_url){
-  try{
-   const url=await signedUrl(currentProfile.avatar_url);
-   el("avatarLetter").innerHTML="<img src='"+safe(url)+"' alt='Profile'>";
-   el("headerAvatar").innerHTML="<img src='"+safe(url)+"' style='width:100%;height:100%;border-radius:50%;object-fit:cover'>";
-  }catch(e){}
+  signedUrl(currentProfile.avatar_url).then(url=>{
+   const avatar=el("avatarLetter");
+   const header=el("headerAvatar");
+
+   if(avatar)avatar.innerHTML="<img src='"+safe(url)+"' alt='Profile'>";
+   if(header)header.innerHTML="<img src='"+safe(url)+"' style='width:100%;height:100%;border-radius:50%;object-fit:cover'>";
+  }).catch(()=>{});
  }
 
- say("myPostCount",posts.data?.length||0);
- say("myFollowers",followers.data?.length||0);
- say("myFollowing",following.data?.length||0);
+ // 3. Load counts separately
+ const [posts,followers,following,likes]=await Promise.all([
+  db.from("community_posts").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id),
+  db.from("community_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",currentUser.id),
+  db.from("community_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",currentUser.id),
+  db.from("community_likes").select("post_id,community_posts!inner(user_id)").eq("community_posts.user_id",currentUser.id)
+ ]);
+
+ say("myPostCount",posts.count||0);
+ say("myFollowers",followers.count||0);
+ say("myFollowing",following.count||0);
  say("myTotalLikes",likes.data?.length||0);
-
- const photos=(posts.data||[]).filter(p=>p.photo_url&&!isVideo(p.photo_url)).length;
- const videos=(posts.data||[]).filter(p=>isVideo(p.photo_url)).length;
-
- say("uploadCounts",photos+" photos · "+videos+" videos");
-
- const grid=el("myPostGrid");
- const reels=el("myReelsGrid");
- const likesGrid=el("myLikesGrid");
-
- grid.innerHTML="";
- reels.innerHTML="";
- likesGrid.innerHTML="";
-
- for(const p of posts.data||[]){
-  if(!p.photo_url)continue;
-
-  try{
-   const url=await signedUrl(p.photo_url);
-   const media=document.createElement(isVideo(p.photo_url)?"video":"img");
-   media.src=url;
-
-   if(media.tagName==="VIDEO"){
-    media.muted=true;
-    media.controls=true;
-   }
-
-   (isVideo(p.photo_url)?reels:grid).append(media);
-  }catch(e){}
- }
-
 }
 
-function showProfileTab(mode){
- profileMode=mode;
-
- el("myPostGrid").style.display=mode==="posts"?"grid":"none";
- el("myReelsGrid").style.display=mode==="reels"?"grid":"none";
  el("myLikesGrid").style.display=mode==="likes"?"grid":"none";
 
  ["posts","reels","likes"].forEach(t=>{
