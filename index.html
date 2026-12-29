@@ -484,11 +484,18 @@ async function signIn(){
 }
 
 async function googleLogin(){
- const {error}=await db.auth.signInWithOAuth({
-  provider:"google",
-  options:{redirectTo:location.href}
- });
- if(error)say("authMessage",error.message);
+ try{
+  say("authMessage","Connecting to Google...");
+  const {error}=await db.auth.signInWithOAuth({
+   provider:"google",
+   options:{
+    redirectTo:location.origin+location.pathname
+   }
+  });
+  if(error)say("authMessage",error.message);
+ }catch(e){
+  say("authMessage",e.message);
+ }
 }
 
 async function signOut(){
