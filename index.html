@@ -856,10 +856,10 @@ async function showApp() {
   el("appMain").style.display = "block";
   el("bottomNav").style.display = "flex";
 
-  await loadMyProfile();
-  await loadHomeFeed();
-
   showScreen("home");
+
+  loadMyProfile();
+  loadHomeFeed();
 }
 
 /* NAVIGATION */
