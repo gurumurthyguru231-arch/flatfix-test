@@ -502,19 +502,21 @@ function showAuth(message){
  el("bottomNav").style.display="none";
  el("floatingCreate").style.display="none";
  if(message)say("authMessage",message);
-}
 
 function showApp(user){
  currentUser=user;
+
  el("authBox").style.display="none";
  el("app").style.display="block";
  el("bottomNav").style.display="flex";
  el("floatingCreate").style.display="block";
+
  say("helloText","Hello 👋");
+
  showScreen("home");
- showScreen("home");
-loadHomeFeed();
  loadHomeFeed();
+}
+
 }
 
 /* =================================
