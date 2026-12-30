@@ -346,7 +346,14 @@ textarea {
   <option value="street_light">Street Lights</option>
   <option value="water_leakage">Water Leakage</option>
 </select>
-
+<label>Take Photo or Choose from Gallery</label>
+<input
+  id="complaintPhoto"
+  type="file"
+  accept="image/*"
+  capture="environment"
+  onchange="previewComplaintPhoto(event)"
+>
     <img id="complaintPreview" class="preview" alt="Complaint photo preview">
 
     <label>Location</label>
