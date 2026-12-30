@@ -337,14 +337,15 @@ textarea {
     <textarea id="complaintDescription"
       placeholder="Describe the problem..."></textarea>
 
-    <label>Take Photo or Choose from Gallery</label>
-    <input
-      id="complaintPhoto"
-      type="file"
-      accept="image/*"
-      capture="environment"
-      onchange="previewComplaintPhoto(event)"
-    >
+    <label>Issue Category</label>
+<select id="complaintCategory">
+  <option value="">Select category</option>
+  <option value="road_damage">Road Damage</option>
+  <option value="pothole">Potholes</option>
+  <option value="garbage">Garbage</option>
+  <option value="street_light">Street Lights</option>
+  <option value="water_leakage">Water Leakage</option>
+</select>
 
     <img id="complaintPreview" class="preview" alt="Complaint photo preview">
 
