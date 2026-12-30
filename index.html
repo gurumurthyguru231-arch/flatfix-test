@@ -1072,7 +1072,7 @@ async function submitComplaint() {
     return;
   }
 
-  const category = el("complaintCategory").value;
+  const category = el("complaintCategory").value.trim().toLowerCase();
   const description = el("complaintDescription").value.trim();
   const file = el("complaintPhoto").files[0];
 
