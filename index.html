@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -299,499 +300,257 @@ label {
   color: var(--muted);
   font-size: 12px;
 }
-
-.profile-avatar {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--green-light);
-  border: 3px solid white;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 200;
-  background: white;
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 8px 3px calc(8px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 15px rgba(0,0,0,.04);
-}
-
-.bottom-nav button {
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.bottom-nav button span {
-  font-size: 21px;
-}
-
-.bottom-nav button.active {
-  color: var(--green);
-}
-
-.bottom-nav .create-nav span {
-  background: var(--green);
-  color: white;
-  width: 42px;
-  height: 42px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  margin-top: -20px;
-  border: 4px solid var(--background);
-}
-
-.post-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.post-header img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.post-user {
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.post-date {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.post-caption {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.status {
-  display: inline-block;
-  border-radius: 20px;
-  padding: 5px 10px;
-  font-size: 11px;
-  font-weight: 700;
-  background: #fff5dc;
-  color: #9b6a00;
-}
-
-.status.in_progress {
-  background: #e8f0ff;
-  color: #315eae;
-}
-
-.status.resolved {
-  background: var(--green-light);
-  color: var(--green);
-}
-
-.empty-state {
-  text-align: center;
-  padding: 30px 15px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.empty-state span {
-  display: block;
-  font-size: 35px;
-  margin-bottom: 10px;
-}
-
-.row-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.auth-screen {
-  max-width: 430px;
-  margin: 45px auto;
-  padding: 20px;
-}
-
-.auth-logo {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.auth-logo .logo-icon {
-  margin: auto auto 10px;
-  width: 65px;
-  height: 65px;
-  font-size: 35px;
-}
-
-.auth-logo h1 {
-  color: var(--green);
-  font-size: 27px;
-}
-
-.auth-logo p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 7px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media (min-width: 700px) {
-  body {
-    max-width: 650px;
-    margin: auto;
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-  }
-
-  header {
-    max-width: 650px;
-    margin: auto;
-  }
-}
 </style>
 </head>
-
 <body>
 
-<!-- ===============================
-     PART 2 - LOGIN & HOME PAGE
-================================ -->
-
 <!-- LOGIN SCREEN -->
-<section id="authScreen" class="auth-screen">
+<section id="loginScreen" class="screen active">
 
-  <div class="auth-logo">
-    <div class="logo-icon">🌿</div>
-    <h1>Flat Fix</h1>
-    <p>Report · Share · Improve</p>
-  </div>
+  <div class="card" style="margin-top:45px;text-align:center">
 
-  <div class="card">
-
-    <h2 class="section-title" id="authTitle">Welcome to Flat Fix</h2>
+    <div style="font-size:45px">🌿</div>
+    <h1 style="color:#087b55;margin:10px">Flat Fix</h1>
     <p class="section-subtitle">
-      Report issues. Share updates. Improve your community.
+      Report · Share · Improve
     </p>
 
-    <div id="authMessage" class="message"></div>
+    <h2 class="section-title">Welcome to Flat Fix</h2>
 
     <label>Email Address</label>
     <input
+      id="loginEmail"
       type="email"
-      id="authEmail"
-      placeholder="Enter your email"
+      placeholder="Enter email"
       autocomplete="email"
     >
 
     <label>Password</label>
     <input
+      id="loginPassword"
       type="password"
-      id="authPassword"
       placeholder="Enter password"
       autocomplete="current-password"
     >
 
-    <button class="primary-btn" id="authSubmitBtn" onclick="handleAuth()">
+    <button
+      class="primary-btn"
+      id="loginBtn"
+      onclick="loginUser()"
+    >
       Login
     </button>
 
-    <button
-      class="secondary-btn"
-      style="width:100%;margin-top:10px"
-      onclick="toggleAuthMode()"
-      id="authToggleBtn"
-    >
-      Create Account
-    </button>
-
-    <p class="small-text" style="text-align:center;margin:15px 0">
-      Or continue with
-    </p>
+    <div style="height:15px"></div>
 
     <button
       class="secondary-btn"
       style="width:100%"
-      onclick="googleLogin()"
+      onclick="registerUser()"
     >
-      Google Login
+      Create Account
     </button>
+
+    <div id="loginMessage" class="message"></div>
 
   </div>
 </section>
 
 
-<!-- MAIN APP -->
-<div id="mainApp" class="hidden">
+<!-- MAIN APPLICATION -->
+<div id="mainApp" style="display:none">
 
-  <!-- HEADER -->
-  <header>
+<header>
 
-    <div class="logo-area">
-      <div class="logo-icon">🌿</div>
+  <div class="logo-area">
+    <div class="logo-icon">🌿</div>
+    <div>
+      <div class="logo">Flat Fix</div>
+      <div class="logo-subtitle">Report · Share · Improve</div>
+    </div>
+  </div>
 
-      <div>
-        <div class="logo">Flat Fix</div>
-        <div class="logo-subtitle">Report · Share · Improve</div>
-      </div>
+  <div class="header-actions">
+    <button
+      class="icon-button"
+      onclick="showScreen('notificationsScreen')"
+    >🔔</button>
+
+    <button
+      class="icon-button"
+      onclick="showScreen('profileScreen')"
+    >👤</button>
+  </div>
+
+</header>
+
+
+<!-- HOME SCREEN -->
+<section id="homeScreen" class="screen active">
+
+  <div class="hero">
+
+    <h2>Make Your Community Better 🌿</h2>
+
+    <p>
+      Report problems, share updates and work together
+      to improve your neighbourhood.
+    </p>
+
+    <button onclick="showScreen('reportIssueScreen')">
+      + Report Now
+    </button>
+
+  </div>
+
+
+  <!-- COMMUNITY FEED PREVIEW FIRST -->
+
+  <div class="row-between">
+    <h2 class="section-title">Community Feed</h2>
+
+    <button
+      class="secondary-btn"
+      onclick="showScreen('feedScreen')"
+    >
+      See All
+    </button>
+  </div>
+
+  <p class="section-subtitle">
+    Updates shared by your community.
+  </p>
+
+  <div id="homeFeedPreview">
+
+    <div class="card">
+      Community updates will appear here.
     </div>
 
-    <div class="header-actions">
-
-      <button
-        class="icon-button"
-        onclick="showScreen('alertsScreen')"
-        aria-label="Notifications"
-      >🔔</button>
-
-      <button
-        class="icon-button"
-        onclick="showScreen('profileScreen')"
-        aria-label="Profile"
-      >👤</button>
-
-    </div>
-
-  </header>
+  </div>
 
 
-  <!-- HOME SCREEN -->
-  <main id="homeScreen" class="screen active">
+  <!-- REPORT CATEGORIES BELOW FEED -->
 
-    <section class="hero">
+  <div class="row-between">
+    <h2 class="section-title">Report an Issue</h2>
 
-      <h2>Make Your Community Better 🌿</h2>
+    <button
+      class="secondary-btn"
+      onclick="showScreen('reportsScreen')"
+    >
+      View All
+    </button>
+  </div>
 
-      <p>
-        Report problems, share updates and work together
-        to improve your neighbourhood.
-      </p>
+  <div class="category-grid">
 
-      <button onclick="showScreen('reportScreen')">
-        + Report Now
-      </button>
+    <button class="category"
+      onclick="selectCategory('road_damage')">
+      <span class="category-icon">🛣️</span>
+      Road Damage
+    </button>
 
-    </section>
+    <button class="category"
+      onclick="selectCategory('pothole')">
+      <span class="category-icon">🚧</span>
+      Potholes
+    </button>
 
+    <button class="category"
+      onclick="selectCategory('garbage')">
+      <span class="category-icon">🗑️</span>
+      Garbage
+    </button>
 
-    <!-- CATEGORY SECTION -->
-    <div class="row-between">
-      <h2 class="section-title">Report an Issue</h2>
+    <button class="category"
+      onclick="selectCategory('street_light')">
+      <span class="category-icon">💡</span>
+      Street Lights
+    </button>
 
-      <button
-        class="secondary-btn"
-        onclick="showScreen('reportScreen')"
-      >
-        View All
-      </button>
-    </div>
+    <button class="category"
+      onclick="selectCategory('water_leakage')">
+      <span class="category-icon">💧</span>
+      Water Leakage
+    </button>
 
-    <div class="category-grid">
+    <button class="category"
+      onclick="selectCategory('dead_animal')">
+      <span class="category-icon">🐾</span>
+      Dead Animal
+    </button>
 
-      <button class="category" onclick="selectCategory('road_damage')">
-        <span class="category-icon">🛣️</span>
-        Road Damage
-      </button>
+    <button class="category"
+      onclick="selectCategory('over_flow')">
+      <span class="category-icon">⚠️</span>
+      Over Flow
+    </button>
 
-      <button class="category" onclick="selectCategory('pothole')">
-        <span class="category-icon">🚧</span>
-        Potholes
-      </button>
-
-      <button class="category" onclick="selectCategory('garbage')">
-        <span class="category-icon">🗑️</span>
-        Garbage
-      </button>
-
-      <button class="category" onclick="selectCategory('street_light')">
-        <span class="category-icon">💡</span>
-        Street Lights
-      </button>
-
-      <button class="category" onclick="selectCategory('water_leakage')">
-        <span class="category-icon">💧</span>
-        Water Leakage
-      </button>
-
-      <button class="category" onclick="selectCategory('dead_animal')">
-        <span class="category-icon">🐾</span>
-        Dead Animal
-      </button>
-
-      <button class="category" onclick="selectCategory('over_flow')">
-        <span class="category-icon">⚠️</span>
-        Over Flow
-      </button>
-
-    </div>
+  </div>
 
 
-    <!-- QUICK ACTIONS -->
-    <div style="margin-top:24px">
+  <div class="card" style="margin-top:20px">
 
-      <h2 class="section-title">Quick Actions</h2>
+    <h3 class="section-title">Quick Actions</h3>
 
-      <div class="card">
+    <button
+      class="primary-btn"
+      onclick="showScreen('createPostScreen')"
+    >
+      Create Community Post
+    </button>
 
-        <div class="row-between">
-          <div>
-            <strong>Create Community Post</strong>
-            <p class="small-text">Share photos and videos</p>
-          </div>
+    <button
+      class="secondary-btn"
+      style="width:100%;margin-top:10px"
+      onclick="showScreen('reportsScreen')"
+    >
+      All Community Reports
+    </button>
 
-          <button
-            class="secondary-btn"
-            onclick="showScreen('createPostScreen')"
-          >
-            Create
-          </button>
-        </div>
+  </div>
 
-      </div>
-
-      <div class="card">
-
-        <div class="row-between">
-          <div>
-            <strong>All Community Reports</strong>
-            <p class="small-text">See reported local problems</p>
-          </div>
-
-          <button
-            class="secondary-btn"
-            onclick="showScreen('reportsScreen')"
-          >
-            View
-          </button>
-        </div>
-
-      </div>
-
-      <div class="card">
-
-        <div class="row-between">
-          <div>
-            <strong>Community Feed</strong>
-            <p class="small-text">See community updates</p>
-          </div>
-
-          <button
-            class="secondary-btn"
-            onclick="showScreen('feedScreen')"
-          >
-            Open
-          </button>
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- RECENT COMMUNITY POSTS -->
-    <div style="margin-top:22px">
-
-      <div class="row-between">
-        <h2 class="section-title">Community Updates</h2>
-
-        <button
-          class="secondary-btn"
-          onclick="showScreen('feedScreen')"
-        >
-          See All
-        </button>
-      </div>
-
-      <div id="homeFeedPreview">
-
-        <div class="empty-state">
-          <span>🌱</span>
-          Community updates will appear here.
-        </div>
-
-      </div>
-
-    </div>
-
-  </main>
-
-</div>
-
-<!-- ===============================
-     PART 3 - REPORTS & REPORT ISSUE
-================================ -->
+<!-- PART 3 - REPORTS -->
 
 <!-- ALL REPORTS SCREEN -->
 <section id="reportsScreen" class="screen">
 
-  <div class="row-between">
-    <h2 class="section-title">All Reports</h2>
-
-    <button class="secondary-btn" onclick="loadReports()">
-      ↻ Refresh
-    </button>
-  </div>
+  <h2 class="section-title">All Reports</h2>
 
   <p class="section-subtitle">
     Community problems reported by everyone.
   </p>
 
-  <div class="card">
+  <button class="secondary-btn"
+    onclick="loadReports()">
+    ↻ Refresh
+  </button>
 
-    <label>Filter by Category</label>
+  <label>Filter by Category</label>
+  <select id="reportCategoryFilter"
+    onchange="loadReports()">
+    <option value="">All Categories</option>
+    <option value="road_damage">Road Damage</option>
+    <option value="pothole">Potholes</option>
+    <option value="garbage">Garbage</option>
+    <option value="street_light">Street Lights</option>
+    <option value="water_leakage">Water Leakage</option>
+    <option value="dead_animal">Dead Animal</option>
+    <option value="over_flow">Over Flow</option>
+  </select>
 
-    <select id="reportCategoryFilter" onchange="loadReports()">
-      <option value="">All Categories</option>
-      <option value="road_damage">Road Damage</option>
-      <option value="pothole">Potholes</option>
-      <option value="garbage">Garbage</option>
-      <option value="street_light">Street Lights</option>
-      <option value="water_leakage">Water Leakage</option>
-      <option value="dead_animal">Dead Animal</option>
-      <option value="over_flow">Over Flow</option>
-    </select>
-
-    <label>Filter by Status</label>
-
-    <select id="reportStatusFilter" onchange="loadReports()">
-      <option value="">All Status</option>
-      <option value="pending">Pending</option>
-      <option value="in_progress">In Progress</option>
-      <option value="resolved">Resolved</option>
-    </select>
-
-  </div>
+  <label>Filter by Status</label>
+  <select id="reportStatusFilter"
+    onchange="loadReports()">
+    <option value="">All Status</option>
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Resolved">Resolved</option>
+  </select>
 
   <div id="allReportsList">
-
-    <div class="empty-state">
-      <span>📋</span>
-      Reports will appear here.
-    </div>
-
+    <div class="card">Reports will appear here.</div>
   </div>
 
 </section>
@@ -800,43 +559,33 @@ label {
 <!-- MY REPORTS SCREEN -->
 <section id="myReportsScreen" class="screen">
 
-  <div class="row-between">
-
-    <h2 class="section-title">My Reports</h2>
-
-    <button class="secondary-btn" onclick="loadMyReports()">
-      ↻ Refresh
-    </button>
-
-  </div>
+  <h2 class="section-title">My Reports</h2>
 
   <p class="section-subtitle">
     Track the issues you have reported.
   </p>
 
-  <div id="myReportsList">
+  <button class="secondary-btn"
+    onclick="loadMyReports()">
+    ↻ Refresh
+  </button>
 
-    <div class="empty-state">
-      <span>📋</span>
-      Your reports will appear here.
-    </div>
-
+  <div id="myReportsList" style="margin-top:15px">
+    <div class="card">Your reports will appear here.</div>
   </div>
 
 </section>
 
 
 <!-- REPORT ISSUE SCREEN -->
-<section id="reportScreen" class="screen">
+<section id="reportIssueScreen" class="screen">
 
   <div class="row-between">
 
     <h2 class="section-title">Report an Issue</h2>
 
-    <button
-      class="secondary-btn"
-      onclick="showScreen('homeScreen')"
-    >
+    <button class="secondary-btn"
+      onclick="showScreen('homeScreen')">
       ← Back
     </button>
 
@@ -852,34 +601,27 @@ label {
 
     <label>Issue Category *</label>
 
-    <select id="reportCategory" required>
-
+    <select id="reportCategory">
       <option value="">Choose issue</option>
-
       <option value="road_damage">Road Damage</option>
-
       <option value="pothole">Potholes</option>
-
       <option value="garbage">Garbage</option>
-
       <option value="street_light">Street Lights</option>
-
       <option value="water_leakage">Water Leakage</option>
-
       <option value="dead_animal">Dead Animal</option>
-
       <option value="over_flow">Over Flow</option>
-
     </select>
 
-
     <label>Upload Problem Photo *</label>
+
+    <p class="small-text">
+      Select a clear photo of the reported problem.
+    </p>
 
     <input
       type="file"
       id="reportPhoto"
       accept="image/*"
-      onchange="previewReportPhoto(event)"
     >
 
     <img
@@ -888,35 +630,29 @@ label {
       alt="Report photo preview"
     >
 
-    <p class="small-text">
-      Select a clear photo of the reported problem.
-    </p>
-
-
     <label>Problem Description *</label>
 
     <textarea
       id="reportDescription"
-      placeholder="Explain the problem and its details..."
-      maxlength="2000"
+      placeholder="Describe the problem..."
+      maxlength="3000"
     ></textarea>
-
 
     <label>Location *</label>
 
     <button
-      type="button"
       class="secondary-btn"
-      style="width:100%;margin:8px 0 12px"
+      type="button"
       onclick="getReportLocation()"
     >
       📍 Get My Current Location
     </button>
 
-    <p id="reportLocationText" class="small-text">
+    <p id="reportLocationText"
+      class="small-text"
+      style="margin-top:12px">
       Location not selected.
     </p>
-
 
     <button
       id="submitReportBtn"
@@ -930,92 +666,114 @@ label {
   </div>
 
 </section>
+<!-- PART 4 - CREATE POST -->
 
-<!-- ===============================
-     PART 4 - CREATE POST & FEED
-================================ -->
+<style>
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.media-label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.media-preview {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #111;
+  display: none;
+  margin-top: 10px;
+}
+
+.feed-item {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.feed-item img,
+.feed-item video {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 10px;
+  background: #111;
+}
+</style>
 
 <!-- CREATE POST SCREEN -->
 <section id="createPostScreen" class="screen">
 
   <div class="row-between">
-
-    <h2 class="section-title">Create Post</h2>
-
-    <button
-      class="secondary-btn"
-      onclick="showScreen('feedScreen')"
-    >
-      ← Back
+    <h2>Create Community Post</h2>
+    <button class="secondary-btn"
+      onclick="showScreen('feedScreen')">
+      Back
     </button>
-
   </div>
-
-  <p class="section-subtitle">
-    Share useful updates with your community.
-  </p>
 
   <div class="card">
 
-    <div id="postMessage" class="message"></div>
+    <h3>1. Select Photo or Video</h3>
 
-    <label>Write Caption</label>
-
-    <textarea
-      id="postCaption"
-      placeholder="What's happening in your community?"
-      maxlength="2000"
-    ></textarea>
-
-
-    <label>Upload Photo</label>
-
+    <label class="media-label">Choose Photo</label>
     <input
       type="file"
       id="postPhoto"
       accept="image/*"
-      onchange="previewPostPhoto(event)"
     >
 
     <img
       id="postPhotoPreview"
-      class="preview"
-      alt="Post photo preview"
+      class="media-preview"
+      alt="Photo preview"
     >
 
-
-    <label>Upload Video</label>
-
+    <label class="media-label">Choose Video</label>
     <input
       type="file"
       id="postVideo"
       accept="video/*"
-      onchange="previewPostVideo(event)"
     >
 
     <video
       id="postVideoPreview"
-      class="preview"
+      class="media-preview"
       controls
       playsinline
     ></video>
 
-    <p class="small-text">
-      Maximum video size: 30 MB.
-    </p>
+    <hr>
 
+    <h3>2. Write Description</h3>
+
+    <textarea
+      id="postCaption"
+      rows="4"
+      placeholder="Write your description..."
+    ></textarea>
 
     <button
       id="submitPostBtn"
       class="primary-btn"
-      style="margin-top:18px"
-      onclick="submitPost()"
-    >
-      Share Post
+      onclick="submitPost()">
+      Publish Post
     </button>
 
-  </div>
+    <p id="postMessage" class="message"></p>
 
+  </div>
 </section>
 
 
@@ -1023,135 +781,144 @@ label {
 <section id="feedScreen" class="screen">
 
   <div class="row-between">
+    <h2>Community Feed</h2>
 
-    <h2 class="section-title">Community Feed</h2>
-
-    <button class="secondary-btn" onclick="loadFeed()">
-      ↻ Refresh
+    <button
+      class="secondary-btn"
+      onclick="loadFeed()">
+      Refresh
     </button>
-
   </div>
-
-  <p class="section-subtitle">
-    Updates shared by your community.
-  </p>
 
   <button
     class="primary-btn"
-    style="margin-bottom:16px"
-    onclick="showScreen('createPostScreen')"
-  >
+    onclick="showScreen('createPostScreen')">
     + Create New Post
   </button>
 
   <div id="communityFeed">
-
-    <div class="empty-state">
-      <span>🌱</span>
-      Loading community posts...
-    </div>
-
+    <p>Loading posts...</p>
   </div>
 
 </section>
+<!-- PART 5 - PROFILE -->
 
-<!-- ===============================
-     PART 5 - PROFILE & SAVED POSTS
-================================ -->
-
-<!-- PROFILE SCREEN -->
+<!-- MY PROFILE SCREEN -->
 <section id="profileScreen" class="screen">
 
-  <h2 class="section-title">My Profile</h2>
+  <div class="row-between">
+    <h2>My Profile</h2>
 
-  <div class="card" style="text-align:center">
+    <button class="secondary-btn"
+      onclick="showScreen('homeScreen')">
+      Back
+    </button>
+  </div>
 
-    <img
-      id="profileAvatar"
-      class="profile-avatar"
-      src="https://placehold.co/100x100/e8f5ee/087b55?text=User"
-      alt="Profile photo"
-    >
+  <div class="card">
 
-    <h2 id="profileUsername" style="margin-top:12px">
-      My Profile
-    </h2>
+    <div style="text-align:center;">
 
-    <p id="profileBio" class="small-text" style="margin-top:7px">
-      Welcome to Flat Fix
-    </p>
+      <img
+        id="profileAvatar"
+        src=""
+        alt="Profile photo"
+        style="
+          width:110px;
+          height:110px;
+          border-radius:50%;
+          object-fit:cover;
+          background:#eee;
+        "
+      >
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px">
+      <h3 id="profileUsername">Username</h3>
+
+      <p id="profileBio">No bio added</p>
+
+    </div>
+
+    <div class="row-between">
 
       <div>
         <strong id="profilePostCount">0</strong>
-        <p class="small-text">Posts</p>
+        <p>Posts</p>
       </div>
 
       <div>
         <strong id="profileFollowers">0</strong>
-        <p class="small-text">Followers</p>
+        <p>Followers</p>
       </div>
 
       <div>
         <strong id="profileFollowing">0</strong>
-        <p class="small-text">Following</p>
+        <p>Following</p>
       </div>
 
     </div>
 
-    <button
-      class="secondary-btn"
-      style="width:100%;margin-top:20px"
-      onclick="showScreen('editProfileScreen')"
+    <hr>
+
+    <h3>Edit Profile</h3>
+
+    <label class="media-label">Username</label>
+    <input
+      type="text"
+      id="editUsername"
+      placeholder="Enter username"
     >
-      ✏️ Edit Profile
+
+    <label class="media-label">Bio</label>
+    <textarea
+      id="editBio"
+      rows="3"
+      placeholder="Write about yourself..."
+    ></textarea>
+
+    <label class="media-label">Profile Photo</label>
+    <input
+      type="file"
+      id="editAvatar"
+      accept="image/*"
+    >
+
+    <img
+      id="avatarPreview"
+      class="media-preview"
+      alt="Avatar preview"
+    >
+
+    <button
+      class="primary-btn"
+      onclick="saveProfile()">
+      Save Profile
     </button>
 
-  </div>
+    <p id="profileMessage" class="message"></p>
 
-
-  <div class="card">
-
-    <h3 class="section-title">My Activity</h3>
+    <hr>
 
     <button
       class="secondary-btn"
-      style="width:100%;margin-bottom:10px"
-      onclick="loadMyPosts()"
-    >
+      onclick="loadMyPosts()">
       My Posts
     </button>
 
     <button
       class="secondary-btn"
-      style="width:100%;margin-bottom:10px"
-      onclick="showScreen('myReportsScreen');loadMyReports()"
-    >
-      My Reports
+      onclick="showScreen('savedPostsScreen')">
+      Saved Posts
     </button>
 
     <button
       class="secondary-btn"
-      style="width:100%;margin-bottom:10px"
-      onclick="showScreen('savedScreen');loadSavedPosts()"
-    >
-      🔖 Saved Posts
+      onclick="showScreen('likedPostsScreen')">
+      Liked Posts
     </button>
 
     <button
       class="secondary-btn"
-      style="width:100%;margin-bottom:10px"
-      onclick="showScreen('likedPostsScreen');loadLikedPosts()"
-    >
-      ❤️ Liked Posts
-    </button>
-
-    <button
-      class="danger-btn"
-      style="width:100%"
-      onclick="logout()"
-    >
+      onclick="logoutUser()">
       Logout
     </button>
 
@@ -1162,93 +929,23 @@ label {
 </section>
 
 
-<!-- EDIT PROFILE SCREEN -->
-<section id="editProfileScreen" class="screen">
-
-  <div class="row-between">
-
-    <h2 class="section-title">Edit Profile</h2>
-
-    <button
-      class="secondary-btn"
-      onclick="showScreen('profileScreen')"
-    >
-      ← Back
-    </button>
-
-  </div>
-
-  <div class="card">
-
-    <div id="profileMessage" class="message"></div>
-
-    <label>Username</label>
-
-    <input
-      id="editUsername"
-      type="text"
-      maxlength="30"
-      placeholder="Enter username"
-    >
-
-    <label>Bio</label>
-
-    <textarea
-      id="editBio"
-      maxlength="250"
-      placeholder="Tell something about yourself"
-    ></textarea>
-
-    <label>Profile Photo</label>
-
-    <input
-      id="editAvatar"
-      type="file"
-      accept="image/*"
-      onchange="previewAvatar(event)"
-    >
-
-    <img
-      id="avatarPreview"
-      class="preview"
-      alt="Avatar preview"
-    >
-
-    <button
-      class="primary-btn"
-      onclick="saveProfile()"
-    >
-      Save Profile
-    </button>
-
-  </div>
-
-</section>
-
-
 <!-- SAVED POSTS SCREEN -->
-<section id="savedScreen" class="screen">
+<section id="savedPostsScreen" class="screen">
 
   <div class="row-between">
 
-    <h2 class="section-title">Saved Posts</h2>
+    <h2>Saved Posts</h2>
 
     <button
       class="secondary-btn"
-      onclick="showScreen('profileScreen')"
-    >
-      ← Back
+      onclick="showScreen('profileScreen')">
+      Back
     </button>
 
   </div>
 
   <div id="savedPostsList">
-
-    <div class="empty-state">
-      <span>🔖</span>
-      Your saved posts will appear here.
-    </div>
-
+    <p>Loading saved posts...</p>
   </div>
 
 </section>
@@ -1259,147 +956,119 @@ label {
 
   <div class="row-between">
 
-    <h2 class="section-title">Liked Posts</h2>
+    <h2>Liked Posts</h2>
 
     <button
       class="secondary-btn"
-      onclick="showScreen('profileScreen')"
-    >
-      ← Back
+      onclick="showScreen('profileScreen')">
+      Back
     </button>
 
   </div>
 
-  <div id="likedPostsList"></div>
+  <div id="likedPostsList">
+    <p>Loading liked posts...</p>
+  </div>
 
 </section>
 
 
-<!-- OTHER USER PROFILE -->
+<!-- OTHER USER PROFILE SCREEN -->
 <section id="otherProfileScreen" class="screen">
 
   <div class="row-between">
 
-    <h2 class="section-title">Community Member</h2>
+    <h2>Community Member</h2>
 
     <button
       class="secondary-btn"
-      onclick="showScreen('feedScreen')"
-    >
-      ← Back
-    </button>
-
-  </div>
-
-  <div class="card" style="text-align:center">
-
-    <img
-      id="otherAvatar"
-      class="profile-avatar"
-      src="https://placehold.co/100x100/e8f5ee/087b55?text=User"
-      alt="Member photo"
-    >
-
-    <h2 id="otherUsername" style="margin-top:12px">
-      Username
-    </h2>
-
-    <p id="otherBio" class="small-text"></p>
-
-    <div style="display:flex;justify-content:center;gap:25px;margin:18px 0">
-
-      <div>
-        <strong id="otherFollowers">0</strong>
-        <p class="small-text">Followers</p>
-      </div>
-
-      <div>
-        <strong id="otherFollowing">0</strong>
-        <p class="small-text">Following</p>
-      </div>
-
-    </div>
-
-    <button
-      id="followButton"
-      class="primary-btn"
-      onclick="toggleFollow()"
-    >
-      Follow
-    </button>
-
-  </div>
-
-  <div id="otherUserPosts"></div>
-
-</section>
-
-<!-- ===============================
-     PART 6 - NOTIFICATIONS & NAVIGATION
-================================ -->
-
-<!-- NOTIFICATIONS SCREEN -->
-<section id="alertsScreen" class="screen">
-
-  <div class="row-between">
-
-    <h2 class="section-title">Notifications</h2>
-
-    <button
-      class="secondary-btn"
-      onclick="showScreen('homeScreen')"
-    >
-      ← Back
-    </button>
-
-  </div>
-
-  <div id="notificationsList">
-
-    <div class="empty-state">
-      <span>🔔</span>
-      No notifications yet.
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- SEARCH USERS SCREEN -->
-<section id="searchUsersScreen" class="screen">
-
-  <div class="row-between">
-
-    <h2 class="section-title">Find Community</h2>
-
-    <button
-      class="secondary-btn"
-      onclick="showScreen('profileScreen')"
-    >
-      ← Back
+      onclick="showScreen('feedScreen')">
+      Back
     </button>
 
   </div>
 
   <div class="card">
 
-    <label>Search Username</label>
+    <div style="text-align:center;">
 
-    <input
-      type="search"
-      id="userSearchInput"
-      placeholder="Enter username..."
-      oninput="searchUsers()"
-    >
+      <img
+        id="otherAvatar"
+        src=""
+        alt="Member profile photo"
+        style="
+          width:110px;
+          height:110px;
+          border-radius:50%;
+          object-fit:cover;
+          background:#eee;
+        "
+      >
+
+      <h3 id="otherUsername">Username</h3>
+
+      <p id="otherBio">No bio added</p>
+
+    </div>
+
+    <div class="row-between">
+
+      <div>
+        <strong id="otherFollowers">0</strong>
+        <p>Followers</p>
+      </div>
+
+      <div>
+        <strong id="otherFollowing">0</strong>
+        <p>Following</p>
+      </div>
+
+    </div>
+
+    <button
+      id="followButton"
+      class="primary-btn">
+      Follow
+    </button>
 
   </div>
 
-  <div id="userSearchResults">
+  <h3>Posts</h3>
 
-    <div class="empty-state">
-      <span>👥</span>
-      Search for community members.
+  <div id="otherUserPosts"></div>
+
+</section>
+  <!-- PART 6 - NOTIFICATIONS -->
+
+<!-- NOTIFICATIONS SCREEN -->
+<section id="notificationsScreen" class="screen">
+
+  <div class="row-between">
+
+    <h2>Notifications</h2>
+
+    <button
+      class="secondary-btn"
+      onclick="showScreen('homeScreen')">
+      Back
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <div class="row-between">
+      <h3>Recent Activity</h3>
+
+      <button
+        class="secondary-btn"
+        onclick="loadNotifications()">
+        Refresh
+      </button>
+    </div>
+
+    <div id="notificationsList">
+      <p>Loading notifications...</p>
     </div>
 
   </div>
@@ -1407,73 +1076,79 @@ label {
 </section>
 
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav" id="bottomNavigation">
+<!-- FIND COMMUNITY SCREEN -->
+<section id="findCommunityScreen" class="screen">
 
-  <button
-    class="active"
-    data-screen="homeScreen"
-    onclick="showScreen('homeScreen')"
-  >
-    <span>🏠</span>
-    Home
-  </button>
+  <div class="row-between">
+
+    <h2>Find Community</h2>
+
+    <button
+      class="secondary-btn"
+      onclick="showScreen('homeScreen')">
+      Back
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Search Members</h3>
+
+    <input
+      type="search"
+      id="userSearchInput"
+      placeholder="Search username..."
+    >
+
+    <button
+      class="primary-btn"
+      onclick="searchUsers()">
+      Search
+    </button>
+
+    <div id="userSearchResults">
+      <p>Search community members.</p>
+    </div>
+
+  </div>
+
+</section>
 
 
-  <button
-    data-screen="reportsScreen"
-    onclick="showScreen('reportsScreen');loadReports()"
-  >
-    <span>📋</span>
-    Reports
-  </button>
+<!-- REPORT DETAILS SCREEN -->
+<section id="reportDetailsScreen" class="screen">
 
+  <div class="row-between">
 
-  <button
-    class="create-nav"
-    data-screen="createPostScreen"
-    onclick="showScreen('createPostScreen')"
-  >
-    <span>+</span>
-    Create
-  </button>
+    <h2>Report Details</h2>
 
+    <button
+      class="secondary-btn"
+      onclick="showScreen('reportsScreen')">
+      Back
+    </button>
 
-  <button
-    data-screen="feedScreen"
-    onclick="showScreen('feedScreen');loadFeed()"
-  >
-    <span>🌿</span>
-    Feed
-  </button>
+  </div>
 
+  <div id="reportDetailsContent" class="card">
+    <p>Report details will appear here.</p>
+  </div>
 
-  <button
-    data-screen="profileScreen"
-    onclick="showScreen('profileScreen');loadProfile()"
-  >
-    <span>👤</span>
-    Profile
-  </button>
-
-</nav>
-
-<!-- MAIN APP CONTENT END -->
-</div>
-
-<!-- ==================================
-     PART 7 - SUPABASE & AUTHENTICATION
-================================== -->
+</section>
+  <!-- PART 7 - JAVASCRIPT START -->
 
 <script>
 
-// SUPABASE CONNECTION
+// ===================================
+// 1. SUPABASE CONNECTION
+// ===================================
 
 const SUPABASE_URL =
-"https://ajvxqfldmhmwnidewmpq.supabase.co";
+  "https://ajvxqfldmhmwnidewmpq.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_oCrmahUUhVjjcwlFZnKSwg_MiAvV5Z1";
+  "sb_publishable_oCrmahUUhVjjcwlFZnKSwg_MiAvV5Z1";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -1483,10 +1158,12 @@ const db = window.supabase.createClient(
 const BUCKET = "community-photos";
 
 
-// APP VARIABLES
+// ===================================
+// 2. GLOBAL VARIABLES
+// ===================================
 
 let currentUser = null;
-let currentProfile = {};
+let currentProfile = null;
 
 let latitude = null;
 let longitude = null;
@@ -1499,21 +1176,37 @@ let selectedPhotoFile = null;
 let selectedVideoFile = null;
 let selectedAvatarFile = null;
 
+let selectedOtherUserId = null;
 
-// MESSAGE FUNCTION
 
-function showMessage(id, message, isError = false) {
-  const element = document.getElementById(id);
+// ===================================
+// 3. COMMON HELPER FUNCTIONS
+// ===================================
 
-  if (!element) return;
-
-  element.textContent = message;
-  element.classList.toggle("error", isError);
-  element.style.display = "block";
+function getElement(id) {
+  return document.getElementById(id);
 }
 
+function showMessage(id, message) {
+  const element = getElement(id);
 
-// SCREEN NAVIGATION
+  if (element) {
+    element.textContent = message;
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]
+  );
+}
 
 function showScreen(screenId) {
 
@@ -1521,32 +1214,16 @@ function showScreen(screenId) {
     screen.classList.remove("active");
   });
 
-  const screen = document.getElementById(screenId);
+  const target = getElement(screenId);
 
-  if (screen) {
-    screen.classList.add("active");
+  if (target) {
+    target.classList.add("active");
   }
 
-  document.querySelectorAll(".bottom-nav button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.screen === screenId
-    );
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  if (screenId === "homeScreen") {
-    loadFeed();
-  }
-
-  if (screenId === "reportsScreen") {
-    loadReports();
-  }
-
-  if (screenId === "myReportsScreen") {
-    loadMyReports();
-  }
 
   if (screenId === "feedScreen") {
     loadFeed();
@@ -1556,213 +1233,224 @@ function showScreen(screenId) {
     loadProfile();
   }
 
-  if (screenId === "savedScreen") {
+  if (screenId === "savedPostsScreen") {
     loadSavedPosts();
+  }
+
+  if (screenId === "likedPostsScreen") {
+    loadLikedPosts();
+  }
+
+  if (screenId === "notificationsScreen") {
+    loadNotifications();
   }
 }
 
 
-// AUTH MODE
+// ===================================
+// 4. REGISTER USER
+// ===================================
 
-let isSignupMode = false;
+async function registerUser() {
 
-function toggleAuthMode() {
-
-  isSignupMode = !isSignupMode;
-
-  document.getElementById("authTitle").textContent =
-    isSignupMode ? "Create Your Account" : "Welcome to Flat Fix";
-
-  document.getElementById("authSubmitBtn").textContent =
-    isSignupMode ? "Create Account" : "Login";
-
-  document.getElementById("authToggleBtn").textContent =
-    isSignupMode ? "Already have an account? Login" : "Create Account";
-
-}
-
-
-// EMAIL LOGIN AND SIGNUP
-
-async function handleAuth() {
-
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
+  const email = getElement("loginEmail").value.trim();
+  const password = getElement("loginPassword").value;
 
   if (!email || !password) {
-    showMessage("authMessage", "Enter email and password.", true);
+    showMessage(
+      "loginMessage",
+      "Enter email and password."
+    );
     return;
   }
 
   if (password.length < 6) {
-    showMessage("authMessage", "Password must contain at least 6 characters.", true);
+    showMessage(
+      "loginMessage",
+      "Password must be at least 6 characters."
+    );
     return;
   }
 
-  const button = document.getElementById("authSubmitBtn");
+  const button = getElement("loginBtn");
 
-  button.disabled = true;
-  button.textContent = "Please wait...";
+  if (button) button.disabled = true;
+
+  showMessage("loginMessage", "Creating account...");
 
   try {
 
-    let result;
+    const { data, error } = await db.auth.signUp({
+      email,
+      password
+    });
 
-    if (isSignupMode) {
+    if (error) throw error;
 
-      result = await db.auth.signUp({
-        email,
-        password
-      });
-
-    } else {
-
-      result = await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    }
-
-    if (result.error) throw result.error;
-
-    if (isSignupMode && !result.data.session) {
+    if (data.user && !data.session) {
 
       showMessage(
-        "authMessage",
+        "loginMessage",
         "Account created. Please verify your email, then login."
       );
 
-      return;
-    }
+    } else if (data.session) {
 
-    currentUser = result.data.user;
+      currentUser = data.user;
 
-    if (currentUser) {
-      await initializeApp();
+      await initializeUserProfile();
+
+      showScreen("homeScreen");
+
     }
 
   } catch (error) {
 
-    showMessage("authMessage", error.message, true);
+    showMessage(
+      "loginMessage",
+      error.message
+    );
 
   } finally {
 
-    button.disabled = false;
-    button.textContent = isSignupMode ? "Create Account" : "Login";
+    if (button) button.disabled = false;
 
   }
-
 }
 
 
-// GOOGLE LOGIN
+// ===================================
+// 5. LOGIN USER
+// ===================================
 
-async function googleLogin() {
+async function loginUser() {
 
-  const { error } = await db.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: window.location.origin + window.location.pathname
-    }
-  });
+  const email = getElement("loginEmail").value.trim();
+  const password = getElement("loginPassword").value;
 
-  if (error) {
-    showMessage("authMessage", error.message, true);
-  }
-
-}
-
-
-// RESTORE SESSION
-
-async function initializeApp() {
-
-  const {
-    data: { user },
-    error
-  } = await db.auth.getUser();
-
-  if (error) {
-    console.error(error);
-  }
-
-  currentUser = user;
-
-  if (!currentUser) {
-    document.getElementById("authScreen").classList.remove("hidden");
-    document.getElementById("mainApp").classList.add("hidden");
+  if (!email || !password) {
+    showMessage(
+      "loginMessage",
+      "Enter email and password."
+    );
     return;
   }
 
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("mainApp").classList.remove("hidden");
+  const button = getElement("loginBtn");
+
+  if (button) button.disabled = true;
+
+  showMessage("loginMessage", "Logging in...");
+
+  try {
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    await initializeUserProfile();
+
+    showScreen("homeScreen");
+
+  } catch (error) {
+
+    showMessage(
+      "loginMessage",
+      error.message
+    );
+
+  } finally {
+
+    if (button) button.disabled = false;
+
+  }
+}
+
+
+// ===================================
+// 6. LOAD OR CREATE PROFILE
+// ===================================
+
+async function initializeUserProfile() {
+
+  if (!currentUser) return;
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  if (data) {
+
+    currentProfile = data;
+
+  } else {
+
+    const username =
+      currentUser.email.split("@")[0];
+
+    const { data: newProfile, error: insertError } =
+      await db
+        .from("profiles")
+        .insert({
+          user_id: currentUser.id,
+          username: username,
+          bio: ""
+        })
+        .select()
+        .single();
+
+    if (insertError) throw insertError;
+
+    currentProfile = newProfile;
+
+  }
 
   await loadProfile();
-  await loadReports();
-  await loadFeed();
 
 }
 
 
-// AUTH STATE LISTENER
+// ===================================
+// 7. LOGOUT USER
+// ===================================
 
-db.auth.onAuthStateChange((event, session) => {
-
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-    document.getElementById("authScreen").classList.remove("hidden");
-    document.getElementById("mainApp").classList.add("hidden");
-  }
-
-});
-
-
-// LOGOUT
-
-async function logout() {
+async function logoutUser() {
 
   const { error } = await db.auth.signOut();
 
   if (error) {
-    alert("Logout failed: " + error.message);
+    alert(error.message);
     return;
   }
 
   currentUser = null;
-  currentProfile = {};
+  currentProfile = null;
 
-  document.getElementById("mainApp").classList.add("hidden");
-  document.getElementById("authScreen").classList.remove("hidden");
+  showScreen("loginScreen");
 
 }
 
 
-// START APP
-
-initializeApp();
-
-</script>
-
-<!-- ==================================
-     PART 8 - REPORTS & PHOTO UPLOAD
-================================== -->
-
-<script>
-
-// HTML TEXT SAFE
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  }[char]));
-}
+// ===================================
+// PART 7 END
+// DO NOT CLOSE SCRIPT HERE
+// ===================================
+  // ===================================
+// PART 8 - STORAGE UPLOAD
+// ===================================
 
 
-// STORAGE UPLOAD
+// Upload image or video to Supabase Storage
+
 async function uploadMedia(file, folder) {
 
   if (!file) return null;
@@ -1772,13 +1460,16 @@ async function uploadMedia(file, folder) {
     : "file";
 
   const filePath =
-    folder + "/" + currentUser.id + "/" +
-    Date.now() + "_" + Math.random().toString(36).slice(2) +
+    folder + "/" +
+    currentUser.id + "/" +
+    Date.now() + "_" +
+    Math.random().toString(36).slice(2) +
     "." + extension;
 
   const { error } = await db.storage
     .from(BUCKET)
     .upload(filePath, file, {
+      cacheControl: "3600",
       upsert: false,
       contentType: file.type
     });
@@ -1793,45 +1484,78 @@ async function uploadMedia(file, folder) {
 }
 
 
-// REPORT PHOTO PREVIEW
-function previewReportPhoto(event) {
+// ===================================
+// REPORT CATEGORY SELECTION
+// ===================================
 
-  selectedReportFile = event.target.files[0] || null;
+function selectCategory(category) {
 
-  const preview = document.getElementById("reportPhotoPreview");
+  const select = getElement("reportCategory");
 
-  if (!selectedReportFile) {
-    preview.innerHTML = "";
-    return;
+  if (select) {
+    select.value = category;
   }
 
-  if (!selectedReportFile.type.startsWith("image/")) {
-    alert("Please select an image.");
-    event.target.value = "";
-    selectedReportFile = null;
-    preview.innerHTML = "";
-    return;
+  selectedReportFile = null;
+
+  const photoInput = getElement("reportPhoto");
+  const preview = getElement("reportPhotoPreview");
+
+  if (photoInput) photoInput.value = "";
+
+  if (preview) {
+    preview.src = "";
+    preview.style.display = "none";
   }
 
-  preview.innerHTML = `
-    <img src="${URL.createObjectURL(selectedReportFile)}"
-         class="preview-image"
-         alt="Report photo">
-  `;
+  showScreen("reportIssueScreen");
 }
 
 
-// GPS LOCATION
-function getReportLocation() {
+// ===================================
+// REPORT PHOTO PREVIEW
+// ===================================
 
-  const output = document.getElementById("reportLocationText");
+function handleReportPhotoPreview(file) {
 
-  if (!navigator.geolocation) {
-    output.textContent = "GPS is not supported on this device.";
+  selectedReportFile = file || null;
+
+  const preview = getElement("reportPhotoPreview");
+
+  if (!preview) return;
+
+  if (!file) {
+    preview.src = "";
+    preview.style.display = "none";
     return;
   }
 
-  output.textContent = "Getting location...";
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    selectedReportFile = null;
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+}
+
+
+// ===================================
+// GET REPORT LOCATION
+// ===================================
+
+function getReportLocation() {
+
+  if (!navigator.geolocation) {
+    alert("Location is not supported.");
+    return;
+  }
+
+  showMessage(
+    "reportLocationText",
+    "Getting location..."
+  );
 
   navigator.geolocation.getCurrentPosition(
 
@@ -1840,32 +1564,35 @@ function getReportLocation() {
       reportLatitude = position.coords.latitude;
       reportLongitude = position.coords.longitude;
 
-      output.textContent =
-        "Location captured successfully.";
+      showMessage(
+        "reportLocationText",
+        "Location added successfully."
+      );
 
     },
 
     error => {
 
-      output.textContent =
-        "Location unavailable. Allow location permission and try again.";
-
-      console.error(error);
+      showMessage(
+        "reportLocationText",
+        "Unable to get location. Please allow location access."
+      );
 
     },
 
     {
       enableHighAccuracy: true,
-      timeout: 20000,
-      maximumAge: 0
+      timeout: 15000
     }
 
   );
-
 }
 
 
+// ===================================
 // SUBMIT REPORT
+// ===================================
+
 async function submitReport() {
 
   if (!currentUser) {
@@ -1874,16 +1601,25 @@ async function submitReport() {
   }
 
   const category =
-    document.getElementById("reportCategory").value;
+    getElement("reportCategory").value;
 
   const description =
-    document.getElementById("reportDescription").value.trim();
+    getElement("reportDescription").value.trim();
 
-  const button =
-    document.getElementById("submitReportBtn");
+  const button = getElement("submitReportBtn");
 
   if (!category || !description) {
     alert("Please select category and enter description.");
+    return;
+  }
+
+  if (!selectedReportFile) {
+    alert("Please select a report photo.");
+    return;
+  }
+
+  if (selectedReportFile.size > 15 * 1024 * 1024) {
+    alert("Photo size must be below 15 MB.");
     return;
   }
 
@@ -1892,50 +1628,52 @@ async function submitReport() {
 
   try {
 
-    let photoUrl = null;
-
-    if (selectedReportFile) {
-      photoUrl = await uploadMedia(
-        selectedReportFile,
-        "complaints"
-      );
-    }
+    const photoUrl = await uploadMedia(
+      selectedReportFile,
+      "complaints"
+    );
 
     const { error } = await db
       .from("complaints")
       .insert({
+
         owner_id: currentUser.id,
+
         category: category,
+
         description: description,
+
         photo_url: photoUrl,
+
         latitude: reportLatitude,
+
         longitude: reportLongitude,
+
         status: "Pending"
+
       });
 
     if (error) throw error;
 
     alert("Report submitted successfully!");
 
-    document.getElementById("reportCategory").value = "";
-    document.getElementById("reportDescription").value = "";
-    document.getElementById("reportPhoto").value = "";
-    document.getElementById("reportPhotoPreview").innerHTML = "";
-    document.getElementById("reportLocationText").textContent =
-      "Location not added";
+    getElement("reportDescription").value = "";
+    getElement("reportPhoto").value = "";
+
+    getElement("reportPhotoPreview").src = "";
+    getElement("reportPhotoPreview").style.display = "none";
 
     selectedReportFile = null;
+
     reportLatitude = null;
     reportLongitude = null;
 
-    await loadMyReports();
-    await loadReports();
-
     showScreen("myReportsScreen");
+
+    await loadMyReports();
 
   } catch (error) {
 
-    console.error("Report error:", error);
     alert("Report failed: " + error.message);
 
   } finally {
@@ -1948,56 +1686,49 @@ async function submitReport() {
 }
 
 
+// ===================================
 // REPORT CARD
+// ===================================
+
 function reportCard(report) {
 
-  const date = report.created_at
-    ? new Date(report.created_at).toLocaleDateString()
-    : "";
-
-  const photo = report.photo_url
-    ? `<img class="post-media"
-         src="${escapeHtml(report.photo_url)}"
-         alt="Report photo">`
+  const image = report.photo_url
+    ? `<img src="${escapeHtml(report.photo_url)}"
+         alt="Report photo"
+         style="width:100%;max-height:240px;object-fit:contain;border-radius:10px;">`
     : "";
 
   return `
-    <article class="card">
-      ${photo}
-      <h3>${escapeHtml(
-        String(report.category || "").replaceAll("_", " ")
-      )}</h3>
+    <div class="feed-item">
+
+      <h3>${escapeHtml(report.category)}</h3>
+
+      ${image}
 
       <p>${escapeHtml(report.description)}</p>
 
-      <p class="muted">
-        ${date}
+      <p>
+        <strong>Status:</strong>
+        ${escapeHtml(report.status || "Pending")}
       </p>
 
-      <span class="status-badge">
-        ${escapeHtml(report.status || "Pending")}
-      </span>
+      <small>
+        ${new Date(report.created_at).toLocaleString()}
+      </small>
 
-      ${
-        report.latitude !== null && report.longitude !== null
-        ? `<p>
-             <a href="https://www.google.com/maps?q=${report.latitude},${report.longitude}"
-                target="_blank" rel="noopener">
-                View location
-             </a>
-           </p>`
-        : ""
-      }
-    </article>
+    </div>
   `;
 
 }
 
 
-// LOAD ALL PUBLIC REPORTS
+// ===================================
+// LOAD ALL REPORTS
+// ===================================
+
 async function loadReports() {
 
-  const container = document.getElementById("allReportsList");
+  const container = getElement("allReportsList");
 
   if (!container) return;
 
@@ -2005,26 +1736,10 @@ async function loadReports() {
 
   try {
 
-    let query = db
+    const { data, error } = await db
       .from("complaints")
       .select("*")
       .order("created_at", { ascending: false });
-
-    const category =
-      document.getElementById("reportCategoryFilter")?.value || "";
-
-    const status =
-      document.getElementById("reportStatusFilter")?.value || "";
-
-    if (category) {
-      query = query.eq("category", category);
-    }
-
-    if (status) {
-      query = query.eq("status", status);
-    }
-
-    const { data, error } = await query;
 
     if (error) throw error;
 
@@ -2033,26 +1748,37 @@ async function loadReports() {
       return;
     }
 
-    container.innerHTML =
-      data.map(reportCard).join("");
+    const filter = getElement("reportCategoryFilter")?.value || "";
+
+    const filtered = filter
+      ? data.filter(report => report.category === filter)
+      : data;
+
+    container.innerHTML = filtered.length
+      ? filtered.map(reportCard).join("")
+      : "<p>No reports in this category.</p>";
 
   } catch (error) {
 
-    console.error(error);
     container.innerHTML =
-      `<p>Unable to load reports: ${escapeHtml(error.message)}</p>`;
+      "<p>Error: " + escapeHtml(error.message) + "</p>";
 
   }
 
 }
 
 
+// ===================================
 // LOAD MY REPORTS
+// ===================================
+
 async function loadMyReports() {
 
-  const container = document.getElementById("myReportsList");
+  if (!currentUser) return;
 
-  if (!container || !currentUser) return;
+  const container = getElement("myReportsList");
+
+  if (!container) return;
 
   container.innerHTML = "<p>Loading your reports...</p>";
 
@@ -2066,133 +1792,138 @@ async function loadMyReports() {
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      container.innerHTML = "<p>You have not submitted any reports yet.</p>";
-      return;
-    }
-
-    container.innerHTML =
-      data.map(reportCard).join("");
+    container.innerHTML = data && data.length
+      ? data.map(reportCard).join("")
+      : "<p>You have not submitted any reports.</p>";
 
   } catch (error) {
 
-    console.error(error);
     container.innerHTML =
-      `<p>Unable to load your reports: ${escapeHtml(error.message)}</p>`;
+      "<p>Error: " + escapeHtml(error.message) + "</p>";
 
   }
 
 }
 
 
-// REPORT FILTER EVENTS
-document.getElementById("reportCategoryFilter")
-  ?.addEventListener("change", loadReports);
+// ===================================
+// REPORT FILTER
+// ===================================
 
-document.getElementById("reportStatusFilter")
-  ?.addEventListener("change", loadReports);
-
-</script>
-
-<!-- END PART 8 -->
-
-<!-- ==================================
-     PART 9 - COMMUNITY & PROFILE
-================================== -->
-
-<script>
-
-// USER PROFILE CACHE
-async function getProfiles(userIds) {
-
-  const ids = [...new Set(userIds.filter(Boolean))];
-
-  if (!ids.length) return {};
-
-  const { data, error } = await db
-    .from("profiles")
-    .select("*")
-    .in("user_id", ids);
-
-  if (error) throw error;
-
-  const result = {};
-
-  (data || []).forEach(profile => {
-    result[profile.user_id] = profile;
-  });
-
-  return result;
+function filterReports() {
+  loadReports();
 }
 
 
-// POST PHOTO PREVIEW
-function previewPostPhoto(event) {
+// ===================================
+// PART 8 END
+// ===================================
+// ===================================
+// PART 9 - COMMUNITY POSTS
+// ===================================
 
-  selectedPhotoFile = event.target.files[0] || null;
 
-  const preview = document.getElementById("postPhotoPreview");
+// ===================================
+// 1. PHOTO / VIDEO PREVIEW
+// ===================================
 
-  if (!selectedPhotoFile) {
-    preview.innerHTML = "";
+function handlePostPhoto(file) {
+
+  selectedPhotoFile = file || null;
+  selectedVideoFile = null;
+
+  const photoInput = getElement("postPhoto");
+  const videoInput = getElement("postVideo");
+
+  const photoPreview = getElement("postPhotoPreview");
+  const videoPreview = getElement("postVideoPreview");
+
+  if (videoInput) videoInput.value = "";
+
+  if (videoPreview) {
+    videoPreview.pause();
+    videoPreview.removeAttribute("src");
+    videoPreview.load();
+    videoPreview.style.display = "none";
+  }
+
+  if (!file) {
+    photoPreview.style.display = "none";
+    photoPreview.removeAttribute("src");
     return;
   }
 
-  if (!selectedPhotoFile.type.startsWith("image/")) {
-    alert("Please select an image.");
-    event.target.value = "";
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    photoInput.value = "";
     selectedPhotoFile = null;
-    preview.innerHTML = "";
     return;
   }
 
-  preview.innerHTML = `
-    <img class="preview-image"
-         src="${URL.createObjectURL(selectedPhotoFile)}"
-         alt="Post photo">
-  `;
+  if (file.size > 30 * 1024 * 1024) {
+    alert("Photo must be below 30 MB.");
+    photoInput.value = "";
+    selectedPhotoFile = null;
+    return;
+  }
+
+  photoPreview.src = URL.createObjectURL(file);
+  photoPreview.style.display = "block";
 
 }
 
 
-// POST VIDEO PREVIEW
-function previewPostVideo(event) {
+function handlePostVideo(file) {
 
-  selectedVideoFile = event.target.files[0] || null;
+  selectedVideoFile = file || null;
+  selectedPhotoFile = null;
 
-  const preview = document.getElementById("postVideoPreview");
+  const photoInput = getElement("postPhoto");
+  const videoInput = getElement("postVideo");
 
-  if (!selectedVideoFile) {
-    preview.innerHTML = "";
+  const photoPreview = getElement("postPhotoPreview");
+  const videoPreview = getElement("postVideoPreview");
+
+  if (photoInput) photoInput.value = "";
+
+  if (photoPreview) {
+    photoPreview.removeAttribute("src");
+    photoPreview.style.display = "none";
+  }
+
+  if (!file) {
+    videoPreview.pause();
+    videoPreview.removeAttribute("src");
+    videoPreview.load();
+    videoPreview.style.display = "none";
     return;
   }
 
-  if (!selectedVideoFile.type.startsWith("video/")) {
-    alert("Please select a video file.");
-    event.target.value = "";
+  if (!file.type.startsWith("video/")) {
+    alert("Please select a valid video.");
+    videoInput.value = "";
     selectedVideoFile = null;
-    preview.innerHTML = "";
     return;
   }
 
-  if (selectedVideoFile.size > 30 * 1024 * 1024) {
-    alert("Video size must be 30 MB or less.");
-    event.target.value = "";
+  if (file.size > 100 * 1024 * 1024) {
+    alert("Video must be below 100 MB.");
+    videoInput.value = "";
     selectedVideoFile = null;
-    preview.innerHTML = "";
     return;
   }
 
-  preview.innerHTML = `
-    <video class="post-media" controls>
-      <source src="${URL.createObjectURL(selectedVideoFile)}">
-    </video>
-  `;
+  videoPreview.src = URL.createObjectURL(file);
+  videoPreview.style.display = "block";
+  videoPreview.load();
 
 }
 
 
-// SUBMIT COMMUNITY POST
+// ===================================
+// 2. SUBMIT COMMUNITY POST
+// ===================================
+
 async function submitPost() {
 
   if (!currentUser) {
@@ -2201,17 +1932,19 @@ async function submitPost() {
   }
 
   const caption =
-    document.getElementById("postCaption").value.trim();
+    getElement("postCaption").value.trim();
+
+  const button = getElement("submitPostBtn");
 
   if (!caption && !selectedPhotoFile && !selectedVideoFile) {
-    alert("Add a caption, photo or video.");
+    alert("Please add a description, photo or video.");
     return;
   }
 
-  const button = document.getElementById("submitPostBtn");
-
   button.disabled = true;
-  button.textContent = "Posting...";
+  button.textContent = "Publishing...";
+
+  showMessage("postMessage", "Uploading post...");
 
   try {
 
@@ -2219,50 +1952,71 @@ async function submitPost() {
     let videoUrl = null;
 
     if (selectedPhotoFile) {
+
       photoUrl = await uploadMedia(
         selectedPhotoFile,
         "posts"
       );
+
     }
 
     if (selectedVideoFile) {
+
       videoUrl = await uploadMedia(
         selectedVideoFile,
         "posts"
       );
+
     }
 
     const { error } = await db
       .from("community_posts")
       .insert({
+
         user_id: currentUser.id,
+
         content: caption,
+
         photo_url: photoUrl,
+
         video_url: videoUrl
+
       });
 
     if (error) throw error;
 
-    alert("Post published successfully!");
+    showMessage(
+      "postMessage",
+      "Post published successfully!"
+    );
 
-    document.getElementById("postCaption").value = "";
-    document.getElementById("postPhoto").value = "";
-    document.getElementById("postVideo").value = "";
-    document.getElementById("postPhotoPreview").innerHTML = "";
-    document.getElementById("postVideoPreview").innerHTML = "";
+    getElement("postCaption").value = "";
+    getElement("postPhoto").value = "";
+    getElement("postVideo").value = "";
+
+    getElement("postPhotoPreview").removeAttribute("src");
+    getElement("postPhotoPreview").style.display = "none";
+
+    const videoPreview = getElement("postVideoPreview");
+
+    videoPreview.pause();
+    videoPreview.removeAttribute("src");
+    videoPreview.load();
+    videoPreview.style.display = "none";
 
     selectedPhotoFile = null;
     selectedVideoFile = null;
 
     await loadFeed();
-    await loadProfile();
 
     showScreen("feedScreen");
 
   } catch (error) {
 
-    console.error("Post error:", error);
-    alert("Post failed: " + error.message);
+    showMessage(
+      "postMessage",
+      "Post failed: " + error.message
+    );
 
   } finally {
 
@@ -2274,249 +2028,228 @@ async function submitPost() {
 }
 
 
-// CREATE POST CARD
-function createPostCard(post, profile, liked, saved, likeCount, comments) {
+// ===================================
+// 3. LOAD COMMUNITY FEED
+// ===================================
 
-  const username = profile?.username || "Flat Fix User";
+async function loadFeed() {
 
-  const avatar = profile?.avatar_url
-    ? `<img class="avatar" src="${escapeHtml(profile.avatar_url)}" alt="Avatar">`
-    : `<span class="avatar">👤</span>`;
+  const feed = getElement("communityFeed");
+  const homeFeed = getElement("homeFeedPreview");
+
+  if (feed) feed.innerHTML = "<p>Loading community posts...</p>";
+  if (homeFeed) homeFeed.innerHTML = "<p>Loading community posts...</p>";
+
+  try {
+
+    const { data, error } = await db
+      .from("community_posts")
+      .select(`
+        *,
+        profiles:user_id (
+          username,
+          avatar_url
+        )
+      `)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+
+      if (feed) feed.innerHTML = "<p>No community posts yet.</p>";
+      if (homeFeed) homeFeed.innerHTML = "<p>No community posts yet.</p>";
+
+      return;
+
+    }
+
+    const html = data.map(post => createPostCard(post)).join("");
+
+    if (feed) feed.innerHTML = html;
+
+    if (homeFeed) {
+      homeFeed.innerHTML = data
+        .slice(0, 3)
+        .map(post => createPostCard(post))
+        .join("");
+    }
+
+  } catch (error) {
+
+    const message =
+      "<p>Unable to load posts: " +
+      escapeHtml(error.message) +
+      "</p>";
+
+    if (feed) feed.innerHTML = message;
+    if (homeFeed) homeFeed.innerHTML = message;
+
+  }
+
+}
+
+
+// ===================================
+// 4. CREATE POST CARD
+// ===================================
+
+function createPostCard(post) {
+
+  const profile = post.profiles || {};
+
+  const username = profile.username || "Community Member";
+
+  const avatar = profile.avatar_url
+    ? `<img src="${escapeHtml(profile.avatar_url)}"
+        alt="Avatar"
+        style="width:35px;height:35px;border-radius:50%;object-fit:cover;">`
+    : "";
 
   let media = "";
 
   if (post.photo_url) {
-    media += `
-      <img class="post-media"
-           src="${escapeHtml(post.photo_url)}"
-           alt="Community photo"
-           loading="lazy">
+
+    media = `
+      <img
+        src="${escapeHtml(post.photo_url)}"
+        alt="Community photo"
+        loading="lazy"
+      >
     `;
+
+  } else if (post.video_url) {
+
+    media = `
+      <video
+        src="${escapeHtml(post.video_url)}"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    `;
+
   }
 
-  if (post.video_url) {
-    media += `
-      <video class="post-media" controls preload="metadata">
-        <source src="${escapeHtml(post.video_url)}">
-      </video>
-    `;
-  }
-
-  const commentHtml = (comments || []).map(comment => `
-    <p>
-      <b>${escapeHtml(comment.username || "User")}:</b>
-      ${escapeHtml(comment.comment)}
-    </p>
-  `).join("");
+  const isOwner =
+    currentUser && post.user_id === currentUser.id;
 
   return `
-    <article class="card" id="post-${post.id}">
+    <div class="feed-item">
 
-      <div class="post-header">
-        ${avatar}
+      <div class="row-between">
 
-        <button class="text-button"
-          onclick="openOtherProfile('${post.user_id}')">
-          @${escapeHtml(username)}
-        </button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          ${avatar}
+          <strong>${escapeHtml(username)}</strong>
+        </div>
 
-        ${
-          currentUser && currentUser.id === post.user_id
-          ? `<button onclick="deletePost('${post.id}')">Delete</button>`
-          : ""
-        }
+        <small>
+          ${new Date(post.created_at).toLocaleString()}
+        </small>
+
       </div>
 
       <p>${escapeHtml(post.content || "")}</p>
 
       ${media}
 
-      <p class="muted">
-        ${post.created_at
-          ? new Date(post.created_at).toLocaleString()
-          : ""}
-      </p>
+      <div class="row-between">
 
-      <div class="post-actions">
-
-        <button onclick="toggleLike('${post.id}')">
-          ${liked ? "❤️" : "🤍"} ${likeCount}
+        <button
+          class="secondary-btn"
+          onclick="toggleLike('${post.id}')">
+          ❤️ Like
         </button>
 
-        <button onclick="toggleComments('${post.id}')">
-          💬 Comment
+        <button
+          class="secondary-btn"
+          onclick="toggleSavePost('${post.id}')">
+          🔖 Save
         </button>
 
-        <button onclick="toggleSave('${post.id}')">
-          ${saved ? "🔖 Saved" : "🔖 Save"}
+        <button
+          class="secondary-btn"
+          onclick="sharePost('${post.id}')">
+          Share
         </button>
 
-        <button onclick="sharePost('${post.id}')">
-          ↗ Share
-        </button>
+        ${isOwner ? `
+          <button
+            class="secondary-btn"
+            onclick="deletePost('${post.id}')">
+            Delete
+          </button>
+        ` : ""}
 
       </div>
 
-      <div id="comments-${post.id}" class="comment-section hidden">
+      <div>
+        <input
+          type="text"
+          id="comment-${post.id}"
+          placeholder="Write a comment..."
+        >
 
-        <div>${commentHtml}</div>
-
-        <input id="comment-input-${post.id}"
-               type="text"
-               placeholder="Write a comment...">
-
-        <button onclick="addComment('${post.id}')">
-          Send
+        <button
+          class="secondary-btn"
+          onclick="addComment('${post.id}')">
+          Comment
         </button>
-
       </div>
 
-    </article>
+      <div id="comments-${post.id}">
+        <button
+          class="secondary-btn"
+          onclick="loadComments('${post.id}')">
+          View Comments
+        </button>
+      </div>
+
+    </div>
   `;
 
 }
 
 
-// LOAD COMMUNITY FEED
-async function loadFeed() {
+// ===================================
+// 5. LIKE / UNLIKE
+// ===================================
 
-  const container = document.getElementById("communityFeed");
-
-  if (!container) return;
-
-  if (!currentUser) {
-    container.innerHTML = "<p>Please login to view the community feed.</p>";
-    return;
-  }
-
-  container.innerHTML = "<p>Loading community posts...</p>";
-
-  try {
-
-    const { data: posts, error } = await db
-      .from("community_posts")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!posts || posts.length === 0) {
-      container.innerHTML = "<p>No community posts yet. Be the first to post!</p>";
-      return;
-    }
-
-    const postIds = posts.map(post => post.id);
-    const userIds = posts.map(post => post.user_id);
-
-    const profiles = await getProfiles(userIds);
-
-    const { data: likes, error: likeError } = await db
-      .from("community_likes")
-      .select("post_id,user_id")
-      .in("post_id", postIds);
-
-    if (likeError) throw likeError;
-
-    const { data: savedRows, error: savedError } = await db
-      .from("community_saved_posts")
-      .select("post_id")
-      .eq("user_id", currentUser.id)
-      .in("post_id", postIds);
-
-    if (savedError) throw savedError;
-
-    const { data: comments, error: commentError } = await db
-      .from("community_comments")
-      .select("*")
-      .in("post_id", postIds)
-      .order("created_at", { ascending: true });
-
-    if (commentError) throw commentError;
-
-    const commentProfiles = await getProfiles(
-      (comments || []).map(item => item.user_id)
-    );
-
-    const savedIds = new Set(
-      (savedRows || []).map(item => item.post_id)
-    );
-
-    container.innerHTML = posts.map(post => {
-
-      const postLikes = (likes || []).filter(
-        item => item.post_id === post.id
-      );
-
-      const liked = postLikes.some(
-        item => item.user_id === currentUser.id
-      );
-
-      const postComments = (comments || [])
-        .filter(item => item.post_id === post.id)
-        .map(item => ({
-          ...item,
-          username:
-            commentProfiles[item.user_id]?.username || "User"
-        }));
-
-      return createPostCard(
-        post,
-        profiles[post.user_id],
-        liked,
-        savedIds.has(post.id),
-        postLikes.length,
-        postComments
-      );
-
-    }).join("");
-
-  } catch (error) {
-
-    console.error(error);
-
-    container.innerHTML =
-      `<p>Feed loading failed: ${escapeHtml(error.message)}</p>`;
-
-  }
-
-}
-
-
-// LIKE / UNLIKE
 async function toggleLike(postId) {
 
-  if (!currentUser) return;
+  if (!currentUser) return alert("Please login.");
 
   try {
 
-    const { data: existing, error: findError } = await db
+    const { data, error } = await db
       .from("community_likes")
       .select("id")
       .eq("post_id", postId)
       .eq("user_id", currentUser.id)
       .maybeSingle();
 
-    if (findError) throw findError;
+    if (error) throw error;
 
-    if (existing) {
+    if (data) {
 
-      const { error } = await db
+      const { error: deleteError } = await db
         .from("community_likes")
         .delete()
-        .eq("id", existing.id);
+        .eq("id", data.id);
 
-      if (error) throw error;
+      if (deleteError) throw deleteError;
 
     } else {
 
-      const { error } = await db
+      const { error: insertError } = await db
         .from("community_likes")
         .insert({
           post_id: postId,
           user_id: currentUser.id
         });
 
-      if (error) throw error;
+      if (insertError) throw insertError;
 
     }
 
@@ -2531,94 +2264,49 @@ async function toggleLike(postId) {
 }
 
 
-// SHOW / HIDE COMMENTS
-function toggleComments(postId) {
+// ===================================
+// 6. SAVE / UNSAVE POST
+// ===================================
 
-  const section = document.getElementById("comments-" + postId);
+async function toggleSavePost(postId) {
 
-  if (section) {
-    section.classList.toggle("hidden");
-  }
-
-}
-
-
-// ADD COMMENT
-async function addComment(postId) {
-
-  const input = document.getElementById(
-    "comment-input-" + postId
-  );
-
-  const comment = input.value.trim();
-
-  if (!comment) return;
+  if (!currentUser) return alert("Please login.");
 
   try {
 
-    const { error } = await db
-      .from("community_comments")
-      .insert({
-        post_id: postId,
-        user_id: currentUser.id,
-        comment: comment
-      });
+    const { data, error } = await db
+      .from("community_saved_posts")
+      .select("post_id")
+      .eq("post_id", postId)
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
 
     if (error) throw error;
 
-    await loadFeed();
+    if (data) {
 
-    const section = document.getElementById("comments-" + postId);
-
-    if (section) section.classList.remove("hidden");
-
-  } catch (error) {
-
-    alert("Comment failed: " + error.message);
-
-  }
-
-}
-
-
-// SAVE / UNSAVE POST
-async function toggleSave(postId) {
-
-  try {
-
-    const { data: existing, error: findError } = await db
-      .from("community_saved_posts")
-      .select("post_id")
-      .eq("user_id", currentUser.id)
-      .eq("post_id", postId)
-      .maybeSingle();
-
-    if (findError) throw findError;
-
-    if (existing) {
-
-      const { error } = await db
+      const { error: deleteError } = await db
         .from("community_saved_posts")
         .delete()
-        .eq("user_id", currentUser.id)
-        .eq("post_id", postId);
+        .eq("post_id", postId)
+        .eq("user_id", currentUser.id);
 
-      if (error) throw error;
+      if (deleteError) throw deleteError;
 
     } else {
 
-      const { error } = await db
+      const { error: insertError } = await db
         .from("community_saved_posts")
         .insert({
-          user_id: currentUser.id,
-          post_id: postId
+          post_id: postId,
+          user_id: currentUser.id
         });
 
-      if (error) throw error;
+      if (insertError) throw insertError;
 
     }
 
-    await loadFeed();
+    alert(data ? "Post removed from saved posts." : "Post saved.");
 
   } catch (error) {
 
@@ -2629,24 +2317,143 @@ async function toggleSave(postId) {
 }
 
 
-// SHARE POST
-async function sharePost(postId) {
+// ===================================
+// 7. ADD COMMENT
+// ===================================
+
+async function addComment(postId) {
+
+  if (!currentUser) return alert("Please login.");
+
+  const input = getElement("comment-" + postId);
+
+  const comment = input.value.trim();
+
+  if (!comment) {
+    alert("Please write a comment.");
+    return;
+  }
 
   try {
 
     const { error } = await db
-      .from("community_shares")
+      .from("community_comments")
       .insert({
+
         post_id: postId,
-        user_id: currentUser.id
+
+        user_id: currentUser.id,
+
+        comment: comment
+
       });
 
     if (error) throw error;
 
-    const shareUrl =
-      window.location.origin +
-      window.location.pathname +
-      "?post=" + encodeURIComponent(postId);
+    input.value = "";
+
+    await loadComments(postId);
+
+  } catch (error) {
+
+    alert("Comment failed: " + error.message);
+
+  }
+
+}
+
+
+// ===================================
+// 8. LOAD COMMENTS
+// ===================================
+
+async function loadComments(postId) {
+
+  const container = getElement("comments-" + postId);
+
+  if (!container) return;
+
+  container.innerHTML = "<p>Loading comments...</p>";
+
+  try {
+
+    const { data, error } = await db
+      .from("community_comments")
+      .select(`
+        *,
+        profiles:user_id(username)
+      `)
+      .eq("post_id", postId)
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    container.innerHTML = data && data.length
+      ? data.map(item => `
+          <p>
+            <strong>
+              ${escapeHtml(item.profiles?.username || "Member")}:
+            </strong>
+            ${escapeHtml(item.comment)}
+          </p>
+        `).join("")
+      : "<p>No comments yet.</p>";
+
+  } catch (error) {
+
+    container.innerHTML =
+      "<p>" + escapeHtml(error.message) + "</p>";
+
+  }
+
+}
+
+
+// ===================================
+// 9. DELETE OWN POST
+// ===================================
+
+async function deletePost(postId) {
+
+  if (!confirm("Are you sure you want to delete this post?")) {
+    return;
+  }
+
+  try {
+
+    const { error } = await db
+      .from("community_posts")
+      .delete()
+      .eq("id", postId)
+      .eq("user_id", currentUser.id);
+
+    if (error) throw error;
+
+    alert("Post deleted.");
+
+    await loadFeed();
+
+  } catch (error) {
+
+    alert("Delete failed: " + error.message);
+
+  }
+
+}
+
+
+// ===================================
+// 10. SHARE POST
+// ===================================
+
+async function sharePost(postId) {
+
+  const shareUrl =
+    window.location.origin +
+    window.location.pathname +
+    "?post=" + encodeURIComponent(postId);
+
+  try {
 
     if (navigator.share) {
 
@@ -2655,15 +2462,23 @@ async function sharePost(postId) {
         url: shareUrl
       });
 
-    } else if (navigator.clipboard) {
-
-      await navigator.clipboard.writeText(shareUrl);
-      alert("Post link copied.");
-
     } else {
 
-      prompt("Copy this post link:", shareUrl);
+      await navigator.clipboard.writeText(shareUrl);
 
+      alert("Post link copied.");
+
+    }
+
+    const { error } = await db
+      .from("community_shares")
+      .insert({
+        post_id: postId,
+        user_id: currentUser.id
+      });
+
+    if (error) {
+      console.error("Share record error:", error.message);
     }
 
   } catch (error) {
@@ -2677,179 +2492,25 @@ async function sharePost(postId) {
 }
 
 
-// DELETE OWN POST
-async function deletePost(postId) {
-
-  if (!confirm("Delete this post?")) return;
-
-  try {
-
-    const { error } = await db
-      .from("community_posts")
-      .delete()
-      .eq("id", postId)
-      .eq("user_id", currentUser.id);
-
-    if (error) throw error;
-
-    await loadFeed();
-    await loadProfile();
-
-  } catch (error) {
-
-    alert("Delete failed: " + error.message);
-
-  }
-
-}
+// ===================================
+// PART 9 END
+// ===================================
+// ===================================
+// PART 10 - PROFILE SYSTEM
+// ===================================
 
 
-// LOAD MY POSTS
-async function loadMyPosts() {
+// ===================================
+// 1. LOAD PROFILE
+// ===================================
 
-  const container = document.getElementById("myPostsList");
-
-  if (!container || !currentUser) return;
-
-  container.innerHTML = "<p>Loading your posts...</p>";
-
-  try {
-
-    const { data: posts, error } = await db
-      .from("community_posts")
-      .select("*")
-      .eq("user_id", currentUser.id)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    if (!posts.length) {
-      container.innerHTML = "<p>You have not created any posts.</p>";
-      return;
-    }
-
-    const profiles = await getProfiles([currentUser.id]);
-
-    container.innerHTML = posts.map(post =>
-      createPostCard(post, profiles[currentUser.id], false, false, 0, [])
-    ).join("");
-
-  } catch (error) {
-
-    container.innerHTML =
-      `<p>${escapeHtml(error.message)}</p>`;
-
-  }
-
-}
-
-
-// LOAD SAVED POSTS
-async function loadSavedPosts() {
-
-  const container = document.getElementById("savedPostsList");
-
-  if (!container || !currentUser) return;
-
-  container.innerHTML = "<p>Loading saved posts...</p>";
-
-  try {
-
-    const { data: saved, error } = await db
-      .from("community_saved_posts")
-      .select("post_id")
-      .eq("user_id", currentUser.id);
-
-    if (error) throw error;
-
-    const ids = (saved || []).map(item => item.post_id);
-
-    if (!ids.length) {
-      container.innerHTML = "<p>No saved posts.</p>";
-      return;
-    }
-
-    const { data: posts, error: postError } = await db
-      .from("community_posts")
-      .select("*")
-      .in("id", ids)
-      .order("created_at", { ascending: false });
-
-    if (postError) throw postError;
-
-    const profiles = await getProfiles(posts.map(p => p.user_id));
-
-    container.innerHTML = posts.map(post =>
-      createPostCard(post, profiles[post.user_id], false, true, 0, [])
-    ).join("");
-
-  } catch (error) {
-
-    container.innerHTML =
-      `<p>${escapeHtml(error.message)}</p>`;
-
-  }
-
-}
-
-
-// LOAD LIKED POSTS
-async function loadLikedPosts() {
-
-  const container = document.getElementById("likedPostsList");
-
-  if (!container || !currentUser) return;
-
-  container.innerHTML = "<p>Loading liked posts...</p>";
-
-  try {
-
-    const { data: liked, error } = await db
-      .from("community_likes")
-      .select("post_id")
-      .eq("user_id", currentUser.id);
-
-    if (error) throw error;
-
-    const ids = (liked || []).map(item => item.post_id);
-
-    if (!ids.length) {
-      container.innerHTML = "<p>You have not liked any posts.</p>";
-      return;
-    }
-
-    const { data: posts, error: postError } = await db
-      .from("community_posts")
-      .select("*")
-      .in("id", ids)
-      .order("created_at", { ascending: false });
-
-    if (postError) throw postError;
-
-    const profiles = await getProfiles(posts.map(p => p.user_id));
-
-    container.innerHTML = posts.map(post =>
-      createPostCard(post, profiles[post.user_id], true, false, 0, [])
-    ).join("");
-
-  } catch (error) {
-
-    container.innerHTML =
-      `<p>${escapeHtml(error.message)}</p>`;
-
-  }
-
-}
-
-
-// LOAD MY PROFILE
 async function loadProfile() {
 
   if (!currentUser) return;
 
   try {
 
-    let { data: profile, error } = await db
+    const { data, error } = await db
       .from("profiles")
       .select("*")
       .eq("user_id", currentUser.id)
@@ -2857,155 +2518,172 @@ async function loadProfile() {
 
     if (error) throw error;
 
-    if (!profile) {
+    if (!data) return;
 
-      const emailName =
-        currentUser.email?.split("@")[0] || "flatfixuser";
+    currentProfile = data;
 
-      const username =
-        emailName.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20) +
-        "_" + currentUser.id.slice(0, 5);
+    getElement("profileUsername").textContent =
+      data.username || "User";
 
-      const { data: created, error: createError } = await db
-        .from("profiles")
-        .insert({
-          user_id: currentUser.id,
-          username: username,
-          bio: "",
-          avatar_url: null
-        })
-        .select()
-        .single();
+    getElement("profileBio").textContent =
+      data.bio || "No bio added";
 
-      if (createError) throw createError;
+    getElement("editUsername").value =
+      data.username || "";
 
-      profile = created;
+    getElement("editBio").value =
+      data.bio || "";
 
+    const avatar = getElement("profileAvatar");
+
+    if (data.avatar_url) {
+      avatar.src = data.avatar_url;
+    } else {
+      avatar.removeAttribute("src");
     }
 
-    currentProfile = profile;
-
-    document.getElementById("profileUsername").textContent =
-      profile.username || "User";
-
-    document.getElementById("profileBio").textContent =
-      profile.bio || "No bio added yet.";
-
-    document.getElementById("editUsername").value =
-      profile.username || "";
-
-    document.getElementById("editBio").value =
-      profile.bio || "";
-
-    const avatar = document.getElementById("profileAvatar");
-
-    avatar.innerHTML = profile.avatar_url
-      ? `<img class="avatar" src="${escapeHtml(profile.avatar_url)}" alt="Profile">`
-      : "👤";
-
-    const { count: postCount, error: postError } = await db
-      .from("community_posts")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", currentUser.id);
-
-    if (postError) throw postError;
-
-    const { count: followers, error: followersError } = await db
-      .from("community_follows")
-      .select("follower_id", { count: "exact", head: true })
-      .eq("following_id", currentUser.id);
-
-    if (followersError) throw followersError;
-
-    const { count: following, error: followingError } = await db
-      .from("community_follows")
-      .select("following_id", { count: "exact", head: true })
-      .eq("follower_id", currentUser.id);
-
-    if (followingError) throw followingError;
-
-    document.getElementById("profilePostCount").textContent =
-      postCount || 0;
-
-    document.getElementById("profileFollowers").textContent =
-      followers || 0;
-
-    document.getElementById("profileFollowing").textContent =
-      following || 0;
+    await loadProfileCounts();
 
   } catch (error) {
 
-    console.error("Profile error:", error);
-    showMessage("profileMessage", error.message, true);
+    showMessage(
+      "profileMessage",
+      "Profile loading failed: " + error.message
+    );
 
   }
 
 }
 
 
-// AVATAR PREVIEW
-function previewAvatar(event) {
+// ===================================
+// 2. PROFILE COUNTS
+// ===================================
 
-  selectedAvatarFile = event.target.files[0] || null;
-
-  const preview = document.getElementById("avatarPreview");
-
-  if (!selectedAvatarFile) {
-    preview.innerHTML = "";
-    return;
-  }
-
-  if (!selectedAvatarFile.type.startsWith("image/")) {
-    alert("Please select an image.");
-    event.target.value = "";
-    selectedAvatarFile = null;
-    preview.innerHTML = "";
-    return;
-  }
-
-  preview.innerHTML = `
-    <img class="preview-image"
-         src="${URL.createObjectURL(selectedAvatarFile)}"
-         alt="Avatar preview">
-  `;
-
-}
-
-
-// SAVE PROFILE
-async function saveProfile() {
+async function loadProfileCounts() {
 
   if (!currentUser) return;
 
-  const username =
-    document.getElementById("editUsername").value.trim();
+  const { count: postCount, error: postError } = await db
+    .from("community_posts")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", currentUser.id);
 
-  const bio =
-    document.getElementById("editBio").value.trim();
+  if (postError) throw postError;
 
-  if (!username) {
-    alert("Username is required.");
+  const { count: followers, error: followerError } = await db
+    .from("community_follows")
+    .select("*", { count: "exact", head: true })
+    .eq("following_id", currentUser.id);
+
+  if (followerError) throw followerError;
+
+  const { count: following, error: followingError } = await db
+    .from("community_follows")
+    .select("*", { count: "exact", head: true })
+    .eq("follower_id", currentUser.id);
+
+  if (followingError) throw followingError;
+
+  getElement("profilePostCount").textContent =
+    postCount || 0;
+
+  getElement("profileFollowers").textContent =
+    followers || 0;
+
+  getElement("profileFollowing").textContent =
+    following || 0;
+
+}
+
+
+// ===================================
+// 3. AVATAR PREVIEW
+// ===================================
+
+function handleAvatarPreview(file) {
+
+  selectedAvatarFile = file || null;
+
+  const preview = getElement("avatarPreview");
+
+  if (!file) {
+    preview.removeAttribute("src");
+    preview.style.display = "none";
     return;
   }
 
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    selectedAvatarFile = null;
+    getElement("editAvatar").value = "";
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert("Profile photo must be below 10 MB.");
+    selectedAvatarFile = null;
+    getElement("editAvatar").value = "";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+}
+
+
+// ===================================
+// 4. SAVE PROFILE
+// ===================================
+
+async function saveProfile() {
+
+  if (!currentUser) {
+    alert("Please login first.");
+    return;
+  }
+
+  const username =
+    getElement("editUsername").value.trim();
+
+  const bio =
+    getElement("editBio").value.trim();
+
+  if (!username) {
+    alert("Please enter username.");
+    return;
+  }
+
+  const message = getElement("profileMessage");
+
+  showMessage("profileMessage", "Saving profile...");
+
   try {
 
-    let avatarUrl = currentProfile.avatar_url || null;
+    let avatarUrl = currentProfile?.avatar_url || null;
 
     if (selectedAvatarFile) {
+
       avatarUrl = await uploadMedia(
         selectedAvatarFile,
         "profile-avatars"
       );
+
     }
 
     const { data, error } = await db
       .from("profiles")
       .upsert({
+
         user_id: currentUser.id,
+
         username: username,
+
         bio: bio,
+
         avatar_url: avatarUrl
+
       }, {
         onConflict: "user_id"
       })
@@ -3015,36 +2693,183 @@ async function saveProfile() {
     if (error) throw error;
 
     currentProfile = data;
+
     selectedAvatarFile = null;
 
-    document.getElementById("editAvatar").value = "";
-    document.getElementById("avatarPreview").innerHTML = "";
+    getElement("editAvatar").value = "";
 
-    showMessage("profileMessage", "Profile updated successfully.");
+    getElement("avatarPreview").style.display = "none";
 
     await loadProfile();
 
+    showMessage(
+      "profileMessage",
+      "Profile saved successfully!"
+    );
+
   } catch (error) {
 
-    showMessage("profileMessage", error.message, true);
+    showMessage(
+      "profileMessage",
+      "Save failed: " + error.message
+    );
 
   }
 
 }
 
 
-// SEARCH USERS
+// ===================================
+// 5. LOAD MY POSTS
+// ===================================
+
+async function loadMyPosts() {
+
+  if (!currentUser) return;
+
+  showScreen("profileScreen");
+
+  const container = getElement("myPostsList");
+
+  container.innerHTML = "<p>Loading your posts...</p>";
+
+  try {
+
+    const { data, error } = await db
+      .from("community_posts")
+      .select(`
+        *,
+        profiles:user_id(username,avatar_url)
+      `)
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    container.innerHTML = data && data.length
+      ? data.map(post => createPostCard(post)).join("")
+      : "<p>You have not created any posts.</p>";
+
+  } catch (error) {
+
+    container.innerHTML =
+      "<p>" + escapeHtml(error.message) + "</p>";
+
+  }
+
+}
+
+
+// ===================================
+// 6. LOAD SAVED POSTS
+// ===================================
+
+async function loadSavedPosts() {
+
+  if (!currentUser) return;
+
+  const container = getElement("savedPostsList");
+
+  if (!container) return;
+
+  container.innerHTML = "<p>Loading saved posts...</p>";
+
+  try {
+
+    const { data, error } = await db
+      .from("community_saved_posts")
+      .select(`
+        post_id,
+        community_posts (
+          *,
+          profiles:user_id(username,avatar_url)
+        )
+      `)
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const posts = (data || [])
+      .map(item => item.community_posts)
+      .filter(Boolean);
+
+    container.innerHTML = posts.length
+      ? posts.map(post => createPostCard(post)).join("")
+      : "<p>No saved posts.</p>";
+
+  } catch (error) {
+
+    container.innerHTML =
+      "<p>" + escapeHtml(error.message) + "</p>";
+
+  }
+
+}
+
+
+// ===================================
+// 7. LOAD LIKED POSTS
+// ===================================
+
+async function loadLikedPosts() {
+
+  if (!currentUser) return;
+
+  const container = getElement("likedPostsList");
+
+  if (!container) return;
+
+  container.innerHTML = "<p>Loading liked posts...</p>";
+
+  try {
+
+    const { data, error } = await db
+      .from("community_likes")
+      .select(`
+        post_id,
+        community_posts (
+          *,
+          profiles:user_id(username,avatar_url)
+        )
+      `)
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const posts = (data || [])
+      .map(item => item.community_posts)
+      .filter(Boolean);
+
+    container.innerHTML = posts.length
+      ? posts.map(post => createPostCard(post)).join("")
+      : "<p>No liked posts.</p>";
+
+  } catch (error) {
+
+    container.innerHTML =
+      "<p>" + escapeHtml(error.message) + "</p>";
+
+  }
+
+}
+
+
+// ===================================
+// 8. SEARCH COMMUNITY USERS
+// ===================================
+
 async function searchUsers() {
 
-  const input = document.getElementById("userSearchInput");
-  const container = document.getElementById("userSearchResults");
+  const search =
+    getElement("userSearchInput").value.trim();
 
-  if (!input || !container) return;
+  const container =
+    getElement("userSearchResults");
 
-  const keyword = input.value.trim();
-
-  if (!keyword) {
-    container.innerHTML = "<p>Enter a username to search.</p>";
+  if (!search) {
+    container.innerHTML = "<p>Enter username to search.</p>";
     return;
   }
 
@@ -3055,54 +2880,60 @@ async function searchUsers() {
     const { data, error } = await db
       .from("profiles")
       .select("user_id,username,bio,avatar_url")
-      .ilike("username", "%" + keyword + "%")
+      .ilike("username", "%" + search + "%")
       .limit(30);
 
     if (error) throw error;
 
-    
     const users = (data || []).filter(
-      user => user.user_id !== currentUser.id
+      user => user.user_id !== currentUser?.id
     );
 
-    if (!users.length) {
-      container.innerHTML = "<p>No users found.</p>";
-      return;
-    }
+    container.innerHTML = users.length
+      ? users.map(user => `
 
-    container.innerHTML = users.map(user => `
-      <article class="card">
-        <h3>${escapeHtml(user.username)}</h3>
-        <p>${escapeHtml(user.bio || "")}</p>
-        <button onclick="openOtherProfile('${user.user_id}')">
-          View Profile
-        </button>
-      </article>
-    `).join("");
+          <div class="feed-item">
+
+            <strong>
+              ${escapeHtml(user.username)}
+            </strong>
+
+            <p>${escapeHtml(user.bio || "")}</p>
+
+            <button
+              class="secondary-btn"
+              onclick="openOtherProfile('${user.user_id}')">
+              View Profile
+            </button>
+
+          </div>
+
+        `).join("")
+      : "<p>No members found.</p>";
 
   } catch (error) {
+
     container.innerHTML =
-      `<p>${escapeHtml(error.message)}</p>`;
+      "<p>" + escapeHtml(error.message) + "</p>";
+
   }
+
 }
 
 
-// OPEN OTHER USER PROFILE
+// ===================================
+// 9. OPEN OTHER USER PROFILE
+// ===================================
+
 async function openOtherProfile(userId) {
 
-  if (!userId || userId === currentUser?.id) {
-    showScreen("profileScreen");
-    return;
-  }
+  selectedOtherUserId = userId;
 
   showScreen("otherProfileScreen");
 
-  const container = document.getElementById("otherUserPosts");
-  container.innerHTML = "<p>Loading profile...</p>";
-
   try {
 
-    const { data: profile, error } = await db
+    const { data, error } = await db
       .from("profiles")
       .select("*")
       .eq("user_id", userId)
@@ -3110,122 +2941,146 @@ async function openOtherProfile(userId) {
 
     if (error) throw error;
 
-    document.getElementById("otherUsername").textContent =
-      profile.username || "User";
+    getElement("otherUsername").textContent =
+      data.username || "User";
 
-    document.getElementById("otherBio").textContent =
-      profile.bio || "";
+    getElement("otherBio").textContent =
+      data.bio || "No bio added";
 
-    document.getElementById("otherAvatar").innerHTML =
-      profile.avatar_url
-      ? `<img class="avatar" src="${escapeHtml(profile.avatar_url)}" alt="Avatar">`
-      : "👤";
+    if (data.avatar_url) {
+      getElement("otherAvatar").src = data.avatar_url;
+    } else {
+      getElement("otherAvatar").removeAttribute("src");
+    }
 
-    const { count: followers } = await db
+    const { count: followers, error: followerError } = await db
       .from("community_follows")
-      .select("follower_id", { count: "exact", head: true })
+      .select("*", { count: "exact", head: true })
       .eq("following_id", userId);
 
-    const { count: following } = await db
+    if (followerError) throw followerError;
+
+    const { count: following, error: followingError } = await db
       .from("community_follows")
-      .select("following_id", { count: "exact", head: true })
+      .select("*", { count: "exact", head: true })
       .eq("follower_id", userId);
 
-    document.getElementById("otherFollowers").textContent =
-      followers || 0;
+    if (followingError) throw followingError;
 
-    document.getElementById("otherFollowing").textContent =
-      following || 0;
+    getElement("otherFollowers").textContent = followers || 0;
+    getElement("otherFollowing").textContent = following || 0;
+
+    await updateFollowButton();
 
     const { data: posts, error: postError } = await db
       .from("community_posts")
-      .select("*")
+      .select(`
+        *,
+        profiles:user_id(username,avatar_url)
+      `)
       .eq("user_id", userId)
       .order("created_at", { ascending: false });
 
     if (postError) throw postError;
 
-    container.innerHTML = posts.length
-      ? posts.map(post =>
-          createPostCard(post, profile, false, false, 0, [])
-        ).join("")
-      : "<p>No posts yet.</p>";
-
-    const { data: followRow, error: followError } = await db
-      .from("community_follows")
-      .select("follower_id")
-      .eq("follower_id", currentUser.id)
-      .eq("following_id", userId)
-      .maybeSingle();
-
-    if (followError) throw followError;
-
-    const followButton = document.getElementById("followButton");
-
-    followButton.textContent =
-      followRow ? "Unfollow" : "Follow";
-
-    followButton.dataset.userId = userId;
+    getElement("otherUserPosts").innerHTML =
+      posts && posts.length
+        ? posts.map(post => createPostCard(post)).join("")
+        : "<p>No posts yet.</p>";
 
   } catch (error) {
 
-    container.innerHTML =
-      `<p>${escapeHtml(error.message)}</p>`;
+    alert("Profile loading failed: " + error.message);
 
   }
 
 }
 
 
-// FOLLOW / UNFOLLOW
+// ===================================
+// 10. FOLLOW / UNFOLLOW
+// ===================================
+
+async function updateFollowButton() {
+
+  if (!currentUser || !selectedOtherUserId) return;
+
+  const button = getElement("followButton");
+
+  const { data, error } = await db
+    .from("community_follows")
+    .select("follower_id")
+    .eq("follower_id", currentUser.id)
+    .eq("following_id", selectedOtherUserId)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  button.textContent = data ? "Unfollow" : "Follow";
+
+  button.onclick = toggleFollow;
+
+}
+
+
 async function toggleFollow() {
 
-  const button = document.getElementById("followButton");
-  const userId = button.dataset.userId;
+  if (!currentUser || !selectedOtherUserId) return;
 
-  if (!userId || !currentUser) return;
+  if (currentUser.id === selectedOtherUserId) return;
+
+  const button = getElement("followButton");
 
   button.disabled = true;
 
   try {
 
-    const { data: existing, error: findError } = await db
+    const { data, error } = await db
       .from("community_follows")
       .select("follower_id")
       .eq("follower_id", currentUser.id)
-      .eq("following_id", userId)
+      .eq("following_id", selectedOtherUserId)
       .maybeSingle();
 
-    if (findError) throw findError;
+    if (error) throw error;
 
-    if (existing) {
+    if (data) {
 
-      const { error } = await db
+      const { error: deleteError } = await db
         .from("community_follows")
         .delete()
         .eq("follower_id", currentUser.id)
-        .eq("following_id", userId);
+        .eq("following_id", selectedOtherUserId);
 
-      if (error) throw error;
+      if (deleteError) throw deleteError;
 
     } else {
 
-      const { error } = await db
+      const { error: insertError } = await db
         .from("community_follows")
         .insert({
           follower_id: currentUser.id,
-          following_id: userId
+          following_id: selectedOtherUserId
         });
 
-      if (error) throw error;
+      if (insertError) throw insertError;
 
     }
 
-    await openOtherProfile(userId);
+    await updateFollowButton();
+
+    const { count, error: countError } = await db
+      .from("community_follows")
+      .select("*", { count: "exact", head: true })
+      .eq("following_id", selectedOtherUserId);
+
+    if (countError) throw countError;
+
+    getElement("otherFollowers").textContent = count || 0;
 
   } catch (error) {
 
-    alert("Follow action failed: " + error.message);
+    alert("Follow failed: " + error.message);
 
   } finally {
 
@@ -3235,113 +3090,153 @@ async function toggleFollow() {
 
 }
 
-</script>
 
-<!-- END PART 9 -->
+// ===================================
+// PART 10 END
+// ===================================
+  <!-- ===================================
+PART 11 - FINAL INITIALIZATION
+=================================== -->
 
-<!-- ==================================
-     PART 10 - FINAL APP SETUP
-================================== -->
+// ===================================
+// 1. REPORT PHOTO EVENT
+// ===================================
 
-<script>
-
-// CONNECT REPORT PHOTO PREVIEW
-const reportPhotoInput =
-  document.getElementById("reportPhoto");
-
-if (reportPhotoInput) {
-  reportPhotoInput.addEventListener(
-    "change",
-    previewReportPhoto
-  );
-}
+getElement("reportPhoto").addEventListener(
+  "change",
+  function () {
+    handleReportPhotoPreview(this.files[0]);
+  }
+);
 
 
-// CONNECT POST PHOTO PREVIEW
-const postPhotoInput =
-  document.getElementById("postPhoto");
+// ===================================
+// 2. POST PHOTO EVENT
+// ===================================
 
-if (postPhotoInput) {
-  postPhotoInput.addEventListener(
-    "change",
-    previewPostPhoto
-  );
-}
-
-
-// CONNECT POST VIDEO PREVIEW
-const postVideoInput =
-  document.getElementById("postVideo");
-
-if (postVideoInput) {
-  postVideoInput.addEventListener(
-    "change",
-    previewPostVideo
-  );
-}
+getElement("postPhoto").addEventListener(
+  "change",
+  function () {
+    handlePostPhoto(this.files[0]);
+  }
+);
 
 
-// CONNECT PROFILE AVATAR PREVIEW
-const avatarInput =
-  document.getElementById("editAvatar");
+// ===================================
+// 3. POST VIDEO EVENT
+// ===================================
 
-if (avatarInput) {
-  avatarInput.addEventListener(
-    "change",
-    previewAvatar
-  );
-}
-
-
-// BOTTOM NAVIGATION
-document.querySelectorAll(
-  ".bottom-nav button[data-screen]"
-).forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const screenId = button.dataset.screen;
-
-    if (screenId) {
-      showScreen(screenId);
-    }
-
-  });
-
-});
+getElement("postVideo").addEventListener(
+  "change",
+  function () {
+    handlePostVideo(this.files[0]);
+  }
+);
 
 
-// START APP AFTER PAGE LOAD
-window.addEventListener("load", async () => {
+// ===================================
+// 4. AVATAR EVENT
+// ===================================
+
+getElement("editAvatar").addEventListener(
+  "change",
+  function () {
+    handleAvatarPreview(this.files[0]);
+  }
+);
+
+
+// ===================================
+// 5. REPORT FILTER EVENT
+// ===================================
+
+getElement("reportCategoryFilter").addEventListener(
+  "change",
+  filterReports
+);
+
+
+// ===================================
+// 6. INITIALIZE APPLICATION
+// ===================================
+
+async function initializeApp() {
 
   try {
 
-    await initializeApp();
+    const {
+      data: { session },
+      error
+    } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (session) {
+
+      currentUser = session.user;
+
+      await initializeUserProfile();
+
+      showScreen("homeScreen");
+
+      await loadFeed();
+
+    } else {
+
+      currentUser = null;
+
+      showScreen("loginScreen");
+
+    }
 
   } catch (error) {
 
-    console.error("Flat Fix startup error:", error);
+    console.error("App initialization error:", error);
 
-    showMessage(
-      "authMessage",
-      "App loading failed: " + error.message,
-      true
-    );
+    alert("App initialization failed: " + error.message);
+
+    showScreen("loginScreen");
+
+  }
+
+}
+
+
+// ===================================
+// 7. AUTH STATE LISTENER
+// ===================================
+
+db.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_OUT") {
+
+    currentUser = null;
+    currentProfile = null;
+
+    showScreen("loginScreen");
 
   }
 
 });
 
 
-// FINAL CHECK
-console.log("Flat Fix application scripts loaded.");
+// ===================================
+// 8. START APPLICATION
+// ===================================
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeApp
+);
+
+
+// ===================================
+// END OF JAVASCRIPT
+// ===================================
 
 </script>
 
-<!-- ==================================
-     FLAT FIX APP END
-================================== -->
+</div>
 
 </body>
 </html>
-
