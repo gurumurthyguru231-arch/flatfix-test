@@ -1324,25 +1324,34 @@ async function registerUser() {
 // ===================================
 
 async function loginUser() {
+  alert("Login button working");
 
-  const email = getElement("loginEmail").value.trim();
-  const password = getElement("loginPassword").value;
+  const emailInput = document.getElementById("loginEmail");
+  const passwordInput = document.getElementById("loginPassword");
 
-  if (!email || !password) {
-    showMessage(
-      "loginMessage",
-      "Enter email and password."
-    );
+  if (!emailInput || !passwordInput) {
+    alert("Login input fields not found!");
     return;
   }
 
-  const button = getElement("loginBtn");
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
-  if (button) button.disabled = true;
+  if (!email || !password) {
+    alert("Please enter email and password.");
+    return;
+  }
 
-  showMessage("loginMessage", "Logging in...");
+  if (!db) {
+    alert("Supabase connection not found!");
+    return;
+  }
+
+  const button = document.getElementById("loginBtn");
 
   try {
+    button.disabled = true;
+    button.textContent = "Logging in...";
 
     const { data, error } = await db.auth.signInWithPassword({
       email,
@@ -1357,17 +1366,14 @@ async function loginUser() {
 
     showScreen("homeScreen");
 
-  } catch (error) {
+    alert("Login successful!");
 
-    showMessage(
-      "loginMessage",
-      error.message
-    );
+  } catch (error) {
+    alert("LOGIN ERROR: " + error.message);
 
   } finally {
-
-    if (button) button.disabled = false;
-
+    button.disabled = false;
+    button.textContent = "Login";
   }
 }
 
