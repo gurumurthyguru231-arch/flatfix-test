@@ -258,410 +258,252 @@ textarea {
 
     <button onclick="signIn()" style="width:100%">Login</button>
     <br><br>
-    <button onclick="signUp()" style="width:100%;background:#555">
-      Create Account
-    </button>
-
+    <button type="button" onclick="signUp()" class="secondary" style="width:100%">Create Account</button>
     <div id="authMessage" class="message"></div>
   </div>
 </div>
 
-<main id="appMain" style="display:none">
-
-<!-- HOME SCREEN -->
-<section id="homeScreen" class="screen active">
+<div id="home" class="screen">
 
   <div class="hero">
-    <h2>Make Your Community Better</h2>
-    <p>Report · Share · Improve</p>
-    <button onclick="showScreen('complaint')">Report Now</button>
+    <h2>Report · Share · Improve</h2>
+    <p>Make your community better.</p>
+    <button type="button" onclick="openForm('Road Damage')">Report Now</button>
   </div>
 
-  <h3 class="section-title">Report an Issue</h3>
+  <div class="section-title">Report an Issue</div>
 
   <div class="category-grid">
-    <div class="category" onclick="selectCategory('Road Damage')">
+    <div class="category" onclick="openForm('Road Damage')">
       <span>🛣️</span>Road Damage
     </div>
 
-    <div class="category" onclick="selectCategory('Potholes')">
+    <div class="category" onclick="openForm('Potholes')">
       <span>🚧</span>Potholes
     </div>
 
-    <div class="category" onclick="selectCategory('Garbage')">
+    <div class="category" onclick="openForm('Garbage')">
       <span>🗑️</span>Garbage
     </div>
 
-    <div class="category" onclick="selectCategory('Street Lights')">
+    <div class="category" onclick="openForm('Street Lights')">
       <span>💡</span>Street Lights
     </div>
 
-    <div class="category" onclick="selectCategory('Water Leakage')">
+    <div class="category" onclick="openForm('Water Leakage')">
       <span>💧</span>Water Leakage
     </div>
   </div>
 
-  <br>
-  <div class="card">
-    <h3 class="section-title">Quick Actions</h3>
-    <button onclick="showScreen('reports')">📋 My Reports</button>
-    <button onclick="showScreen('feed')" style="background:#555">👥 Community Posts</button>
-    <button onclick="showScreen('nearby')" style="background:#555">📍 Nearby Issues</button>
+  <div class="card" style="margin-top:18px">
+    <div class="section-title">My Reports</div>
+    <div id="reports">Loading reports...</div>
   </div>
 
-  <div class="card">
-    <h3 class="section-title">Community Feed</h3>
-    <div id="homeFeedPreview">Loading posts...</div>
-    <button onclick="showScreen('feed')">View All Posts</button>
-  </div>
+  <div id="form" class="card" style="display:none;margin-top:15px">
+    <div class="section-title">Submit a Report</div>
 
-</section>
+    <label>Issue Type</label>
+    <select id="issue">
+      <option value="">Choose issue</option>
+      <option value="Road Damage">Road Damage</option>
+      <option value="Potholes">Potholes</option>
+      <option value="Garbage">Garbage</option>
+      <option value="Street Lights">Street Lights</option>
+      <option value="Water Leakage">Water Leakage</option>
+    </select>
+        <label for="photo">Upload Photo</label>
+    <input
+      type="file"
+      id="photo"
+      accept="image/*"
+      capture="environment"
+    >
 
-<!-- COMPLAINT SCREEN -->
-<section id="complaintScreen" class="screen">
+    <img
+      id="preview"
+      alt="Report photo preview"
+      style="display:none;width:100%;max-width:300px;"
+    >
 
-  <div class="card">
-    <h2 class="section-title">Report an Issue</h2>
-
-    <label>Issue Category</label>
-<select id="complaintCategory">
-  <option value="">Select category</option>
-  <option value="road_damage">Road Damage</option>
-  <option value="pothole">Potholes</option>
-  <option value="garbage">Garbage</option>
-  <option value="street_light">Street Lights</option>
-  <option value="water_leakage">Water Leakage</option>
-</select>
-<label>Take Photo or Choose from Gallery</label>
-<input
-  id="complaintPhoto"
-  type="file"
-  accept="image/*"
-  capture="environment"
-  onchange="previewComplaintPhoto(event)"
->
-    <img id="complaintPreview" class="preview" alt="Complaint photo preview">
+    <label for="description">Problem Description</label>
+    <textarea
+      id="description"
+      rows="4"
+      placeholder="Describe the problem..."
+    ></textarea>
 
     <label>Location</label>
-    <button onclick="getLocation()" type="button">📍 Get My Location</button>
-    <p id="locationMessage" class="small-text">Location not selected</p>
-
-    <div id="complaintMessage" class="message"></div>
-
-   <button
-  type="button"
-  id="submitComplaintButton"
-  onclick="submitComplaint()"
-  style="width:100%;margin-top:15px"
->
-  Submit Report
+    <button type="button" onclick="getLocation()">
+      Get My Location
     </button>
-  </div>
 
-</section>
-
-<!-- MY REPORTS -->
-<section id="reportsScreen" class="screen">
-  <h2 class="section-title">My Reports</h2>
-  <div id="myReportsList">Loading reports...</div>
-</section>
-
-<!-- CREATE POST -->
-<section id="createScreen" class="screen">
-  <div class="card">
-    <h2 class="section-title">Create Post</h2>
-
-    <textarea id="postCaption"
-      placeholder="What's happening in your community?"></textarea>
-
-    <label>Add Photo or Video</label>
-    <input
-      id="postPhoto"
-      type="file"
-      accept="image/*,video/*"
-      onchange="previewPostMedia(event)"
-    >
-
-    <div id="postPreviewBox"></div>
-
-    <div id="postMessage" class="message"></div>
+    <p id="location" class="message">
+      Location not selected
+    </p>
 
     <button
-      id="createPostButton"
-      onclick="createPost()"
-      style="width:100%"
+      type="button"
+      id="submitButton"
+      onclick="submitReport()"
     >
-      Share Post
+      Submit Complaint
+    </button>
+
+    <button
+      type="button"
+      class="secondary"
+      onclick="goHome()"
+    >
+      Back
     </button>
   </div>
-</section>
-
-<!-- COMMUNITY FEED -->
-<section id="feedScreen" class="screen">
-
-  <h2 class="section-title">Community Posts</h2>
 
   <div class="card">
-    <button onclick="showScreen('create')">＋ Create New Post</button>
-  </div>
+    <div class="section-title">Community Feed</div>
 
-  <div id="communityFeed">
-    Loading posts...
-  </div>
+    <textarea
+      id="postText"
+      rows="3"
+      placeholder="What's happening in your area?"
+    ></textarea>
 
-</section>
-
-<!-- MY PROFILE -->
-<section id="profileScreen" class="screen">
-
-  <div class="card" style="text-align:center">
-
-    <img id="profilePhoto"
-      class="profile-avatar"
-      src=""
-      alt="Profile photo">
-
-    <h2 id="profileUsername">User</h2>
-
-    <p id="profileBio" class="small-text"></p>
-
-    <br>
-
-    <div style="display:flex;justify-content:space-around">
-      <div>
-        <strong id="myPostCount">0</strong>
-        <p class="small-text">Posts</p>
-      </div>
-
-      <div>
-        <strong id="myFollowerCount">0</strong>
-        <p class="small-text">Followers</p>
-      </div>
-
-      <div>
-        <strong id="myFollowingCount">0</strong>
-        <p class="small-text">Following</p>
-      </div>
-    </div>
-
-    <br>
-
-    <button onclick="showScreen('profileEdit')">Edit Profile</button>
-    <button onclick="signOut()" style="background:#b3261e">Logout</button>
-
-  </div>
-
-  <div class="card">
-    <h3 class="section-title">My Posts</h3>
-    <div id="myPostGrid">No posts yet.</div>
-  </div>
-
-  <div class="card">
-    <button onclick="showScreen('saved')">🔖 Saved Posts</button>
-    <button onclick="showScreen('followList')" style="background:#555">👥 Followers & Following</button>
-  </div>
-
-</section>
-
-<!-- EDIT PROFILE -->
-<section id="profileEditScreen" class="screen">
-
-  <div class="card">
-    <h2 class="section-title">Edit My Profile</h2>
-
-    <label>Profile Photo</label>
+    <label for="postPhoto">Upload Photo or Video</label>
     <input
-      id="editProfilePhoto"
       type="file"
-      accept="image/*"
+      id="postPhoto"
+      accept="image/*,video/*"
+    >
+
+    <div id="postPreview"></div>
+
+    <button type="button" onclick="createPost()">
+      Create Post
+    </button>
+
+    <div id="communityFeed"></div>
+  </div>
+
+</div>
+<!-- PROFILE SCREEN -->
+
+<div id="profile" class="screen">
+
+  <div class="card">
+    <div class="section-title">My Profile</div>
+
+    <img
+      id="profileAvatar"
+      class="profile-avatar"
+      alt="Profile photo"
     >
 
     <label>Username</label>
     <input
-      id="editProfileUsername"
+      id="profileUsername"
       type="text"
-      maxlength="30"
       placeholder="Enter username"
     >
 
     <label>Bio</label>
     <textarea
-      id="editProfileBio"
-      maxlength="160"
-      placeholder="Write something about yourself"
+      id="profileBio"
+      placeholder="Write something about yourself..."
     ></textarea>
 
-    <div id="profileMessage" class="message"></div>
+    <label>Profile Photo</label>
+    <input
+      type="file"
+      id="avatarFile"
+      accept="image/*"
+    >
 
-    <button onclick="saveMyProfile()" style="width:100%">
+    <button type="button" onclick="saveProfile()">
       Save Profile
     </button>
 
-    <button onclick="showScreen('profile')"
-      style="width:100%;margin-top:10px;background:#666">
-      Cancel
-    </button>
-  </div>
-
-</section>
-
-<!-- PUBLIC PROFILE -->
-<section id="publicProfileScreen" class="screen">
-
-  <div class="card" style="text-align:center">
-    <img id="publicProfilePhoto"
-      class="profile-avatar"
-      src=""
-      alt="User photo">
-
-    <h2 id="publicProfileUsername">User</h2>
-    <p id="publicProfileBio" class="small-text"></p>
-
-    <br>
-
-    <button id="followButton" onclick="toggleFollow()">
-      Follow
-    </button>
-
-    <button onclick="showScreen('feed')" style="background:#666">
-      Back to Posts
-    </button>
+    <div id="profileMessage" class="message"></div>
   </div>
 
   <div class="card">
-    <h3 class="section-title">Posts</h3>
-    <div id="publicProfilePosts"></div>
+    <div class="section-title">My Activity</div>
+
+    <p>Posts: <span id="myPostCount">0</span></p>
+    <p>Followers: <span id="followerCount">0</span></p>
+    <p>Following: <span id="followingCount">0</span></p>
+
+    <button type="button" onclick="showScreen('saved')">
+      Saved Posts
+    </button>
   </div>
 
-</section>
+  <button type="button" onclick="signOut()">
+    Logout
+  </button>
 
-<!-- FOLLOW LIST -->
-<section id="followListScreen" class="screen">
+</div>
+
+<!-- SAVED POSTS SCREEN -->
+
+<div id="saved" class="screen">
 
   <div class="card">
-    <h2 class="section-title">Community Connections</h2>
-
-    <button onclick="openFollowList('followers')">
-      Followers
-    </button>
-
-    <button onclick="openFollowList('following')"
-      style="background:#555">
-      Following
-    </button>
+    <div class="section-title">Saved Posts</div>
+    <div id="savedPosts">
+      Loading saved posts...
+    </div>
   </div>
 
-  <div id="followListContent">
-    No users found.
-  </div>
+  <button type="button" onclick="showScreen('home')">
+    Back to Home
+  </button>
 
-</section>
+</div>
 
-<!-- TRENDING -->
-<section id="trendingScreen" class="screen">
+<!-- NOTIFICATIONS SCREEN -->
 
-  <h2 class="section-title">Trending Posts</h2>
-
-  <div id="trendingPosts">
-    Loading trending posts...
-  </div>
-
-</section>
-
-<!-- NEARBY ISSUES -->
-<section id="nearbyScreen" class="screen">
-
-  <h2 class="section-title">Nearby Issues</h2>
+<div id="notifications" class="screen">
 
   <div class="card">
-    <button onclick="getLocation()">📍 Update My Location</button>
-    <p id="nearbyLocationMessage" class="small-text">
-      Get your location to view nearby reports.
-    </p>
+    <div class="section-title">Notifications</div>
+
+    <div id="notificationList">
+      No notifications yet.
+    </div>
   </div>
 
-  <div id="nearbyReports">
-    No nearby reports loaded.
-  </div>
+  <button type="button" onclick="showScreen('home')">
+    Back to Home
+  </button>
 
-</section>
-
-<!-- SAVED POSTS -->
-<section id="savedScreen" class="screen">
-
-  <h2 class="section-title">Saved Posts</h2>
-
-  <div id="savedPosts">
-    Loading saved posts...
-  </div>
-
-</section>
-
-<!-- NOTIFICATIONS -->
-<section id="notificationsScreen" class="screen">
-
-  <h2 class="section-title">Notifications</h2>
-
-  <div id="notificationsList">
-    No notifications yet.
-  </div>
-
-</section>
-
-<!-- SETTINGS -->
-<section id="settingsScreen" class="screen">
-
-  <div class="card">
-    <h2 class="section-title">Settings</h2>
-
-    <button onclick="showScreen('profile')"
-      style="width:100%;margin-bottom:10px">
-      My Profile
-    </button>
-
-    <button onclick="showScreen('reports')"
-      style="width:100%;margin-bottom:10px;background:#555">
-      My Reports
-    </button>
-
-    <button onclick="signOut()"
-      style="width:100%;background:#b3261e">
-      Logout
-    </button>
-  </div>
-
-</section>
-
-</main>
+</div>
 
 <!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav" id="bottomNav" style="display:none">
+
+<div class="bottom-nav">
 
   <button class="active" onclick="showScreen('home')">
-    <span>🏠</span>Home
+    <span>🏠</span>
+    Home
   </button>
 
-  <button onclick="showScreen('reports')">
-    <span>📋</span>Reports
+  <button onclick="showScreen('saved')">
+    <span>🔖</span>
+    Saved
   </button>
 
-  <button onclick="showScreen('feed')">
-    <span>👥</span>Posts
+  <button onclick="showScreen('notifications')">
+    <span>🔔</span>
+    Alerts
   </button>
 
   <button onclick="showScreen('profile')">
-    <span>👤</span>Profile
+    <span>👤</span>
+    Profile
   </button>
 
-  <button onclick="showScreen('settings')">
-    <span>⚙️</span>Settings
-  </button>
-
-</nav>
-
-<!-- JAVASCRIPT START -->
+</div>
 <script>
-"use strict";
 
 /* SUPABASE CONFIGURATION */
 
@@ -678,111 +520,96 @@ const db = window.supabase.createClient(
 
 const BUCKET = "complaint-photos";
 
-/* APP VARIABLES */
-
 let currentUser = null;
-let currentProfile = null;
-
+let currentProfile = {};
 let latitude = null;
 let longitude = null;
 
-let publicProfileId = null;
-let followListMode = "followers";
+let selectedPostFile = null;
+let selectedReportFile = null;
 
-let feedMode = "posts";
 
-/* COMMON HELPERS */
+/* MESSAGE FUNCTION */
 
-function el(id) {
-  return document.getElementById(id);
+function showMessage(id, message) {
+  const element = document.getElementById(id);
+
+  if (!element) return;
+
+  element.textContent = message;
+  element.style.display = "block";
 }
 
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
+
+/* SCREEN NAVIGATION */
+
+function showScreen(screenId) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  const screen = document.getElementById(screenId);
+
+  if (screen) {
+    screen.classList.add("active");
+  }
+
+  document.querySelectorAll(".bottom-nav button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  if (screenId === "home") {
+    loadReports();
+    loadCommunityFeed();
+  }
+
+  if (screenId === "profile") {
+    loadMyProfile();
+  }
+
+  if (screenId === "saved") {
+    loadSavedPosts();
+  }
+}
+
+
+/* OPEN REPORT FORM */
+
+function openForm(category) {
+
+  document.getElementById("form").style.display = "block";
+
+  document.getElementById("issue").value = category;
+
+  document.getElementById("form").scrollIntoView({
+    behavior: "smooth"
   });
 }
 
-function say(id, message) {
-  const box = el(id);
-  if (!box) return;
 
-  box.textContent = message;
-  box.style.display = "block";
+/* BACK TO HOME */
+
+function goHome() {
+
+  document.getElementById("form").style.display = "none";
+
+  showScreen("home");
 }
 
-function hideMessage(id) {
-  const box = el(id);
-  if (box) {
-    box.textContent = "";
-    box.style.display = "none";
-  }
-}
 
-function isVideo(fileOrPath) {
-  return /\.(mp4|webm|mov|m4v)$/i.test(String(fileOrPath || ""));
-}
-
-function makeFileName(file) {
-  const extension =
-    (file.name.split(".").pop() || "jpg").toLowerCase();
-
-  return Date.now() + "_" +
-    Math.random().toString(36).slice(2) +
-    "." + extension;
-}
-</script>
-
-<script>
-
-/* AUTHENTICATION */
-
-async function signUp() {
-  hideMessage("authMessage");
-
-  const email = el("authEmail").value.trim();
-  const password = el("authPassword").value;
-
-  if (!email || !password) {
-    say("authMessage", "Enter email and password.");
-    return;
-  }
-
-  if (password.length < 6) {
-    say("authMessage", "Password must contain at least 6 characters.");
-    return;
-  }
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    say("authMessage", error.message);
-    return;
-  }
-
-  say(
-    "authMessage",
-    "Account created. Check your email if confirmation is required."
-  );
-}
+/* LOGIN */
 
 async function signIn() {
-  hideMessage("authMessage");
 
-  const email = el("authEmail").value.trim();
-  const password = el("authPassword").value;
+  const email =
+    document.getElementById("authEmail").value.trim();
+
+  const password =
+    document.getElementById("authPassword").value;
 
   if (!email || !password) {
-    say("authMessage", "Enter email and password.");
+    showMessage("authMessage", "Enter email and password.");
     return;
   }
 
@@ -792,16 +619,53 @@ async function signIn() {
   });
 
   if (error) {
-    say("authMessage", error.message);
+    showMessage("authMessage", error.message);
     return;
   }
 
   currentUser = data.user;
 
-  await showApp();
+  await initializeApp();
 }
 
-async function googleLogin() {
+
+/* CREATE ACCOUNT */
+
+async function signUp() {
+
+  const email =
+    document.getElementById("authEmail").value.trim();
+
+  const password =
+    document.getElementById("authPassword").value;
+
+  if (!email || password.length < 6) {
+    showMessage(
+      "authMessage",
+      "Enter email and password (minimum 6 characters)."
+    );
+    return;
+  }
+
+  const { error } = await db.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage("authMessage", error.message);
+    return;
+  }
+
+  showMessage(
+    "authMessage",
+    "Account created. Check your email if confirmation is required."
+  );
+}
+/* GOOGLE LOGIN */
+
+async function signInWithGoogle() {
+
   const { error } = await db.auth.signInWithOAuth({
     provider: "google",
     options: {
@@ -811,123 +675,189 @@ async function googleLogin() {
   });
 
   if (error) {
-    say("authMessage", error.message);
+    showMessage("authMessage", error.message);
   }
 }
 
+
+/* LOGOUT */
+
 async function signOut() {
-  const confirmed = confirm("Are you sure you want to logout?");
-  if (!confirmed) return;
 
   const { error } = await db.auth.signOut();
 
   if (error) {
-    alert("Logout failed: " + error.message);
+    alert(error.message);
     return;
   }
 
   currentUser = null;
-  currentProfile = null;
+  currentProfile = {};
 
-  showAuth();
+  document.getElementById("authBox").classList.add("active");
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    if (screen.id !== "authBox") {
+      screen.classList.remove("active");
+    }
+  });
 }
 
-function showAuth() {
-  el("authBox").style.display = "block";
-  el("appMain").style.display = "none";
-  el("bottomNav").style.display = "none";
 
-  document.querySelectorAll(".screen").forEach(function(screen) {
-    screen.classList.remove("active");
-  });
+/* GPS LOCATION */
 
-  el("authBox").classList.add("active");
-}
+function getLocation() {
 
-async function showApp() {
-  if (!currentUser) return;
+  const locationText = document.getElementById("location");
 
-  el("authBox").style.display = "none";
-  el("appMain").style.display = "block";
-  el("bottomNav").style.display = "flex";
-
-  showScreen("home");
-
-  loadMyProfile();
-  loadHomeFeed();
-}
-
-/* NAVIGATION */
-
-function showScreen(name) {
-  const screenIds = {
-    home: "homeScreen",
-    complaint: "complaintScreen",
-    reports: "reportsScreen",
-    create: "createScreen",
-    feed: "feedScreen",
-    profile: "profileScreen",
-    profileEdit: "profileEditScreen",
-    publicProfile: "publicProfileScreen",
-    followList: "followListScreen",
-    trending: "trendingScreen",
-    nearby: "nearbyScreen",
-    saved: "savedScreen",
-    notifications: "notificationsScreen",
-    settings: "settingsScreen"
-  };
-
-  const target = screenIds[name];
-
-  if (!target) return;
-
-  document.querySelectorAll("#appMain .screen").forEach(function(screen) {
-    screen.classList.remove("active");
-  });
-
-  el(target).classList.add("active");
-
-  document.querySelectorAll(".bottom-nav button").forEach(function(button) {
-    button.classList.remove("active");
-  });
-
-  const navButtons = document.querySelectorAll(".bottom-nav button");
-
-  const navIndexes = {
-    home: 0,
-    reports: 1,
-    feed: 2,
-    profile: 3,
-    settings: 4
-  };
-
-  if (navIndexes[name] !== undefined) {
-    navButtons[navIndexes[name]].classList.add("active");
+  if (!navigator.geolocation) {
+    locationText.textContent = "GPS is not supported.";
+    locationText.style.display = "block";
+    return;
   }
 
-  if (name === "reports") loadReports();
-  if (name === "profile") {
-    loadMyProfile();
-    loadMyPostGrid();
+  locationText.textContent = "Getting GPS location...";
+  locationText.style.display = "block";
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position) {
+
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude;
+
+      locationText.textContent =
+        "GPS location captured successfully.";
+
+    },
+
+    function(error) {
+
+      let message = "Unable to get location.";
+
+      if (error.code === 1) {
+        message = "Location permission denied. Allow GPS permission.";
+      } else if (error.code === 2) {
+        message = "GPS location unavailable. Try again.";
+      } else if (error.code === 3) {
+        message = "GPS timeout. Try again.";
+      }
+
+      locationText.textContent = message;
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 20000,
+      maximumAge: 0
+    }
+
+  );
+}
+
+
+/* FILE NAME */
+
+function makeFileName(file) {
+
+  const extension = file.name.includes(".")
+    ? file.name.split(".").pop().toLowerCase()
+    : "jpg";
+
+  return Date.now() + "_" +
+    Math.random().toString(36).slice(2) +
+    "." + extension;
+}
+
+
+/* REPORT PHOTO PREVIEW */
+
+document.getElementById("photo").addEventListener(
+  "change",
+  function(event) {
+
+    const file = event.target.files[0];
+
+    selectedReportFile = file || null;
+
+    const preview = document.getElementById("preview");
+
+    if (!file) {
+      preview.style.display = "none";
+      preview.removeAttribute("src");
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image.");
+      this.value = "";
+      selectedReportFile = null;
+      preview.style.display = "none";
+      return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+
   }
-  if (name === "feed") loadCommunityPosts();
-  if (name === "saved") loadSavedPosts();
-  if (name === "trending") loadTrending();
-  if (name === "nearby") loadNearby();
-  if (name === "profileEdit") fillEditProfile();
-}
+);
 
-function showNotifications() {
-  showScreen("notifications");
-}
 
-</script>
+/* POST PHOTO / VIDEO PREVIEW */
 
-<script>
+document.getElementById("postPhoto").addEventListener(
+  "change",
+  function(event) {
 
-/* STORAGE UPLOAD */
+    const file = event.target.files[0];
+
+    selectedPostFile = file || null;
+
+    const preview = document.getElementById("postPreview");
+
+    preview.innerHTML = "";
+
+    if (!file) return;
+
+    if (
+      !file.type.startsWith("image/") &&
+      !file.type.startsWith("video/")
+    ) {
+      alert("Select an image or video.");
+      this.value = "";
+      selectedPostFile = null;
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+
+    if (file.type.startsWith("video/")) {
+
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      video.className = "post-media";
+
+      preview.appendChild(video);
+
+    } else {
+
+      const image = document.createElement("img");
+      image.src = url;
+      image.className = "post-media";
+      image.alt = "Post preview";
+
+      preview.appendChild(image);
+
+    }
+
+  }
+);
+  /* STORAGE UPLOAD */
 
 async function uploadFile(file, folder) {
+
   if (!file || !currentUser) {
     throw new Error("Please select a file and login.");
   }
@@ -945,14 +875,18 @@ async function uploadFile(file, folder) {
       contentType: file.type
     });
 
-  if (error) throw error;
+  if (error) {
+    throw error;
+  }
 
   return data.path;
 }
 
-/* CREATE SIGNED URL */
 
-async function signedUrl(path) {
+/* SIGNED IMAGE URL */
+
+async function getFileUrl(path) {
+
   if (!path) return "";
 
   const { data, error } = await db.storage
@@ -960,150 +894,58 @@ async function signedUrl(path) {
     .createSignedUrl(path, 3600);
 
   if (error) {
-    console.error("Signed URL error:", error.message);
+    console.error("Image URL error:", error.message);
     return "";
   }
 
   return data.signedUrl;
 }
 
-/* COMPLAINT CATEGORY */
 
-function selectCategory(category) {
-  el("complaintCategory").value = category;
-  showScreen("complaint");
-}
+/* SUBMIT REPORT */
 
-/* COMPLAINT PHOTO PREVIEW */
+async function submitReport() {
 
-function previewComplaintPhoto(event) {
-  const file = event.target.files[0];
-  const preview = el("complaintPreview");
-
-  if (!file) {
-    preview.style.display = "none";
-    preview.removeAttribute("src");
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    alert("Please select an image.");
-    event.target.value = "";
-    preview.style.display = "none";
-    return;
-  }
-
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-}
-
-/* POST MEDIA PREVIEW */
-
-function previewPostMedia(event) {
-  const file = event.target.files[0];
-  const box = el("postPreviewBox");
-
-  box.innerHTML = "";
-
-  if (!file) return;
-
-  const url = URL.createObjectURL(file);
-
-  if (file.type.startsWith("video/")) {
-    box.innerHTML =
-      '<video class="post-media" controls src="' +
-      url + '"></video>';
-  } else if (file.type.startsWith("image/")) {
-    box.innerHTML =
-      '<img class="post-media" src="' +
-      url + '" alt="Post preview">';
-  } else {
-    alert("Choose an image or video.");
-    event.target.value = "";
-  }
-}
-
-/* GET GPS LOCATION */
-
-function getLocation() {
-  if (!navigator.geolocation) {
-    say("locationMessage", "Location is not supported by this browser.");
-    return;
-  }
-
-  say("locationMessage", "Getting your location...");
-
-  navigator.geolocation.getCurrentPosition(
-    function(position) {
-      latitude = position.coords.latitude;
-      longitude = position.coords.longitude;
-
-      say(
-        "locationMessage",
-        "Location captured successfully."
-      );
-
-      const nearbyMessage = el("nearbyLocationMessage");
-      if (nearbyMessage) {
-        nearbyMessage.textContent = "Location updated successfully.";
-      }
-    },
-    function(error) {
-      say(
-        "locationMessage",
-        "Location error: " + error.message
-      );
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
-    }
-  );
-}
-
-/* SUBMIT COMPLAINT */
-
-async function submitComplaint() {
-  hideMessage("complaintMessage");
+  const button = document.getElementById("submitButton");
 
   if (!currentUser) {
-    say("complaintMessage", "Please login first.");
+    alert("Please login first.");
     return;
   }
 
-  const category = el("complaintCategory").value.trim().toLowerCase();
-  const description = el("complaintDescription").value.trim();
-  const file = el("complaintPhoto").files[0];
+  const category =
+    document.getElementById("issue").value;
+
+  const description =
+    document.getElementById("description").value.trim();
 
   if (!category) {
-    say("complaintMessage", "Select an issue category.");
+    alert("Please select an issue.");
     return;
   }
 
   if (!description) {
-    say("complaintMessage", "Enter the issue description.");
+    alert("Please enter problem description.");
     return;
   }
 
   if (latitude === null || longitude === null) {
-    say("complaintMessage", "Please capture your GPS location first.");
+    alert("Please get your GPS location first.");
     return;
   }
 
-  const button = el("submitComplaintButton");
   button.disabled = true;
   button.textContent = "Submitting...";
 
+  let photoPath = null;
+
   try {
-    let photoPath = null;
 
-    if (file) {
-      if (!file.type.startsWith("image/")) {
-        throw new Error("Please select an image for the complaint.");
-      }
-
-      photoPath = await uploadFile(file, "complaints");
+    if (selectedReportFile) {
+      photoPath = await uploadFile(
+        selectedReportFile,
+        "complaints"
+      );
     }
 
     const { error } = await db
@@ -1115,42 +957,52 @@ async function submitComplaint() {
         photo_url: photoPath,
         latitude: latitude,
         longitude: longitude,
-        status: "submitted"
+        status: "Pending"
       });
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
-    say("complaintMessage", "Report submitted successfully!");
+    alert("Report submitted successfully!");
 
-    el("complaintCategory").value = "";
-    el("complaintDescription").value = "";
-    el("complaintPhoto").value = "";
-    el("complaintPreview").style.display = "none";
+    document.getElementById("description").value = "";
+    document.getElementById("photo").value = "";
+    document.getElementById("preview").style.display = "none";
 
+    selectedReportFile = null;
     latitude = null;
     longitude = null;
 
-    el("locationMessage").textContent = "Location not selected.";
+    document.getElementById("location").textContent =
+      "Location not selected";
+
+    document.getElementById("form").style.display = "none";
+
+    await loadReports();
 
   } catch (error) {
-    say("complaintMessage", "Error: " + error.message);
+
+    alert("Report failed: " + error.message);
+
   } finally {
+
     button.disabled = false;
-    button.textContent = "Submit Report";
+    button.textContent = "Submit Complaint";
+
   }
 }
 
-</script>
 
-<script>
-
-/* LOAD MY COMPLAINT REPORTS */
+/* LOAD MY REPORTS */
 
 async function loadReports() {
+
   if (!currentUser) return;
 
-  const box = el("myReportsList");
-  box.innerHTML = "Loading reports...";
+  const container = document.getElementById("reports");
+
+  container.textContent = "Loading reports...";
 
   const { data, error } = await db
     .from("complaints")
@@ -1159,274 +1011,87 @@ async function loadReports() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    box.textContent = "Error: " + error.message;
+    container.textContent = error.message;
     return;
   }
+
+  container.innerHTML = "";
 
   if (!data || data.length === 0) {
-    box.innerHTML = '<div class="card">No reports submitted yet.</div>';
+    container.textContent = "No reports submitted yet.";
     return;
   }
-
-  box.innerHTML = "";
 
   for (const report of data) {
-    const card = document.createElement("div");
-    card.className = "card";
 
-    card.innerHTML =
-      "<h3>" + safe(report.category) + "</h3>" +
-      "<p>" + safe(report.description) + "</p>" +
-      '<p class="small-text">Status: ' +
-      safe(report.status || "submitted") +
-      "</p>";
+    const item = document.createElement("div");
+    item.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = report.category || "Report";
+
+    const description = document.createElement("p");
+    description.textContent = report.description || "";
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + (report.status || "Pending");
+
+    item.appendChild(heading);
+    item.appendChild(description);
+    item.appendChild(status);
 
     if (report.photo_url) {
-      const url = await signedUrl(report.photo_url);
 
-      if (url) {
-        const img = document.createElement("img");
-        img.src = url;
-        img.className = "post-media";
-        img.alt = "Complaint photo";
-        card.appendChild(img);
-      }
-    }
+      const imageUrl = await getFileUrl(report.photo_url);
 
-    box.appendChild(card);
-  }
-}
-
-/* LOAD MY PROFILE */
-
-async function loadMyProfile() {
-  if (!currentUser) return;
-
-  const { data, error } = await db
-    .from("profiles")
-    .select("username,bio,avatar_url")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Profile loading error:", error.message);
-    return;
-  }
-
-  currentProfile = data || {};
-
-  el("profileUsername").textContent =
-    currentProfile.username || "User";
-
-  el("profileBio").textContent =
-    currentProfile.bio || "";
-
-  if (currentProfile.avatar_url) {
-    const url = await signedUrl(currentProfile.avatar_url);
-
-    if (url) {
-      el("profilePhoto").src = url;
-    }
-  } else {
-    el("profilePhoto").removeAttribute("src");
-  }
-
-  await loadProfileStats();
-}
-
-/* FILL PROFILE EDIT FORM */
-
-function fillEditProfile() {
-  const profile = currentProfile || {};
-
-  el("editProfileUsername").value =
-    profile.username || "";
-
-  el("editProfileBio").value =
-    profile.bio || "";
-
-  el("editProfilePhoto").value = "";
-}
-
-/* SAVE PROFILE */
-
-async function saveMyProfile() {
-  if (!currentUser) return;
-
-  hideMessage("profileMessage");
-
-  const username =
-    el("editProfileUsername").value.trim();
-
-  const bio =
-    el("editProfileBio").value.trim();
-
-  const file =
-    el("editProfilePhoto").files[0];
-
-  if (!username) {
-    say("profileMessage", "Enter a username.");
-    return;
-  }
-
-  try {
-    let avatarPath =
-      currentProfile ? currentProfile.avatar_url : null;
-
-    if (file) {
-      if (!file.type.startsWith("image/")) {
-        throw new Error("Select an image for your profile photo.");
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.className = "post-media";
+        image.alt = "Report photo";
+        item.appendChild(image);
       }
 
-      avatarPath = await uploadFile(file, "profiles");
     }
 
-    const { data, error } = await db
-      .from("profiles")
-      .upsert({
-        user_id: currentUser.id,
-        username: username,
-        bio: bio,
-        avatar_url: avatarPath
-      }, {
-        onConflict: "user_id"
-      })
-      .select()
-      .single();
+    container.appendChild(item);
 
-    if (error) throw error;
-
-    currentProfile = data;
-
-    say("profileMessage", "Profile saved successfully!");
-
-    await loadMyProfile();
-
-    setTimeout(function() {
-      showScreen("profile");
-    }, 800);
-
-  } catch (error) {
-    say("profileMessage", "Error: " + error.message);
   }
+
 }
-
-/* PROFILE STATISTICS */
-
-async function loadProfileStats() {
-  if (!currentUser) return;
-
-  const { count: posts } = await db
-    .from("community_posts")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", currentUser.id);
-
-  const { count: followers } = await db
-    .from("community_follows")
-    .select("*", { count: "exact", head: true })
-    .eq("following_id", currentUser.id);
-
-  const { count: following } = await db
-    .from("community_follows")
-    .select("*", { count: "exact", head: true })
-    .eq("follower_id", currentUser.id);
-
-  el("myPostCount").textContent = posts || 0;
-  el("myFollowerCount").textContent = followers || 0;
-  el("myFollowingCount").textContent = following || 0;
-}
-
-/* MY POST GRID */
-
-async function loadMyPostGrid() {
-  if (!currentUser) return;
-
-  const box = el("myPostGrid");
-  box.textContent = "Loading posts...";
-
-  const { data, error } = await db
-    .from("community_posts")
-    .select("*")
-    .eq("user_id", currentUser.id)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    box.textContent = "Error: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    box.textContent = "No posts yet.";
-    return;
-  }
-
-  box.innerHTML = "";
-
-  for (const post of data) {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    card.innerHTML =
-      "<p>" + safe(post.content || "") + "</p>";
-
-    if (post.photo_url) {
-      const url = await signedUrl(post.photo_url);
-
-      if (url) {
-        const media = document.createElement(
-          isVideo(post.photo_url) ? "video" : "img"
-        );
-
-        media.src = url;
-        media.className = "post-media";
-
-        if (media.tagName === "VIDEO") {
-          media.controls = true;
-        }
-
-        card.appendChild(media);
-      }
-    }
-
-    box.appendChild(card);
-  }
-}
-
-</script>
-
-<script>
-
-/* CREATE COMMUNITY POST */
+  /* CREATE COMMUNITY POST */
 
 async function createPost() {
+
   if (!currentUser) {
-    say("postMessage", "Please login first.");
+    alert("Please login first.");
     return;
   }
 
-  hideMessage("postMessage");
+  const text =
+    document.getElementById("postText").value.trim();
 
-  const caption = el("postCaption").value.trim();
-  const file = el("postPhoto").files[0];
+  const file = selectedPostFile;
 
-  if (!caption && !file) {
-    say("postMessage", "Write something or select a photo/video.");
+  if (!text && !file) {
+    alert("Write something or select a photo/video.");
     return;
   }
 
-  if (file && !(
-    file.type.startsWith("image/") ||
-    file.type.startsWith("video/")
-  )) {
-    say("postMessage", "Choose an image or video.");
+  if (file && file.size > 30 * 1024 * 1024) {
+    alert("Maximum video/photo size is 30 MB.");
     return;
   }
 
-  const button = el("createPostButton");
+  const button = document.querySelector(
+    'button[onclick="createPost()"]'
+  );
+
   button.disabled = true;
   button.textContent = "Uploading...";
 
   try {
+
     let mediaPath = null;
 
     if (file) {
@@ -1437,278 +1102,168 @@ async function createPost() {
       .from("community_posts")
       .insert({
         user_id: currentUser.id,
-        content: caption,
+        content: text,
         photo_url: mediaPath
       });
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
-    el("postCaption").value = "";
-    el("postPhoto").value = "";
-    el("postPreviewBox").innerHTML = "";
+    document.getElementById("postText").value = "";
+    document.getElementById("postPhoto").value = "";
+    document.getElementById("postPreview").innerHTML = "";
 
-    say("postMessage", "Post shared successfully!");
+    selectedPostFile = null;
 
-    await loadCommunityPosts();
-    await loadMyProfile();
+    alert("Post uploaded successfully!");
 
-    setTimeout(function() {
-      showScreen("feed");
-    }, 700);
+    await loadCommunityFeed();
 
   } catch (error) {
-    say("postMessage", "Post failed: " + error.message);
+
+    alert("Post upload failed: " + error.message);
+
   } finally {
+
     button.disabled = false;
-    button.textContent = "Share Post";
+    button.textContent = "Create Post";
+
   }
 }
 
-/* LOAD COMMUNITY POSTS */
 
-async function loadCommunityPosts() {
-  const box = el("communityFeed");
+/* LOAD COMMUNITY FEED */
 
-  if (!box) return;
+async function loadCommunityFeed() {
 
-  box.textContent = "Loading posts...";
+  const container =
+    document.getElementById("communityFeed");
+
+  if (!currentUser) return;
 
   const { data, error } = await db
     .from("community_posts")
     .select("*")
     .order("created_at", { ascending: false })
-    .limit(50);
+    .limit(30);
 
   if (error) {
-    box.textContent = "Error loading posts: " + error.message;
+    container.textContent =
+      "Feed error: " + error.message;
     return;
   }
+
+  container.innerHTML = "";
 
   if (!data || data.length === 0) {
-    box.innerHTML =
-      '<div class="card">No community posts yet. Be the first to share!</div>';
+    container.textContent = "No posts yet. Create the first post!";
     return;
   }
 
-  box.innerHTML = "";
-
   for (const post of data) {
-    const card = await createPostCard(post);
-    box.appendChild(card);
-  }
-}
 
-/* CREATE POST CARD */
+    const card = document.createElement("div");
+    card.className = "card";
 
-async function createPostCard(post) {
-  const card = document.createElement("div");
-  card.className = "card";
+    const username = document.createElement("p");
+    username.className = "small-text";
+    username.textContent =
+      post.user_id === currentUser.id
+        ? "You"
+        : "Community member";
 
-  let username = "User";
-  let avatarPath = null;
+    const content = document.createElement("p");
+    content.textContent = post.content || "";
 
-  const { data: profile } = await db
-    .from("profiles")
-    .select("username,avatar_url")
-    .eq("user_id", post.user_id)
-    .maybeSingle();
+    card.appendChild(username);
+    card.appendChild(content);
 
-  if (profile) {
-    username = profile.username || "User";
-    avatarPath = profile.avatar_url;
-  }
+    if (post.photo_url) {
 
-  const header = document.createElement("div");
-  header.style.display = "flex";
-  header.style.alignItems = "center";
-  header.style.gap = "10px";
-  header.style.marginBottom = "12px";
+      const mediaUrl = await getFileUrl(post.photo_url);
 
-  const avatar = document.createElement("img");
-  avatar.className = "profile-avatar";
-  avatar.style.width = "42px";
-  avatar.style.height = "42px";
+      if (mediaUrl) {
 
-  if (avatarPath) {
-    avatar.src = await signedUrl(avatarPath);
-  }
+        const isVideo =
+          /\.(mp4|webm|mov|m4v)$/i.test(post.photo_url);
 
-  const userInfo = document.createElement("div");
+        const media = document.createElement(
+          isVideo ? "video" : "img"
+        );
 
-  const name = document.createElement("strong");
-  name.textContent = username;
+        media.src = mediaUrl;
+        media.className = "post-media";
 
-  const date = document.createElement("p");
-  date.className = "small-text";
-  date.textContent = post.created_at
-    ? new Date(post.created_at).toLocaleString()
-    : "";
+        if (isVideo) {
+          media.controls = true;
+          media.playsInline = true;
+        } else {
+          media.alt = "Community post";
+        }
 
-  userInfo.appendChild(name);
-  userInfo.appendChild(date);
-
-  header.appendChild(avatar);
-  header.appendChild(userInfo);
-
-  header.style.cursor = "pointer";
-
-  header.addEventListener("click", function() {
-    if (post.user_id === currentUser.id) {
-      showScreen("profile");
-    } else {
-      openPublicProfile(post.user_id);
-    }
-  });
-
-  card.appendChild(header);
-
-  if (post.content) {
-    const caption = document.createElement("p");
-    caption.textContent = post.content;
-    caption.style.whiteSpace = "pre-wrap";
-    card.appendChild(caption);
-  }
-
-  if (post.photo_url) {
-    const url = await signedUrl(post.photo_url);
-
-    if (url) {
-      const media = document.createElement(
-        isVideo(post.photo_url) ? "video" : "img"
-      );
-
-      media.src = url;
-      media.className = "post-media";
-      media.loading = "lazy";
-
-      if (media.tagName === "VIDEO") {
-        media.controls = true;
-        media.playsInline = true;
+        card.appendChild(media);
       }
-
-      card.appendChild(media);
     }
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    const likeButton = document.createElement("button");
+    likeButton.textContent = "❤️ Like";
+    likeButton.onclick = () => toggleLike(post.id);
+
+    const commentButton = document.createElement("button");
+    commentButton.textContent = "💬 Comment";
+    commentButton.onclick = () => openComments(post.id);
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "🔖 Save";
+    saveButton.onclick = () => savePost(post.id);
+
+    const shareButton = document.createElement("button");
+    shareButton.textContent = "↗ Share";
+    shareButton.onclick = () => sharePost(post.id);
+
+    actions.appendChild(likeButton);
+    actions.appendChild(commentButton);
+    actions.appendChild(saveButton);
+    actions.appendChild(shareButton);
+
+    card.appendChild(actions);
+
+    if (post.user_id === currentUser.id) {
+
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "🗑️ Delete Post";
+      deleteButton.onclick = () => deletePost(post.id);
+
+      card.appendChild(deleteButton);
+    }
+
+    container.appendChild(card);
+
   }
 
-  const actions = document.createElement("div");
-  actions.className = "post-actions";
-
-  const likeButton = document.createElement("button");
-  likeButton.textContent = "❤️ Like";
-  likeButton.onclick = function() {
-    toggleLike(post.id, likeButton);
-  };
-
-  const commentButton = document.createElement("button");
-  commentButton.textContent = "💬 Comment";
-  commentButton.onclick = function() {
-    openComments(post.id, card);
-  };
-
-  const saveButton = document.createElement("button");
-  saveButton.textContent = "🔖 Save";
-  saveButton.onclick = function() {
-    toggleSave(post.id);
-  };
-
-  const shareButton = document.createElement("button");
-  shareButton.textContent = "↗ Share";
-  shareButton.onclick = function() {
-    sharePost(post.id);
-  };
-
-  actions.appendChild(likeButton);
-  actions.appendChild(commentButton);
-  actions.appendChild(saveButton);
-  actions.appendChild(shareButton);
-
-  card.appendChild(actions);
-
-  const commentArea = document.createElement("div");
-  commentArea.id = "comments-" + post.id;
-  card.appendChild(commentArea);
-
-  await updateLikeButton(post.id, likeButton);
-
-  return card;
 }
+  /* PART 9 - SOCIAL ACTIONS */
 
-/* HOME FEED PREVIEW */
-
-async function loadHomeFeed() {
-  const box = el("homeFeedPreview");
-
-  if (!box) return;
-
-  box.textContent = "Loading posts...";
-
-  const { data, error } = await db
-    .from("community_posts")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(3);
-
-  if (error) {
-    box.textContent = "Unable to load posts.";
+// LIKE / UNLIKE
+async function toggleLike(postId) {
+  if (!currentUser) {
+    alert("Please login first.");
     return;
   }
 
-  if (!data || data.length === 0) {
-    box.textContent = "No posts yet.";
-    return;
-  }
-
-  box.innerHTML = "";
-
-  for (const post of data) {
-    const card = await createPostCard(post);
-    box.appendChild(card);
-  }
-}
-
-/* FEED MODE */
-
-function showFeedMode(mode) {
-  feedMode = "posts";
-  loadCommunityPosts();
-}
-
-</script>
-
-<script>
-
-/* LIKE SYSTEM */
-
-async function updateLikeButton(postId, button) {
-  if (!currentUser) return;
-
-  const { data, error } = await db
+  const { data: existing, error: checkError } = await db
     .from("community_likes")
     .select("post_id")
     .eq("post_id", postId)
     .eq("user_id", currentUser.id)
     .maybeSingle();
 
-  if (error) {
-    console.error(error.message);
-    return;
-  }
-
-  button.textContent = data ? "❤️ Liked" : "🤍 Like";
-}
-
-async function toggleLike(postId, button) {
-  if (!currentUser) return;
-
-  const { data: existing, error: findError } = await db
-    .from("community_likes")
-    .select("post_id")
-    .eq("post_id", postId)
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
-
-  if (findError) {
-    alert(findError.message);
+  if (checkError) {
+    alert(checkError.message);
     return;
   }
 
@@ -1719,10 +1274,7 @@ async function toggleLike(postId, button) {
       .eq("post_id", postId)
       .eq("user_id", currentUser.id);
 
-    if (error) {
-      alert(error.message);
-      return;
-    }
+    if (error) alert(error.message);
   } else {
     const { error } = await db
       .from("community_likes")
@@ -1731,93 +1283,58 @@ async function toggleLike(postId, button) {
         user_id: currentUser.id
       });
 
-    if (error) {
-      alert(error.message);
-      return;
-    }
+    if (error) alert(error.message);
   }
 
-  await updateLikeButton(postId, button);
+  await loadCommunityFeed();
 }
 
-/* COMMENTS */
 
-async function openComments(postId, card) {
-  const area = el("comments-" + postId);
-  if (!area) return;
-
-  area.innerHTML = "";
-
-  const heading = document.createElement("h4");
-  heading.textContent = "Comments";
-  area.appendChild(heading);
-
-  const { data, error } = await db
-    .from("community_comments")
-    .select("*")
-    .eq("post_id", postId)
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    area.textContent = error.message;
+// COMMENT
+async function openComments(postId) {
+  if (!currentUser) {
+    alert("Please login first.");
     return;
   }
 
-  for (const comment of (data || [])) {
-    const row = document.createElement("p");
-    row.style.padding = "7px 0";
-    row.textContent =
-      (comment.user_id === currentUser.id ? "You: " : "User: ") +
-      comment.comment;
+  const comment = prompt("Write your comment:");
 
-    area.appendChild(row);
+  if (!comment || !comment.trim()) return;
+
+  const { error } = await db
+    .from("community_comments")
+    .insert({
+      post_id: postId,
+      user_id: currentUser.id,
+      comment: comment.trim()
+    });
+
+  if (error) {
+    alert("Comment failed: " + error.message);
+    return;
   }
 
-  const input = document.createElement("input");
-  input.placeholder = "Write a comment...";
-
-  const send = document.createElement("button");
-  send.textContent = "Send";
-
-  send.onclick = async function() {
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    const { error } = await db
-      .from("community_comments")
-      .insert({
-        post_id: postId,
-        user_id: currentUser.id,
-        comment: message
-      });
-
-    if (error) {
-      alert(error.message);
-      return;
-    }
-
-    await openComments(postId, card);
-  };
-
-  area.appendChild(input);
-  area.appendChild(send);
+  alert("Comment added successfully.");
+  await loadCommunityFeed();
 }
 
-/* SAVE POSTS */
 
-async function toggleSave(postId) {
-  if (!currentUser) return;
+// SAVE / UNSAVE POST
+async function savePost(postId) {
+  if (!currentUser) {
+    alert("Please login first.");
+    return;
+  }
 
-  const { data: existing, error: findError } = await db
+  const { data: existing, error: checkError } = await db
     .from("community_saved_posts")
     .select("post_id")
     .eq("post_id", postId)
     .eq("user_id", currentUser.id)
     .maybeSingle();
 
-  if (findError) {
-    alert(findError.message);
+  if (checkError) {
+    alert(checkError.message);
     return;
   }
 
@@ -1829,7 +1346,7 @@ async function toggleSave(postId) {
       .eq("user_id", currentUser.id);
 
     if (error) alert(error.message);
-    else alert("Post removed from saved posts.");
+    else alert("Removed from saved posts.");
   } else {
     const { error } = await db
       .from("community_saved_posts")
@@ -1841,49 +1358,14 @@ async function toggleSave(postId) {
     if (error) alert(error.message);
     else alert("Post saved successfully.");
   }
-}
 
-/* LOAD SAVED POSTS */
-
-async function loadSavedPosts() {
-  const box = el("savedPosts");
-  if (!currentUser) return;
-
-  box.textContent = "Loading saved posts...";
-
-  const { data, error } = await db
-    .from("community_saved_posts")
-    .select("post_id")
-    .eq("user_id", currentUser.id);
-
-  if (error) {
-    box.textContent = error.message;
-    return;
-  }
-
-  box.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    box.textContent = "No saved posts yet.";
-    return;
-  }
-
-  for (const item of data) {
-    const { data: post, error: postError } = await db
-      .from("community_posts")
-      .select("*")
-      .eq("id", item.post_id)
-      .maybeSingle();
-
-    if (postError || !post) continue;
-
-    const card = await createPostCard(post);
-    box.appendChild(card);
+  if (typeof loadSavedPosts === "function") {
+    await loadSavedPosts();
   }
 }
 
-/* SHARE POST */
 
+// SHARE POST
 async function sharePost(postId) {
   const shareUrl =
     window.location.origin +
@@ -1893,55 +1375,45 @@ async function sharePost(postId) {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: "Flat Fix Community Post",
-        text: "See this post on Flat Fix",
+        title: "Flat Fix Post",
+        text: "Check this post on Flat Fix",
         url: shareUrl
       });
     } catch (error) {
       if (error.name !== "AbortError") {
-        alert("Unable to share this post.");
+        alert("Share failed.");
       }
     }
   } else if (navigator.clipboard) {
     try {
       await navigator.clipboard.writeText(shareUrl);
-      alert("Post link copied.");
+      alert("Post link copied. Share it with others.");
     } catch (error) {
-      alert("Unable to copy the link.");
+      alert("Unable to copy link.");
     }
   } else {
     prompt("Copy this post link:", shareUrl);
   }
-}
 
-/* CHECK ADMIN */
+  if (currentUser) {
+    const { error } = await db
+      .from("community_shares")
+      .insert({
+        post_id: postId,
+        user_id: currentUser.id
+      });
 
-async function isAdmin() {
-  if (!currentUser) return false;
-
-  const { data, error } = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Admin check:", error.message);
-    return false;
+    if (error) {
+      console.log("Share record:", error.message);
+    }
   }
-
-  return !!data;
 }
 
-/* DELETE POST */
 
-async function deletePost(postId, ownerId, mediaPath) {
-  if (!currentUser) return;
-
-  const admin = await isAdmin();
-
-  if (ownerId !== currentUser.id && !admin) {
-    alert("You can delete only your own posts.");
+// DELETE OWN POST
+async function deletePost(postId) {
+  if (!currentUser) {
+    alert("Please login first.");
     return;
   }
 
@@ -1949,425 +1421,352 @@ async function deletePost(postId, ownerId, mediaPath) {
     return;
   }
 
-  const { error } = await db
+  const { data: post, error: fetchError } = await db
+    .from("community_posts")
+    .select("id, user_id, photo_url")
+    .eq("id", postId)
+    .single();
+
+  if (fetchError || !post) {
+    alert("Post not found.");
+    return;
+  }
+
+  if (post.user_id !== currentUser.id) {
+    alert("You can delete only your own post.");
+    return;
+  }
+
+  const { error: deleteError } = await db
     .from("community_posts")
     .delete()
-    .eq("id", postId);
+    .eq("id", postId)
+    .eq("user_id", currentUser.id);
 
-  if (error) {
-    alert("Delete failed: " + error.message);
+  if (deleteError) {
+    alert("Delete failed: " + deleteError.message);
     return;
   }
 
-  if (mediaPath) {
+  // Remove uploaded media from Storage
+  if (post.photo_url) {
     const { error: storageError } = await db.storage
       .from(BUCKET)
-      .remove([mediaPath]);
+      .remove([post.photo_url]);
 
     if (storageError) {
-      alert("Post deleted, but media cleanup failed: " +
-        storageError.message);
+      console.log("Media cleanup:", storageError.message);
     }
   }
+
+  // Refresh feed without reloading the whole page
+  await loadCommunityFeed();
 
   alert("Post deleted successfully.");
-
-  await loadCommunityPosts();
-  await loadMyPostGrid();
-  await loadHomeFeed();
-  await loadProfileStats();
 }
+  
+/* PART 10 - PROFILE, SAVED POSTS AND APP START */
 
-/* PUBLIC PROFILE */
-
-async function openPublicProfile(userId) {
-  publicProfileId = userId;
-
-  const { data, error } = await db
-    .from("profiles")
-    .select("username,bio,avatar_url")
-    .eq("user_id", userId)
-    .maybeSingle();
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  el("publicProfileUsername").textContent =
-    data?.username || "User";
-
-  el("publicProfileBio").textContent =
-    data?.bio || "";
-
-  if (data?.avatar_url) {
-    el("publicProfilePhoto").src =
-      await signedUrl(data.avatar_url);
-  } else {
-    el("publicProfilePhoto").removeAttribute("src");
-  }
-
-  const { data: existing } = await db
-    .from("community_follows")
-    .select("follower_id")
-    .eq("follower_id", currentUser.id)
-    .eq("following_id", userId)
-    .maybeSingle();
-
-  el("followButton").textContent =
-    existing ? "Unfollow" : "Follow";
-
-  const { data: posts, error: postsError } = await db
-    .from("community_posts")
-    .select("*")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false });
-
-  const box = el("publicProfilePosts");
-  box.innerHTML = "";
-
-  if (postsError) {
-    box.textContent = postsError.message;
-  } else if (!posts || posts.length === 0) {
-    box.textContent = "No posts yet.";
-  } else {
-    for (const post of posts) {
-      box.appendChild(await createPostCard(post));
-    }
-  }
-
-  showScreen("publicProfile");
-}
-
-/* FOLLOW / UNFOLLOW */
-
-async function toggleFollow() {
-  if (!currentUser || !publicProfileId) return;
-
-  if (currentUser.id === publicProfileId) {
-    alert("You cannot follow yourself.");
-    return;
-  }
-
-  const { data: existing, error: findError } = await db
-    .from("community_follows")
-    .select("follower_id")
-    .eq("follower_id", currentUser.id)
-    .eq("following_id", publicProfileId)
-    .maybeSingle();
-
-  if (findError) {
-    alert(findError.message);
-    return;
-  }
-
-  if (existing) {
-    const { error } = await db
-      .from("community_follows")
-      .delete()
-      .eq("follower_id", currentUser.id)
-      .eq("following_id", publicProfileId);
-
-    if (error) {
-      alert(error.message);
-      return;
-    }
-
-    el("followButton").textContent = "Follow";
-  } else {
-    const { error } = await db
-      .from("community_follows")
-      .insert({
-        follower_id: currentUser.id,
-        following_id: publicProfileId
-      });
-
-    if (error) {
-      alert(error.message);
-      return;
-    }
-
-    el("followButton").textContent = "Unfollow";
-  }
-}
-
-</script>
-
-<script>
-
-/* ADD DELETE BUTTON TO EVERY POST */
-
-const originalCreatePostCard = createPostCard;
-
-createPostCard = async function(post) {
-  const card = await originalCreatePostCard(post);
-
-  if (!currentUser) return card;
-
-  const admin = await isAdmin();
-
-  if (post.user_id === currentUser.id || admin) {
-    const deleteButton = document.createElement("button");
-
-    deleteButton.textContent = "🗑️ Delete Post";
-    deleteButton.style.background = "#b3261e";
-    deleteButton.style.marginTop = "12px";
-
-    deleteButton.onclick = function() {
-      deletePost(post.id, post.user_id, post.photo_url);
-    };
-
-    card.appendChild(deleteButton);
-  }
-
-  return card;
-};
-
-/* FOLLOWERS AND FOLLOWING LIST */
-
-async function openFollowList(mode) {
+// LOAD MY PROFILE
+async function loadMyProfile() {
   if (!currentUser) return;
 
-  followListMode = mode;
-
-  const box = el("followListContent");
-  box.textContent = "Loading...";
-
-  let query = db
-    .from("community_follows")
-    .select("follower_id,following_id");
-
-  if (mode === "followers") {
-    query = query.eq("following_id", currentUser.id);
-  } else {
-    query = query.eq("follower_id", currentUser.id);
-  }
-
-  const { data, error } = await query;
+  const { data: profile, error } = await db
+    .from("profiles")
+    .select("user_id, username, bio, avatar_url")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
 
   if (error) {
-    box.textContent = error.message;
+    showMessage("profileMessage", error.message);
     return;
   }
 
-  if (!data || data.length === 0) {
-    box.textContent = "No users found.";
-    return;
+  currentProfile = profile || {};
+
+  const username =
+    currentProfile.username || "User";
+
+  const nameElement =
+    document.getElementById("profileUsername");
+
+  const bioElement =
+    document.getElementById("profileBio");
+
+  const avatarElement =
+    document.getElementById("profileAvatar");
+
+  if (nameElement) nameElement.textContent = username;
+  if (bioElement) bioElement.textContent =
+    currentProfile.bio || "";
+
+  if (avatarElement && currentProfile.avatar_url) {
+    const { data } = await db.storage
+      .from(BUCKET)
+      .createSignedUrl(currentProfile.avatar_url, 3600);
+
+    if (data && data.signedUrl) {
+      avatarElement.src = data.signedUrl;
+    }
   }
 
-  box.innerHTML = "";
+  // Profile statistics
+  const [posts, followers, following] = await Promise.all([
+    db.from("community_posts")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", currentUser.id),
 
-  for (const item of data) {
-    const userId = mode === "followers"
-      ? item.follower_id
-      : item.following_id;
+    db.from("community_follows")
+      .select("follower_id", { count: "exact", head: true })
+      .eq("following_id", currentUser.id),
 
-    const { data: profile } = await db
-      .from("profiles")
-      .select("username,bio")
-      .eq("user_id", userId)
-      .maybeSingle();
+    db.from("community_follows")
+      .select("following_id", { count: "exact", head: true })
+      .eq("follower_id", currentUser.id)
+  ]);
 
-    const button = document.createElement("button");
+  const postCount = document.getElementById("myPostCount");
+  const followerCount = document.getElementById("followerCount");
+  const followingCount = document.getElementById("followingCount");
 
-    button.textContent =
-      (profile?.username || "User") +
-      (profile?.bio ? " - " + profile.bio : "");
-
-    button.style.width = "100%";
-    button.style.marginBottom = "8px";
-
-    button.onclick = function() {
-      openPublicProfile(userId);
-    };
-
-    box.appendChild(button);
-  }
-
-  showScreen("followList");
+  if (postCount) postCount.textContent = posts.count || 0;
+  if (followerCount) followerCount.textContent = followers.count || 0;
+  if (followingCount) followingCount.textContent = following.count || 0;
 }
 
-/* TRENDING POSTS */
 
-async function loadTrending() {
-  const box = el("trendingPosts");
-  if (!box) return;
-
-  box.textContent = "Loading trending posts...";
-
-  const { data, error } = await db
-    .from("community_posts")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(30);
-
-  if (error) {
-    box.textContent = error.message;
+// SAVE PROFILE
+async function saveProfile() {
+  if (!currentUser) {
+    alert("Please login first.");
     return;
   }
 
-  if (!data || data.length === 0) {
-    box.textContent = "No posts available.";
-    return;
-  }
-
-  box.innerHTML = "";
-
-  for (const post of data) {
-    const card = await createPostCard(post);
-    box.appendChild(card);
-  }
-}
-
-/* DISTANCE CALCULATION */
-
-function calculateDistance(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) *
-    Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLon / 2) *
-    Math.sin(dLon / 2);
-
-  return R * 2 * Math.atan2(
-    Math.sqrt(a),
-    Math.sqrt(1 - a)
+  const username = prompt(
+    "Enter your username:",
+    currentProfile.username || ""
   );
-}
 
-/* NEARBY ISSUES */
+  if (username === null) return;
 
-async function loadNearby() {
-  const box = el("nearbyReports");
-
-  if (latitude === null || longitude === null) {
-    box.textContent = "Please update your location first.";
+  if (!username.trim()) {
+    alert("Username cannot be empty.");
     return;
   }
 
-  box.textContent = "Finding nearby issues...";
+  const bio = prompt(
+    "Enter your bio:",
+    currentProfile.bio || ""
+  );
 
-  const { data, error } = await db
-    .from("complaints")
-    .select("*")
-    .limit(500);
+  if (bio === null) return;
 
-  if (error) {
-    box.textContent = error.message;
-    return;
+  let avatarPath = currentProfile.avatar_url || null;
+
+  const avatarInput = document.getElementById("avatarFile");
+  const avatarFile = avatarInput?.files?.[0];
+
+  if (avatarFile) {
+    if (!avatarFile.type.startsWith("image/")) {
+      alert("Please select an image.");
+      return;
+    }
+
+    try {
+      avatarPath = await uploadFile(avatarFile, "avatars");
+    } catch (error) {
+      alert("Avatar upload failed: " + error.message);
+      return;
+    }
   }
 
-  const nearby = (data || [])
-    .filter(function(report) {
-      if (report.latitude == null || report.longitude == null) {
-        return false;
-      }
-
-      return calculateDistance(
-        latitude,
-        longitude,
-        Number(report.latitude),
-        Number(report.longitude)
-      ) <= 10;
-    })
-    .sort(function(a, b) {
-      return calculateDistance(
-        latitude, longitude,
-        Number(a.latitude), Number(a.longitude)
-      ) - calculateDistance(
-        latitude, longitude,
-        Number(b.latitude), Number(b.longitude)
-      );
+  const { error } = await db
+    .from("profiles")
+    .upsert({
+      user_id: currentUser.id,
+      username: username.trim(),
+      bio: bio.trim(),
+      avatar_url: avatarPath
+    }, {
+      onConflict: "user_id"
     });
 
-  box.innerHTML = "";
-
-  if (nearby.length === 0) {
-    box.textContent = "No nearby reports found within 10 km.";
+  if (error) {
+    alert("Profile update failed: " + error.message);
     return;
   }
 
-  for (const report of nearby) {
+  if (avatarInput) avatarInput.value = "";
+
+  alert("Profile updated successfully.");
+  await loadMyProfile();
+}
+
+
+// LOAD SAVED POSTS
+async function loadSavedPosts() {
+  if (!currentUser) return;
+
+  const container = document.getElementById("savedPosts");
+  if (!container) return;
+
+  container.textContent = "Loading saved posts...";
+
+  const { data: saved, error } = await db
+    .from("community_saved_posts")
+    .select("post_id")
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    container.textContent = "Could not load saved posts: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!saved || saved.length === 0) {
+    container.textContent = "No saved posts yet.";
+    return;
+  }
+
+  for (const item of saved) {
+    const { data: post, error: postError } = await db
+      .from("community_posts")
+      .select("id, user_id, content, photo_url, created_at")
+      .eq("id", item.post_id)
+      .maybeSingle();
+
+    if (postError || !post) continue;
+
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = "post-card";
 
-    card.innerHTML =
-      "<h3>" + safe(report.category) + "</h3>" +
-      "<p>" + safe(report.description) + "</p>" +
-      '<p class="small-text">Status: ' +
-      safe(report.status || "submitted") +
-      "</p>";
+    const caption = document.createElement("p");
+    caption.textContent = post.content || "";
+    card.appendChild(caption);
 
-    if (report.photo_url) {
-      const url = await signedUrl(report.photo_url);
+    if (post.photo_url) {
+      const { data: fileData } = await db.storage
+        .from(BUCKET)
+        .createSignedUrl(post.photo_url, 3600);
 
-      if (url) {
-        const img = document.createElement("img");
-        img.src = url;
-        img.className = "post-media";
-        img.alt = "Nearby issue photo";
-        card.appendChild(img);
+      if (fileData?.signedUrl) {
+        const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(post.photo_url);
+
+        if (isVideo) {
+          const video = document.createElement("video");
+          video.src = fileData.signedUrl;
+          video.controls = true;
+          video.playsInline = true;
+          video.style.width = "100%";
+          card.appendChild(video);
+        } else {
+          const img = document.createElement("img");
+          img.src = fileData.signedUrl;
+          img.alt = "Saved post";
+          img.loading = "lazy";
+          img.style.width = "100%";
+          card.appendChild(img);
+        }
       }
     }
 
-    box.appendChild(card);
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove from Saved";
+    removeButton.onclick = async () => {
+      const { error: removeError } = await db
+        .from("community_saved_posts")
+        .delete()
+        .eq("user_id", currentUser.id)
+        .eq("post_id", post.id);
+
+      if (removeError) {
+        alert(removeError.message);
+      } else {
+        await loadSavedPosts();
+      }
+    };
+
+    card.appendChild(removeButton);
+    container.appendChild(card);
   }
 }
 
-/* INITIALIZE APP AND RESTORE LOGIN SESSION */
 
+// INITIALIZE APP AFTER LOGIN
 async function initializeApp() {
-  showAuth();
+  if (!currentUser) return;
+
+  const authBox = document.getElementById("authBox");
+  if (authBox) authBox.classList.remove("active");
+
+  showScreen("home");
+
+  await Promise.all([
+    loadReports(),
+    loadCommunityFeed(),
+    loadMyProfile()
+  ]);
+}
+
+
+// ADD GOOGLE LOGIN BUTTON
+function addGoogleLoginButton() {
+  const authBox = document.getElementById("authBox");
+
+  if (!authBox || document.getElementById("googleLoginButton")) {
+    return;
+  }
+
+  const button = document.createElement("button");
+  button.id = "googleLoginButton";
+  button.type = "button";
+  button.textContent = "Continue with Google";
+  button.onclick = signInWithGoogle;
+
+  authBox.appendChild(button);
+}
+
+
+// RESTORE LOGIN SESSION AND START APP
+async function startFlatFix() {
+  addGoogleLoginButton();
 
   const { data, error } = await db.auth.getSession();
 
   if (error) {
-    say("authMessage", error.message);
-    return;
+    console.log("Session error:", error.message);
   }
 
-  currentUser = data.session
-    ? data.session.user
-    : null;
-
-  if (currentUser) {
-    await showApp();
+  if (data?.session?.user) {
+    currentUser = data.session.user;
+    await initializeApp();
   } else {
-    showAuth();
+    currentUser = null;
+    showScreen("authBox");
   }
 
-  db.auth.onAuthStateChange(function(event, session) {
-    currentUser = session ? session.user : null;
+  db.auth.onAuthStateChange(async (event, session) => {
+    if (session?.user) {
+      currentUser = session.user;
 
-    if (event === "SIGNED_OUT") {
-      currentProfile = null;
-      showAuth();
-    }
-
-    if (event === "SIGNED_IN" && currentUser) {
-      el("authBox").style.display = "none";
-      el("appMain").style.display = "block";
-      el("bottomNav").style.display = "flex";
-
-      loadMyProfile();
-      loadHomeFeed();
-      showScreen("home");
+      if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
+        await initializeApp();
+      }
+    } else if (event === "SIGNED_OUT") {
+      currentUser = null;
+      currentProfile = {};
+      showScreen("authBox");
     }
   });
 }
 
-/* START FLAT FIX */
 
-initializeApp();
+// START
+startFlatFix();
 
 </script>
-
 </body>
 </html>
 
-
+  
