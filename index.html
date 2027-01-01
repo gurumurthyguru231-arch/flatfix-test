@@ -3419,25 +3419,39 @@ async function openEditProfile() {
 
 let authStarting = false;
 
+let authStarting = false;
+
 async function restoreSession() {
   if (authStarting) return;
+
   authStarting = true;
 
-  const { data, error } = await db.auth.getSession();
+  try {
+    const { data, error } =
+      await db.auth.getSession();
 
-  if (error) {
-    console.error(error);
-  }
+    if (error) throw error;
 
-  if (data?.session?.user) {
-    currentUser = data.session.user;
-    await showApp();
-  } else {
+    if (data?.session?.user) {
+      await showApp(data.session.user);
+    } else {
+      currentUser = null;
+      showScreen("auth");
+    }
+
+  } catch (error) {
+    console.error("Session restore error:", error);
     currentUser = null;
     showScreen("auth");
-  }
 
-  authStarting = false;
+    authMessage(
+      "Login session error: " + error.message,
+      "#e34b4b"
+    );
+
+  } finally {
+    authStarting = false;
+  }
 }
 
 db.auth.onAuthStateChange((event, session) => {
