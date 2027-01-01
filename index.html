@@ -3090,62 +3090,43 @@ async function toggleFollow() {
 PART 11 - FINAL INITIALIZATION
 =================================== -->
 
-// ===================================
-// 1. REPORT PHOTO EVENT
-// ===================================
-
-getElement("reportPhoto").addEventListener(
-  "change",
-  function () {
+// REPORT PHOTO EVENT
+const reportPhoto = getElement("reportPhoto");
+if (reportPhoto) {
+  reportPhoto.addEventListener("change", function () {
     handleReportPhotoPreview(this.files[0]);
-  }
-);
+  });
+}
 
-
-// ===================================
-// 2. POST PHOTO EVENT
-// ===================================
-
-getElement("postPhoto").addEventListener(
-  "change",
-  function () {
+// POST PHOTO EVENT
+const postPhoto = getElement("postPhoto");
+if (postPhoto) {
+  postPhoto.addEventListener("change", function () {
     handlePostPhoto(this.files[0]);
-  }
-);
+  });
+}
 
-
-// ===================================
-// 3. POST VIDEO EVENT
-// ===================================
-
-getElement("postVideo").addEventListener(
-  "change",
-  function () {
+// POST VIDEO EVENT
+const postVideo = getElement("postVideo");
+if (postVideo) {
+  postVideo.addEventListener("change", function () {
     handlePostVideo(this.files[0]);
-  }
-);
+  });
+}
 
-
-// ===================================
-// 4. AVATAR EVENT
-// ===================================
-
-getElement("editAvatar").addEventListener(
-  "change",
-  function () {
+// AVATAR EVENT
+const editAvatar = getElement("editAvatar");
+if (editAvatar) {
+  editAvatar.addEventListener("change", function () {
     handleAvatarPreview(this.files[0]);
-  }
-);
+  });
+}
 
-
-// ===================================
-// 5. REPORT FILTER EVENT
-// ===================================
-
-getElement("reportCategoryFilter").addEventListener(
-  "change",
-  filterReports
-);
+// REPORT FILTER EVENT
+const reportFilter = getElement("reportCategoryFilter");
+if (reportFilter) {
+  reportFilter.addEventListener("change", filterReports);
+}
 
 
 // ===================================
