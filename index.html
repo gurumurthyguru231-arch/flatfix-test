@@ -1210,6 +1210,13 @@ function escapeHtml(value) {
 
 function showScreen(screenId) {
 
+  const mainApp = document.getElementById("mainApp");
+
+  if (mainApp) {
+    mainApp.style.display =
+      screenId === "loginScreen" ? "none" : "block";
+  }
+
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
@@ -1225,33 +1232,12 @@ function showScreen(screenId) {
     behavior: "smooth"
   });
 
-  if (screenId === "feedScreen") {
-    loadFeed();
-  }
-
-  if (screenId === "profileScreen") {
-    loadProfile();
-  }
-
-  if (screenId === "savedPostsScreen") {
-    loadSavedPosts();
-  }
-
-  if (screenId === "likedPostsScreen") {
-    loadLikedPosts();
-  }
-
-  if (screenId === "notificationsScreen") {
-    loadNotifications();
-  }
+  if (screenId === "feedScreen") loadFeed();
+  if (screenId === "profileScreen") loadProfile();
+  if (screenId === "savedPostsScreen") loadSavedPosts();
+  if (screenId === "likedPostsScreen") loadLikedPosts();
+  if (screenId === "notificationsScreen") loadNotifications();
 }
-
-
-// ===================================
-// 4. REGISTER USER
-// ===================================
-
-async function registerUser() {
 
   const email = getElement("loginEmail").value.trim();
   const password = getElement("loginPassword").value;
