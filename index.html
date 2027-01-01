@@ -3470,7 +3470,20 @@ el("usernameSearch")?.addEventListener("input", () => {
 /* START APP */
 
 restoreSession();
+/* LOGIN MESSAGE FIX */
 
+function authMessage(message, color = "#222222") {
+  const box = document.getElementById("authMessage");
+
+  if (!box) {
+    console.log("Auth message:", message);
+    return;
+  }
+
+  box.textContent = message;
+  box.style.color = color;
+  box.style.display = "block";
+}
 </script>
 
 </body>
