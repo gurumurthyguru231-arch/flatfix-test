@@ -1239,6 +1239,8 @@ function showScreen(screenId) {
   if (screenId === "notificationsScreen") loadNotifications();
 }
 
+  // 4. REGISTER USER
+async function registerUser() {
   const email = getElement("loginEmail").value.trim();
   const password = getElement("loginPassword").value;
 
