@@ -2045,6 +2045,7 @@ if (el("complaintPhoto")) {
    SUBMIT COMPLAINT
 ========================= */
 
+
 async function submitComplaint() {
 
   if (!currentUser) {
@@ -2056,50 +2057,31 @@ async function submitComplaint() {
   }
 
   const category = el("issue").value;
-  const description =
-    el("complaintDescription").value.trim();
-
+  const description = el("complaintDescription").value.trim();
   const file = el("complaintPhoto").files[0];
 
   if (!category) {
-    return showMessage(
-      "complaintMessage",
-      "Please select a category.",
-      "#e34b4b"
-    );
+    return showMessage("complaintMessage", "Please select a category.", "#e34b4b");
   }
 
   if (!description) {
-    return showMessage(
-      "complaintMessage",
-      "Please describe the problem.",
-      "#e34b4b"
-    );
+    return showMessage("complaintMessage", "Please describe the problem.", "#e34b4b");
   }
 
   if (!file) {
-    return showMessage(
-      "complaintMessage",
-      "Please upload an issue photo.",
-      "#e34b4b"
-    );
+    return showMessage("complaintMessage", "Please upload an issue photo.", "#e34b4b");
   }
 
   const button = el("submitComplaintButton");
+
   button.disabled = true;
   button.textContent = "Submitting...";
 
   try {
 
-    showMessage(
-      "complaintMessage",
-      "Uploading complaint photo..."
-    );
+    showMessage("complaintMessage", "Uploading complaint photo...");
 
-    const photoUrl = await uploadFile(
-      file,
-      "complaints"
-    );
+    const photoUrl = await uploadFile(file, "complaints");
 
     const { error } = await db
       .from("complaints")
@@ -2114,11 +2096,6 @@ async function submitComplaint() {
 
     if (error) throw error;
 
-    showMessage(
-      "complaintMessage",
-      "Report submitted successfully!"
-    );
-
     el("complaintDescription").value = "";
     el("complaintPhoto").value = "";
     el("complaintPreview").style.display = "none";
@@ -2126,7 +2103,7 @@ async function submitComplaint() {
     latitude = null;
     longitude = null;
 
-    await loadMyReports();
+    showScreen("reports");
 
   } catch (error) {
 
@@ -2145,6 +2122,7 @@ async function submitComplaint() {
 
   }
 }
+
 
 
 /* =========================
