@@ -2171,11 +2171,20 @@ function categoryName(value) {
    REPORT CARD
 ========================= */
 
+
 function reportCard(report) {
 
   const photo = report.photo_url
     ? `<img class="post-media" src="${safe(report.photo_url)}" alt="Issue photo" loading="lazy">`
     : "";
+
+  const deleteButton =
+    currentUser && report.owner_id === currentUser.id
+      ? `<button onclick="deleteComplaint('${safe(report.id)}')"
+           style="background:#e34b4b;color:white;border:0;padding:9px 14px;border-radius:8px;margin-top:12px">
+           Delete Report
+         </button>`
+      : "";
 
   return `
     <div class="post-card">
@@ -2201,9 +2210,12 @@ function reportCard(report) {
         </span>
       </p>
 
+      ${deleteButton}
+
     </div>
   `;
 }
+
 
 
 /* =========================
