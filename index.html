@@ -2327,9 +2327,17 @@ async function loadReports() {
    LIKE / UNLIKE REPORT
 ========================= */
 
+
 async function toggleReportLike(reportId) {
 
   if (!currentUser) return;
+
+  const button = el("reportLikeButton-" + reportId);
+  const countElement = el("reportLikeCount-" + reportId);
+
+  if (!button || !countElement) return;
+
+  button.disabled = true;
 
   try {
 
@@ -2342,6 +2350,8 @@ async function toggleReportLike(reportId) {
 
     if (error) throw error;
 
+    let count = Number(countElement.textContent || 0);
+
     if (data) {
 
       const { error: deleteError } = await db
@@ -2350,6 +2360,11 @@ async function toggleReportLike(reportId) {
         .eq("id", data.id);
 
       if (deleteError) throw deleteError;
+
+      count = Math.max(0, count - 1);
+
+      button.innerHTML =
+        `🤍 <span id="reportLikeCount-${reportId}">${count}</span>`;
 
     } else {
 
@@ -2361,17 +2376,25 @@ async function toggleReportLike(reportId) {
         });
 
       if (insertError) throw insertError;
-    }
 
-    await loadReports();
-    await loadMyReports();
+      count++;
+
+      button.innerHTML =
+        `❤️ <span id="reportLikeCount-${reportId}">${count}</span>`;
+    }
 
   } catch (error) {
 
     console.error("Report like error:", error);
     alert("Like failed: " + error.message);
+
+  } finally {
+
+    button.disabled = false;
+
   }
 }
+
 
 
 /* =========================
