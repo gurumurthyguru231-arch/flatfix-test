@@ -2145,12 +2145,14 @@ function categoryName(value) {
 }
 
 
+
 /* =========================
    REPORT CARD
 ========================= */
 
+function reportCard(report, likeCount = 0, commentCount = 0, liked = false) {
 
-function reportCard(report) {
+  const id = safe(report.id);
 
   const photo = report.photo_url
     ? `<img class="post-media" src="${safe(report.photo_url)}" alt="Issue photo" loading="lazy">`
@@ -2158,10 +2160,10 @@ function reportCard(report) {
 
   const deleteButton =
     currentUser && report.owner_id === currentUser.id
-      ? `<button onclick="deleteComplaint('${safe(report.id)}')"
-           style="background:#e34b4b;color:white;border:0;padding:9px 14px;border-radius:8px;margin-top:12px">
-           Delete Report
-         </button>`
+      ? `<button onclick="deleteComplaint('${id}')"
+          style="background:#e34b4b;color:white;border:0;padding:9px 14px;border-radius:8px;margin-top:12px">
+          Delete Report
+        </button>`
       : "";
 
   return `
@@ -2169,7 +2171,6 @@ function reportCard(report) {
 
       <div class="post-header">
         <div style="font-size:25px">📢</div>
-
         <div>
           <strong>${safe(categoryName(report.category))}</strong>
           <p style="font-size:11px;color:#738078">
@@ -2188,12 +2189,89 @@ function reportCard(report) {
         </span>
       </p>
 
+      <div style="display:flex;gap:18px;margin-top:14px">
+
+        <button onclick="toggleReportLike('${id}')"
+          style="border:0;background:none;font-size:16px">
+          ${liked ? "❤️" : "🤍"}
+          <span id="reportLikeCount-${id}">${likeCount}</span>
+        </button>
+
+        <button onclick="toggleReportComments('${id}')"
+          style="border:0;background:none;font-size:16px">
+          💬
+          <span id="reportCommentCount-${id}">${commentCount}</span>
+        </button>
+
+      </div>
+
+      <div id="reportComments-${id}" style="display:none;margin-top:12px">
+
+        <div id="reportCommentsList-${id}"></div>
+
+        <textarea id="reportCommentInput-${id}"
+          placeholder="Write a comment..."
+          style="width:100%;padding:10px;margin-top:10px;border:1px solid #ddd;border-radius:8px"></textarea>
+
+        <button onclick="submitReportComment('${id}')"
+          style="background:#078653;color:white;border:0;padding:9px 15px;border-radius:8px;margin-top:8px">
+          Comment
+        </button>
+
+      </div>
+
       ${deleteButton}
 
     </div>
   `;
 }
 
+
+/* =========================
+   RENDER REPORTS
+========================= */
+
+async function renderReportList(container, reports) {
+
+  const ids = reports.map(report => report.id);
+
+  const { data: likes, error: likeError } = await db
+    .from("complaint_likes")
+    .select("complaint_id,user_id")
+    .in("complaint_id", ids);
+
+  if (likeError) throw likeError;
+
+  const { data: comments, error: commentError } = await db
+    .from("complaint_comments")
+    .select("complaint_id")
+    .in("complaint_id", ids);
+
+  if (commentError) throw commentError;
+
+  container.innerHTML = reports.map(report => {
+
+    const reportLikes = likes.filter(
+      item => item.complaint_id === report.id
+    );
+
+    const reportComments = comments.filter(
+      item => item.complaint_id === report.id
+    );
+
+    const liked = currentUser && reportLikes.some(
+      item => item.user_id === currentUser.id
+    );
+
+    return reportCard(
+      report,
+      reportLikes.length,
+      reportComments.length,
+      liked
+    );
+
+  }).join("");
+}
 
 
 /* =========================
@@ -2233,8 +2311,7 @@ async function loadReports() {
       return;
     }
 
-    container.innerHTML =
-      data.map(reportCard).join("");
+    await renderReportList(container, data);
 
   } catch (error) {
 
@@ -2244,6 +2321,169 @@ async function loadReports() {
       `<div class="empty-state">Could not load reports: ${safe(error.message)}</div>`;
   }
 }
+
+
+/* =========================
+   LIKE / UNLIKE REPORT
+========================= */
+
+async function toggleReportLike(reportId) {
+
+  if (!currentUser) return;
+
+  try {
+
+    const { data, error } = await db
+      .from("complaint_likes")
+      .select("id")
+      .eq("complaint_id", reportId)
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (data) {
+
+      const { error: deleteError } = await db
+        .from("complaint_likes")
+        .delete()
+        .eq("id", data.id);
+
+      if (deleteError) throw deleteError;
+
+    } else {
+
+      const { error: insertError } = await db
+        .from("complaint_likes")
+        .insert({
+          complaint_id: reportId,
+          user_id: currentUser.id
+        });
+
+      if (insertError) throw insertError;
+    }
+
+    await loadReports();
+    await loadMyReports();
+
+  } catch (error) {
+
+    console.error("Report like error:", error);
+    alert("Like failed: " + error.message);
+  }
+}
+
+
+/* =========================
+   TOGGLE REPORT COMMENTS
+========================= */
+
+async function toggleReportComments(reportId) {
+
+  const panel = el("reportComments-" + reportId);
+
+  if (!panel) return;
+
+  if (panel.style.display === "none") {
+    panel.style.display = "block";
+    await loadReportComments(reportId);
+  } else {
+    panel.style.display = "none";
+  }
+}
+
+
+/* =========================
+   LOAD REPORT COMMENTS
+========================= */
+
+async function loadReportComments(reportId) {
+
+  const container = el("reportCommentsList-" + reportId);
+
+  if (!container) return;
+
+  container.innerHTML = "Loading comments...";
+
+  try {
+
+    const { data, error } = await db
+      .from("complaint_comments")
+      .select("id,user_id,comment,created_at")
+      .eq("complaint_id", reportId)
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = "No comments yet.";
+      return;
+    }
+
+    container.innerHTML = data.map(item => `
+      <div style="padding:9px;border-bottom:1px solid #eee">
+        <strong>User ${safe(item.user_id.slice(0, 8))}</strong>
+        <p>${safe(item.comment)}</p>
+        <small style="color:#888">
+          ${safe(new Date(item.created_at).toLocaleString())}
+        </small>
+      </div>
+    `).join("");
+
+  } catch (error) {
+
+    console.error("Comment loading error:", error);
+    container.innerHTML = "Could not load comments.";
+  }
+}
+
+
+/* =========================
+   SUBMIT REPORT COMMENT
+========================= */
+
+async function submitReportComment(reportId) {
+
+  if (!currentUser) return;
+
+  const input = el("reportCommentInput-" + reportId);
+  const comment = input ? input.value.trim() : "";
+
+  if (!comment) {
+    alert("Please write a comment.");
+    return;
+  }
+
+  try {
+
+    const { error } = await db
+      .from("complaint_comments")
+      .insert({
+        complaint_id: reportId,
+        user_id: currentUser.id,
+        comment: comment
+      });
+
+    if (error) throw error;
+
+    input.value = "";
+
+    await loadReportComments(reportId);
+
+    const countElement = el("reportCommentCount-" + reportId);
+
+    if (countElement) {
+      countElement.textContent =
+        Number(countElement.textContent || 0) + 1;
+    }
+
+  } catch (error) {
+
+    console.error("Comment submit error:", error);
+    alert("Comment failed: " + error.message);
+  }
+}
+
 
 
 
@@ -2276,8 +2516,7 @@ async function loadMyReports() {
       return;
     }
 
-    container.innerHTML =
-      data.map(reportCard).join("");
+    await renderReportList(container, data);
 
   } catch (error) {
 
