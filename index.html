@@ -2246,6 +2246,7 @@ async function loadReports() {
 }
 
 
+
 /* =========================
    LOAD MY REPORTS
 ========================= */
@@ -2256,7 +2257,39 @@ async function loadMyReports() {
 
   if (!container || !currentUser) return;
 
-  /* =========================
+  container.innerHTML =
+    '<div class="empty-state">Loading your reports...</div>';
+
+  try {
+
+    const { data, error } = await db
+      .from("complaints")
+      .select("*")
+      .eq("owner_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML =
+        '<div class="empty-state">You have not submitted any reports yet.</div>';
+      return;
+    }
+
+    container.innerHTML =
+      data.map(reportCard).join("");
+
+  } catch (error) {
+
+    console.error("My reports error:", error);
+
+    container.innerHTML =
+      `<div class="empty-state">Could not load reports: ${safe(error.message)}</div>`;
+  }
+}
+
+
+/* =========================
    DELETE OWN COMPLAINT
 ========================= */
 
@@ -2290,6 +2323,7 @@ async function deleteComplaint(reportId) {
     alert("Could not delete report: " + error.message);
   }
 }
+
 
  </script>
  <script>
