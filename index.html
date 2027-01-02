@@ -679,9 +679,21 @@ button:disabled {
     <div class="field">
       <label>Upload Issue Photo</label>
 
-      <input id="complaintPhoto"
-        type="file"
-        accept="image/*">
+      <input
+  id="complaintPhoto"
+  type="file"
+  accept="image/*"
+  capture="environment"
+  onchange="previewComplaintPhoto(this)"
+>
+
+<small style="color:#078653">
+  📷 Take a live photo of the problem.
+</small>
+
+<img id="complaintPreview"
+  class="preview-image"
+  alt="Complaint preview">
 
       <small style="color:#738078">
         Select a clear photo of the problem.
